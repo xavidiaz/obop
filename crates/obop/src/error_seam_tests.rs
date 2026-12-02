@@ -53,12 +53,7 @@ pub(crate) fn lead_update_in_two_batches(app: &App) {
 }
 
 fn router(app: &App) -> axum::Router {
-    router_with(
-        app,
-        Arc::new(DevAuth {
-            dispatcher: app.dispatcher.clone(),
-        }),
-    )
+    router_with(app, Arc::new(DevAuth::new(app)))
 }
 
 fn router_with(app: &App, auth: Arc<dyn obop_commands::Authenticator>) -> axum::Router {
@@ -113,7 +108,7 @@ fn header<'a>(h: &'a HeaderMap, name: &str) -> &'a str {
 }
 
 fn admin(app: &App) -> obop_commands::Principal {
-    crate::app::dev_principal("dev-admin", &app.dispatcher).unwrap()
+    crate::app::dev_principal("dev-admin", app).unwrap()
 }
 
 #[tokio::test]

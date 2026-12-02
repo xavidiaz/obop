@@ -177,9 +177,7 @@ async fn metrics_does_not_exist_unless_the_operator_opened_it() {
     let app = App::new();
     let state = obop_http::HttpState::new(
         app.dispatcher.clone(),
-        Arc::new(crate::app::DevAuth {
-            dispatcher: app.dispatcher.clone(),
-        }),
+        Arc::new(crate::app::DevAuth::new(&app)),
     );
     let r = send(&obop_http::router(state, None), get("/metrics")).await;
     assert_eq!(r.status, 404);

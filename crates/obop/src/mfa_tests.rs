@@ -569,9 +569,7 @@ async fn the_dev_authenticator_has_no_two_factor_routes() {
     let r = obop_http::router(
         obop_http::HttpState::new(
             app.dispatcher.clone(),
-            Arc::new(crate::app::DevAuth {
-                dispatcher: app.dispatcher.clone(),
-            }),
+            Arc::new(crate::app::DevAuth::new(&app)),
         ),
         None,
     );
@@ -849,9 +847,7 @@ pub(crate) mod pin {
         let dev = obop_http::router(
             obop_http::HttpState::with_mcp(
                 dev_app.dispatcher.clone(),
-                Arc::new(crate::app::DevAuth {
-                    dispatcher: dev_app.dispatcher.clone(),
-                }),
+                Arc::new(crate::app::DevAuth::new(&dev_app)),
                 obop_http::mcp::McpConfig::default(),
             ),
             None,

@@ -8,7 +8,7 @@ Never commit before all checks pass.
 
 1. **Spike** — resolve unknowns first. Time-boxed. Output is written findings in the spec. No production code or tests.
 2. **Spec** — the spec in `docs/spec/<feature>.md` is the source of truth. It holds the stories (E1, S1, etc.), acceptance criteria, the technical sketch and the "Done when" checklist. Follow the `proposal` skill for format and PR workflow.
-3. **GitHub issues** — one issue per story after the spec is written. Title: `<feature>: <ID>. <story title>`. Body: one-line summary + acceptance criteria from the spec. Label: `type:user-story` (or `type:bug`, `type:spike`).
+3. **GitHub issues** — one issue per story after the spec is written. Title: `<feature>: <ID>. <story title>`. Body: one-line summary + path to the spec story (e.g. `"Full story: docs/spec/events.md, E1"`). Label: `type:user-story` (or `type:bug`, `type:spike`). After creating the issue, write the issue number back into the spec next to the story heading: `**E1. Manage categories.** (xavidiaz/obop#10)`. This creates a two-way link: the issue points to the spec, the spec points to the issue.
 4. **Branch** — one branch per package: `feat/<id>-package` from `main`. Never mix packages on one branch. The spec goes on `proposal/<feature>`.
 5. **For each package:**
    - Check the **Definition of Ready** (section 3) before writing anything.

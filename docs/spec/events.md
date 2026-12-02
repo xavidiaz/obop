@@ -124,49 +124,49 @@ Phase 1 needs none of this.
 
 Each story is written from the chat (the user asks the assistant); criteria that only concern the web UI are marked *Back office*. Each story has at most five acceptance criteria and each criterion is one test (see *How the stories are tested*).
 
-**E1. Manage categories.** As a manager, I ask my assistant to add the categories of events we run, so that every event has a kind.
+**E1. Manage categories.** (xavidiaz/obop#10) As a manager, I ask my assistant to add the categories of events we run, so that every event has a kind.
 - Given I am a manager, when I add a category named *Lecture*, then it is active and appears in the category list.
 - Given a category without a name, when it is saved, then it is refused and the assistant says why.
 - Given I take a category out of use, then new events cannot pick it, and events that already have it keep it.
 - Given I am door staff, then I can see the categories but not add or change one.
 
-**E2. Manage spaces.** As a manager, I ask my assistant to add the spaces of the venue, so that the programme says where each item happens.
+**E2. Manage spaces.** (xavidiaz/obop#11) As a manager, I ask my assistant to add the spaces of the venue, so that the programme says where each item happens.
 - Given I am a manager, when I add a space named *Hall A*, then it is active and appears in the space list.
 - Given a space without a name, when it is saved, then it is refused.
 - Given a space taken out of use, then new programme items cannot pick it.
 
-**E3. Create an event.** As a manager, I ask "Create a lecture called *Rust for beginners* on 14 January from 18:00 to 20:00", so that the event exists.
+**E3. Create an event.** (xavidiaz/obop#12) As a manager, I ask "Create a lecture called *Rust for beginners* on 14 January from 18:00 to 20:00", so that the event exists.
 - Given an active category, when the event is saved with a name, a category, a start and an end, then it is *draft*.
 - Given an event that ends at or before its start, when it is saved, then it is refused with "The event ends before it starts".
 - Given an event from 23:00 to 05:00 the next day, or from 9 May 09:00 to 10 May 17:00, then it is accepted.
 - Given no name or no category, then it is refused and the assistant says what is missing.
 
-**E4. Announce, finish or cancel an event.** As a manager, I move an event through its status, so that everyone knows whether it is on.
+**E4. Announce, finish or cancel an event.** (xavidiaz/obop#13) As a manager, I move an event through its status, so that everyone knows whether it is on.
 - Given a *draft* event, when I announce it, then it is *announced*.
 - Given an *announced* event, when I mark it as done, then it is *done*. *Back office:* I am asked to confirm first.
 - Given a *draft* or *announced* event, when I cancel it, then it is *cancelled*. *Back office:* I am asked to confirm first.
 - Given a *done* or *cancelled* event, when I change it, its programme or its attendee list, then it is refused: "A done or cancelled event cannot be changed." The programme and the attendee list are frozen through `children_of`.
 
-**E5. Build the programme.** As a manager, I ask "Add a talk *Why Rust* by Anna Berg in Hall A from 18:00 to 18:45", so that the programme says who is on, where and when.
+**E5. Build the programme.** (xavidiaz/obop#14) As a manager, I ask "Add a talk *Why Rust* by Anna Berg in Hall A from 18:00 to 18:45", so that the programme says who is on, where and when.
 - Given an event, when I add an item with a title, a presenter, a space, a start and an end, then it appears on the event's programme.
 - When I ask "What is on the programme?", then the items are listed by start, with title, presenter, space, start and end.
 - Given an item in Hall A from 18:00 to 18:45, when I add another in Hall A from 18:30 to 19:00, then it is refused with "The space is already in use at that time"; one from 18:45 (back to back) or in another space is accepted.
 - Given an item that ends at or before its start, then it is refused.
 
-**E6. Keep the attendee list.** As a manager, I ask "Put Lisa Ek plus two on the list", so that the door knows who is expected.
+**E6. Keep the attendee list.** (xavidiaz/obop#15) As a manager, I ask "Put Lisa Ek plus two on the list", so that the door knows who is expected.
 - Given an event, when I add an attendee with a name and a party size of 3, then the entry is *expected* and the event's expected people go up by 3.
 - Given a party size of 0 or less, then it is refused.
 - Given an *expected* attendee, when I cancel the entry, then it is *cancelled* and no longer counts as expected.
 - The name and the contact details are personal data: the assistant sees them masked (D40) and the manager and the door see them in the back office. The door person needs to search by name to check someone in; since the name is masked for agents, check-in by name works in the back office but not in chat. This is the right line: an attendee is a private person.
 
-**E7. Check in at the door.** As a door person, I check in an attendee who arrives, so that only listed people get in.
+**E7. Check in at the door.** (xavidiaz/obop#16) As a door person, I check in an attendee who arrives, so that only listed people get in.
 - Given an *expected* attendee, when I check them in, then they are *checked_in* and the event's arrived people go up by their party size.
 - Given a *checked_in* or *cancelled* attendee, when I check them in, then it is refused: "This attendee is already checked in or was cancelled."
 - *Back office:* the event's attendee list can be searched by name and opens on the *expected* attendees.
 - Given I am door staff, then I cannot add, change or cancel attendees — only check them in.
 - Note: a done or cancelled event freezes its attendees through `children_of`; no test should attempt a check-in on a done event (E4 covers that refusal).
 
-**E8. See arrivals.** As a manager or a door person, I ask "How many have arrived?", so that I know how full the event is.
+**E8. See arrivals.** (xavidiaz/obop#17) As a manager or a door person, I ask "How many have arrived?", so that I know how full the event is.
 - When I ask, then the assistant answers with the expected and the arrived people of the event.
 - *Back office:* the event shows expected and arrived people, and the list of events shows them as columns.
 

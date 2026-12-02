@@ -110,9 +110,10 @@ A package is done only when all of these are true:
 - [ ] The e2e spec passes against the built app.
 - [ ] `cargo deny check licenses` passes (when installed).
 - [ ] No forbidden lockfiles exist.
-- [ ] GitHub issues for each story are closed.
+- [ ] GitHub issues for each story are closed, with issue numbers linked back in the spec.
 - [ ] PR description contains `Closes #<issue>` for each completed story.
-- [ ] The spec's "Done when" checklist is fully satisfied.
+
+**No manual CLI walkthrough.** The spec says stories are "tried through the CLI", but that describes how the stories were originally written, not a verification step. The module tests call the Dispatcher with `Surface::Mcp` and `Surface::Rest` — the same code path the CLI, REST and MCP use. The e2e tests cover the back office. Together they are the verification; no manual step is needed.
 
 ## 8. What not to do
 

@@ -1,23 +1,21 @@
 # Development Workflow (obop)
 
 Adapted from the base Rust development workflow for obop's declarative package system.
-Order matters: spec → stories → issues → branch → package → tests → verify → commit → done.
-Never commit before all checks pass.
+Order matters: branch → stories → issues → tests → TOML/Rust → verify → done.
+Never write implementation (TOML or Rust) before the tests exist.
 
 ## 1. Order of work
 
 1. **Spike** — resolve unknowns first. Time-boxed. Output is written findings in the spec. No production code or tests.
 2. **Spec** — the spec in `docs/spec/<feature>.md` is the source of truth. It holds the stories (E1, S1, etc.), acceptance criteria, the technical sketch and the "Done when" checklist. Follow the `proposal` skill for format and PR workflow.
-3. **GitHub issues** — one issue per story after the spec is written. Title: `<feature>: <ID>. <story title>`. Body: one-line summary + path to the spec story (e.g. `"Full story: docs/spec/events.md, E1"`). Label: `type:user-story` (or `type:bug`, `type:spike`). After creating the issue, write the issue number back into the spec next to the story heading: `**E1. Manage categories.** (xavidiaz/obop#10)`. This creates a two-way link: the issue points to the spec, the spec points to the issue.
-4. **Branch** — one branch per package: `feat/<id>-package` from `main`. Never mix packages on one branch. The spec goes on `proposal/<feature>`.
-5. **For each package:**
-   - Check the **Definition of Ready** (section 3) before writing anything.
-   - Read `modules_tests.rs` for minimum version, hardcoded counts and catalogue rules.
-   - Read a neighbouring package (e.g. `venue_bookings.toml`) for patterns.
-   - Write the package TOML, labels, tests and e2e spec.
-   - Run the **full verification** (section 6) and confirm everything passes.
-   - Only then commit, push and open a PR.
-6. **Bugs** — when one appears during testing: open a GH issue with label `type:bug`, write a regression test that reproduces it, then fix.
+3. **Branch** — one branch per package: `feat/<id>-package` from `main`. Never mix packages on one branch. The spec goes on `proposal/<feature>`.
+4. **Stories** — write or confirm the stories in the spec. Each story has ≤5 acceptance criteria. One acceptance criterion = one test.
+5. **GitHub issues** — one issue per story. Title: `<feature>: <ID>. <story title>`. Body: one-line summary + path to the spec story (e.g. `"Full story: docs/spec/events.md, E1"`). Label: `type:user-story` (or `type:bug`, `type:spike`). After creating the issue, write the issue number back into the spec next to the story heading: `**E1. Manage categories.** (xavidiaz/obop#10)`. This creates a two-way link: the issue points to the spec, the spec points to the issue.
+6. **Tests** — write the test file (`crates/obop/src/<id>_tests.rs`) and the e2e spec (`web/packages/e2e/tests/<feature>.spec.ts`) with one test per acceptance criterion. For TOML packages the tests won't compile yet (the models don't exist); for Rust code they should fail. The intent is: think about what to test before writing the implementation.
+7. **TOML/Rust** — write the implementation. For a declarative package: the TOML, labels, bundled registration, FINAL_STATE, hardcoded counts. For Rust: the module code. After this step the tests compile and should pass.
+8. **Verify** — run the full verification (section 6). Every check must pass.
+9. **Done** — commit, push, open a PR with `Closes #<issue>` for each story. Check the Definition of Done (section 7).
+10. **Bugs** — when one appears during testing: open a GH issue with label `type:bug`, write a regression test that reproduces it, then fix.
 
 ## 2. Where things live
 

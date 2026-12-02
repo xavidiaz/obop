@@ -1,0 +1,125 @@
+# Development Workflow (obop)
+
+Adapted from the base Rust development workflow for obop's declarative package system.
+Order matters: spec → stories → issues → branch → package → tests → verify → commit → done.
+Never commit before all checks pass.
+
+## 1. Order of work
+
+1. **Spike** — resolve unknowns first. Time-boxed. Output is written findings in the spec. No production code or tests.
+2. **Spec** — the spec in `docs/spec/<feature>.md` is the source of truth. It holds the stories (E1, S1, etc.), acceptance criteria, the technical sketch and the "Done when" checklist. Follow the `proposal` skill for format and PR workflow.
+3. **GitHub issues** — one issue per story after the spec is written. Title: `<feature>: <ID>. <story title>`. Body: one-line summary + acceptance criteria from the spec. Label: `type:user-story` (or `type:bug`, `type:spike`).
+4. **Branch** — one branch per package: `feat/<id>-package` from `main`. Never mix packages on one branch. The spec goes on `proposal/<feature>`.
+5. **For each package:**
+   - Check the **Definition of Ready** (section 3) before writing anything.
+   - Read `modules_tests.rs` for minimum version, hardcoded counts and catalogue rules.
+   - Read a neighbouring package (e.g. `venue_bookings.toml`) for patterns.
+   - Write the package TOML, labels, tests and e2e spec.
+   - Run the **full verification** (section 6) and confirm everything passes.
+   - Only then commit, push and open a PR.
+6. **Bugs** — when one appears during testing: open a GH issue with label `type:bug`, write a regression test that reproduces it, then fix.
+
+## 2. Where things live
+
+| What | Where |
+|---|---|
+| Spec (stories, acceptance criteria) | `docs/spec/<feature>.md` |
+| Package manifest | `packages/<id>.toml` |
+| Labels (7 files: en + de/fr/pl/fi/sv/es) | `packages/labels/<lang>/<id>.toml` |
+| Label status | `packages/labels/<lang>/status.json` |
+| Module tests | `crates/obop/src/<id>_tests.rs` |
+| e2e tests | `web/packages/e2e/tests/<feature>.spec.ts` |
+| Decisions | `docs/DECISIONS.md` (not ADRs) |
+| Bundled catalogue | `crates/kernel/obop-pkg/src/marketplace.rs` |
+| Final state walk | `FINAL_STATE` in `crates/obop/src/lib.rs` |
+
+## 3. Definition of Ready
+
+A package can be started only when:
+
+- [ ] The spec exists in `docs/spec/` and follows the `proposal` skill template.
+- [ ] Every story has acceptance criteria (≤5 per story).
+- [ ] Open questions are answered or a spike exists for them.
+- [ ] The spec has been reviewed (or is PROPOSED and approved by the reviewer).
+- [ ] `modules_tests.rs` has been read for minimum version, counts, catalogue rules.
+- [ ] A neighbouring package has been read for patterns.
+- [ ] The branch `feat/<id>-package` exists, based on `main`, with no other package on it.
+
+## 4. Package build checklist
+
+Follow this order. Do not skip steps.
+
+1. **Version** — check the minimum in `modules_tests.rs` (currently `>= 0.2.0`). Start there, not at `0.1.0`.
+2. **`requires_core`** — check `CORE_VERSION` in `obop-types`. Use `^0.2.2` or the patch that has the features you need.
+3. **Write `packages/<id>.toml`** — model on a neighbour. Every field needs `description`, `class`, permission group.
+4. **Run the install gate** — `cargo run -q -- modules check --catalog packages/<id>.toml`. Fix before continuing.
+5. **Generate labels** — `cargo run -q -- modules labels packages/<id>.toml <lang>` for all 7 languages. Translate the 6 non-English files. Add `"<id>": "machine-drafted"` to each `status.json`.
+6. **Run the complete gate** — `cargo run -q -- modules check --catalog --complete packages/<id>.toml packages/labels/*/<id>.toml` (exclude `en` from `--complete`).
+7. **Register** — add `bundle!("<id>")` alphabetically in `marketplace.rs`. Add entries to `FINAL_STATE` for every model with actions. Add `mod <id>_tests;` to `lib.rs`. Update hardcoded counts in `modules_tests.rs` and `lib.rs`.
+8. **Write tests** — `crates/obop/src/<id>_tests.rs`. One acceptance criterion = one test. Name: `<story_id>_<behavior>` (e.g. `e5_overlapping_items_in_one_space_are_refused`). Test through the Dispatcher with `Surface::Mcp` and `Surface::Rest` and a `Principal` per role.
+9. **Write e2e spec** — `web/packages/e2e/tests/<feature>.spec.ts`. Cover the main flows through the back office. Use `uid` for record names.
+10. **Verify** — run the full verification (section 6). Every check must pass before committing.
+
+## 5. Commits and branches
+
+- **One package → one branch → one PR.**
+- Branch name: `feat/<id>-package` (code), `proposal/<feature>` (spec).
+- Commit subject: `<id> X.Y.Z: <what changed>` for the package, `<id>: <what>` for follow-ups.
+- Every commit must build and pass tests. Never commit with known failures.
+- End with `Co-Authored-By: Claude <noreply@anthropic.com>`. Never add `Signed-off-by` (the owner does that).
+- PR description: `Closes #<issue>` for each story the PR completes.
+
+## 6. Verification (run before every commit)
+
+Follow the `obop-verify` skill. The minimum for a package change:
+
+```
+cargo fmt --all -- --check
+cargo clippy --locked -p obop-pkg --all-targets -- -D warnings
+cargo clippy --locked -p obop --all-targets -- -D warnings
+cargo test --locked -p obop "<id>_tests"
+cargo test --locked -p obop "bundled_packages"
+cargo test --locked -p obop "modules_tests"
+cargo run --locked -q -- modules check
+cargo run -q -- modules check --catalog --complete packages/<id>.toml packages/labels/*/<id>.toml
+```
+
+For the web:
+```
+cd web/packages/e2e && vp check && vp run typecheck
+cargo build && cd web/apps/backoffice && vp build
+cd web/packages/e2e && vp run e2e tests/<feature>.spec.ts
+```
+
+When available:
+```
+OBOP_TEST_POSTGRES_URL=<url> cargo test --locked -p obop "<id>_tests"
+cargo deny check licenses
+```
+
+No forbidden lockfiles: `package-lock.json`, `yarn.lock`, `bun.lock`, `bun.lockb`.
+
+## 7. Definition of Done
+
+A package is done only when all of these are true:
+
+- [ ] Every acceptance criterion has a test, and all tests pass (memory + PostgreSQL when available).
+- [ ] The bundled packages walk passes (`every_bundled_package_installs_and_every_model_and_action_works`).
+- [ ] `cargo fmt` and `cargo clippy` are clean.
+- [ ] The install gate passes with `--catalog --complete` for all 6 non-English languages.
+- [ ] The e2e spec passes against the built app.
+- [ ] `cargo deny check licenses` passes (when installed).
+- [ ] No forbidden lockfiles exist.
+- [ ] GitHub issues for each story are closed.
+- [ ] PR description contains `Closes #<issue>` for each completed story.
+- [ ] The spec's "Done when" checklist is fully satisfied.
+
+## 8. What not to do
+
+- Never commit before verification passes.
+- Never start at version `0.1.0` — check `modules_tests.rs` for the catalogue minimum.
+- Never mix packages on one branch.
+- Never put the spec update on the code branch — it goes on `proposal/<feature>`.
+- Never skip the install gate — it catches field, rule and label problems early.
+- Never hardcode counts without checking the existing values in test files.
+- Never use npm, npx, yarn or bun — only `vp` and `pnpm`.

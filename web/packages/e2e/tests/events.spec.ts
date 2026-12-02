@@ -54,9 +54,9 @@ test.describe("Events", () => {
       await expect(page.getByText("Announced").first()).toBeVisible();
 
       // Mark as done (E4) — the UI asks to confirm.
-      await page.getByRole("button", { name: "Mark as done" }).click();
+      await page.getByRole("button", { name: "Mark done" }).click();
       await expect(page.getByText("Mark this event as done?")).toBeVisible();
-      await page.getByRole("button", { name: "Mark as done" }).last().click();
+      await page.getByRole("button", { name: "Mark done" }).last().click();
       await expect(page.getByText("Done").first()).toBeVisible();
 
       // The record is immutable: no Save button (E4 criterion 4).

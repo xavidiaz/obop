@@ -161,6 +161,8 @@ mod vat_tests;
 // that crate's tests and uses nothing of it): the scan of the tables the program names needs the
 // real `App`, which only this crate has. What this crate's scan does not use is left alone.
 #[cfg(test)]
+mod events_tests;
+#[cfg(test)]
 #[allow(dead_code)]
 #[path = "../../kernel/obop-http/src/src_scan.rs"]
 mod src_scan;
@@ -178,8 +180,6 @@ mod update_tests;
 mod upload_cmd;
 #[cfg(test)]
 mod upload_cmd_tests;
-#[cfg(test)]
-mod events_tests;
 
 use app::{App, DevAuth};
 pub use build::{Build, BuildError};

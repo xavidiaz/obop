@@ -4075,13 +4075,19 @@ mod bundled_packages {
                         Value::Text("sample".chars().take(max).collect())
                     }
                     "longtext" => Value::text("a longer sample text"),
-                    "number" => { number_seq += 1; Value::Int(number_seq) }
+                    "number" => {
+                        number_seq += 1;
+                        Value::Int(number_seq)
+                    }
                     "money" => Value::Int(12_345),
                     // The sample periods (2026-01-31) are closed by the walk below, and an entry
                     // dated in a closed period is frozen by its lock date (D77).
                     "date" if model == "accounting_move" => Value::text("2026-02-15"),
                     "date" => Value::text("2026-01-31"),
-                    "datetime" => { number_seq += 1; Value::Text(format!("2026-01-31T{:02}:30:00Z", 9 + number_seq)) }
+                    "datetime" => {
+                        number_seq += 1;
+                        Value::Text(format!("2026-01-31T{:02}:30:00Z", 9 + number_seq))
+                    }
                     "decimal" => Value::Text(match f.scale.unwrap_or(0) {
                         0 => "1".to_string(),
                         n => format!("1.{}", "5".repeat(usize::from(n))),

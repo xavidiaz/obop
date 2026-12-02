@@ -13,11 +13,7 @@ const DOOR_GROUP: &str = "events.door";
 fn app() -> App {
     let app = App::new();
     app.installer
-        .install(
-            &Bundled.fetch("events").unwrap(),
-            "marketplace",
-            "test",
-        )
+        .install(&Bundled.fetch("events").unwrap(), "marketplace", "test")
         .unwrap();
     app
 }
@@ -31,7 +27,11 @@ fn door() -> Principal {
 }
 
 fn agent() -> Principal {
-    Principal::agent("bot", &[MANAGER_GROUP, DOOR_GROUP], &[MANAGER_GROUP, DOOR_GROUP])
+    Principal::agent(
+        "bot",
+        &[MANAGER_GROUP, DOOR_GROUP],
+        &[MANAGER_GROUP, DOOR_GROUP],
+    )
 }
 
 fn run(app: &App, surface: Surface, p: &Principal, cmd: &str, input: J) -> Result<J, String> {
@@ -143,13 +143,24 @@ fn e1_add_a_category() {
         "events_category.list",
         json!({}),
     );
-    assert!(list.as_array().unwrap().iter().any(|r| r["name"] == "Lecture"));
+    assert!(
+        list.as_array()
+            .unwrap()
+            .iter()
+            .any(|r| r["name"] == "Lecture")
+    );
 }
 
 #[test]
 fn e1_category_without_name_is_refused() {
     let app = app();
-    let e = run(&app, Surface::Mcp, &manager(), "events_category.create", json!({}));
+    let e = run(
+        &app,
+        Surface::Mcp,
+        &manager(),
+        "events_category.create",
+        json!({}),
+    );
     assert!(e.is_err(), "expected refusal for missing name");
 }
 
@@ -213,7 +224,13 @@ fn e2_add_a_space() {
 #[test]
 fn e2_space_without_name_is_refused() {
     let app = app();
-    let e = run(&app, Surface::Mcp, &manager(), "events_space.create", json!({}));
+    let e = run(
+        &app,
+        Surface::Mcp,
+        &manager(),
+        "events_space.create",
+        json!({}),
+    );
     assert!(e.is_err());
 }
 
@@ -350,8 +367,20 @@ fn e4_mark_announced_event_as_done() {
     let app = app();
     let cat = category(&app);
     let ev = event(&app, &cat);
-    ok(&app, Surface::Rest, &manager(), "events_event.announce", json!({"id": ev}));
-    ok(&app, Surface::Rest, &manager(), "events_event.mark_done", json!({"id": ev}));
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.announce",
+        json!({"id": ev}),
+    );
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.mark_done",
+        json!({"id": ev}),
+    );
     let r = get_event(&app, &ev);
     assert_eq!(r["state"], "done");
 }
@@ -361,7 +390,13 @@ fn e4_cancel_a_draft_event() {
     let app = app();
     let cat = category(&app);
     let ev = event(&app, &cat);
-    ok(&app, Surface::Rest, &manager(), "events_event.cancel_draft", json!({"id": ev}));
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.cancel_draft",
+        json!({"id": ev}),
+    );
     let r = get_event(&app, &ev);
     assert_eq!(r["state"], "cancelled");
 }
@@ -371,8 +406,20 @@ fn e4_cancel_an_announced_event() {
     let app = app();
     let cat = category(&app);
     let ev = event(&app, &cat);
-    ok(&app, Surface::Rest, &manager(), "events_event.announce", json!({"id": ev}));
-    ok(&app, Surface::Rest, &manager(), "events_event.cancel_announced", json!({"id": ev}));
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.announce",
+        json!({"id": ev}),
+    );
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.cancel_announced",
+        json!({"id": ev}),
+    );
     let r = get_event(&app, &ev);
     assert_eq!(r["state"], "cancelled");
 }
@@ -382,8 +429,20 @@ fn e4_done_event_cannot_be_changed() {
     let app = app();
     let cat = category(&app);
     let ev = event(&app, &cat);
-    ok(&app, Surface::Rest, &manager(), "events_event.announce", json!({"id": ev}));
-    ok(&app, Surface::Rest, &manager(), "events_event.mark_done", json!({"id": ev}));
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.announce",
+        json!({"id": ev}),
+    );
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.mark_done",
+        json!({"id": ev}),
+    );
     let e = run(
         &app,
         Surface::Rest,
@@ -399,7 +458,13 @@ fn e4_cancelled_event_cannot_be_changed() {
     let app = app();
     let cat = category(&app);
     let ev = event(&app, &cat);
-    ok(&app, Surface::Rest, &manager(), "events_event.cancel_draft", json!({"id": ev}));
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.cancel_draft",
+        json!({"id": ev}),
+    );
     let e = run(
         &app,
         Surface::Rest,
@@ -429,9 +494,24 @@ fn e4_done_event_freezes_programme_items() {
             "starts_at": "2027-01-14T18:00:00Z",
             "ends_at": "2027-01-14T18:45:00Z",
         }),
-    )["id"].as_str().unwrap().to_string();
-    ok(&app, Surface::Rest, &manager(), "events_event.announce", json!({"id": ev}));
-    ok(&app, Surface::Rest, &manager(), "events_event.mark_done", json!({"id": ev}));
+    )["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.announce",
+        json!({"id": ev}),
+    );
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.mark_done",
+        json!({"id": ev}),
+    );
     let e = run(
         &app,
         Surface::Rest,
@@ -439,7 +519,10 @@ fn e4_done_event_freezes_programme_items() {
         "events_programme_item.update",
         json!({"id": item, "title": "Changed"}),
     );
-    assert!(e.is_err(), "programme item on a done event should be frozen");
+    assert!(
+        e.is_err(),
+        "programme item on a done event should be frozen"
+    );
 }
 
 #[test]
@@ -448,8 +531,20 @@ fn e4_done_event_freezes_attendees() {
     let cat = category(&app);
     let ev = event(&app, &cat);
     let att = attendee(&app, &ev, "Lisa", 1);
-    ok(&app, Surface::Rest, &manager(), "events_event.announce", json!({"id": ev}));
-    ok(&app, Surface::Rest, &manager(), "events_event.mark_done", json!({"id": ev}));
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.announce",
+        json!({"id": ev}),
+    );
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_event.mark_done",
+        json!({"id": ev}),
+    );
     let e = run(
         &app,
         Surface::Rest,
@@ -570,7 +665,10 @@ fn e5_same_time_in_another_space_accepted() {
         &manager(),
         "events_space.create",
         json!({"name": "Room B"}),
-    )["id"].as_str().unwrap().to_string();
+    )["id"]
+        .as_str()
+        .unwrap()
+        .to_string();
     let ev = event(&app, &cat);
     ok(
         &app,
@@ -728,8 +826,20 @@ fn e7_check_in_already_checked_in_is_refused() {
     let cat = category(&app);
     let ev = event(&app, &cat);
     let att = attendee(&app, &ev, "Lisa", 1);
-    ok(&app, Surface::Rest, &door(), "events_attendee.check_in", json!({"id": att}));
-    let e = run(&app, Surface::Rest, &door(), "events_attendee.check_in", json!({"id": att}));
+    ok(
+        &app,
+        Surface::Rest,
+        &door(),
+        "events_attendee.check_in",
+        json!({"id": att}),
+    );
+    let e = run(
+        &app,
+        Surface::Rest,
+        &door(),
+        "events_attendee.check_in",
+        json!({"id": att}),
+    );
     assert!(e.is_err());
 }
 
@@ -739,8 +849,20 @@ fn e7_check_in_cancelled_attendee_is_refused() {
     let cat = category(&app);
     let ev = event(&app, &cat);
     let att = attendee(&app, &ev, "Lisa", 1);
-    ok(&app, Surface::Rest, &manager(), "events_attendee.cancel", json!({"id": att}));
-    let e = run(&app, Surface::Rest, &door(), "events_attendee.check_in", json!({"id": att}));
+    ok(
+        &app,
+        Surface::Rest,
+        &manager(),
+        "events_attendee.cancel",
+        json!({"id": att}),
+    );
+    let e = run(
+        &app,
+        Surface::Rest,
+        &door(),
+        "events_attendee.check_in",
+        json!({"id": att}),
+    );
     assert!(e.is_err());
 }
 
@@ -760,7 +882,13 @@ fn e7_door_cannot_add_or_cancel_attendees() {
     assert!(e.is_err());
     // Cannot cancel
     let att = attendee(&app, &ev, "Lisa", 1);
-    let e = run(&app, Surface::Rest, &door(), "events_attendee.cancel", json!({"id": att}));
+    let e = run(
+        &app,
+        Surface::Rest,
+        &door(),
+        "events_attendee.cancel",
+        json!({"id": att}),
+    );
     assert!(e.is_err());
 }
 
@@ -773,7 +901,13 @@ fn e8_expected_and_arrived_on_the_event() {
     let ev = event(&app, &cat);
     attendee(&app, &ev, "Lisa", 3);
     let att2 = attendee(&app, &ev, "Erik", 2);
-    ok(&app, Surface::Rest, &door(), "events_attendee.check_in", json!({"id": att2}));
+    ok(
+        &app,
+        Surface::Rest,
+        &door(),
+        "events_attendee.check_in",
+        json!({"id": att2}),
+    );
     let r = get_event(&app, &ev);
     assert_eq!(r["expected_people"], 5);
     assert_eq!(r["arrived_people"], 2);

@@ -1116,7 +1116,12 @@ const CONNECTOR_RETURN_PINS: &[(&str, &str)] = &[
 #[tokio::test]
 async fn with_a_brand_row_the_return_pages_of_the_oauth_callback_say_the_name_of_the_instance() {
     let app = crate::app::App::new();
-    let state = obop_http::HttpState::new(app.dispatcher.clone(), Arc::new(DevAuth));
+    let state = obop_http::HttpState::new(
+        app.dispatcher.clone(),
+        Arc::new(DevAuth {
+            dispatcher: app.dispatcher.clone(),
+        }),
+    );
     state.set_connectors(app.connectors.clone());
     let router = obop_http::router(state, None);
     let pages = |router: axum::Router| async move {

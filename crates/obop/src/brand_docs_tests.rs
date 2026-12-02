@@ -741,7 +741,9 @@ fn flaky_server() -> (Arc<Flaky>, App, axum::Router) {
     let router = obop_http::router(
         obop_http::HttpState::with_mcp(
             app.dispatcher.clone(),
-            Arc::new(DevAuth),
+            Arc::new(DevAuth {
+                dispatcher: app.dispatcher.clone(),
+            }),
             McpConfig::default(),
         ),
         None,

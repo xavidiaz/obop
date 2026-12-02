@@ -960,11 +960,9 @@ fn open_app_with(o: &Opts, seed_allowed: bool) -> Result<App, ExitCode> {
 
 fn authenticator(app: &App, o: &Opts) -> Arc<dyn Authenticator> {
     if o.dev_auth {
-        // A customer's build: the dev principals also hold the groups of its modules.
-        match app.customer_groups() {
-            groups if groups.is_empty() => Arc::new(DevAuth),
-            groups => Arc::new(app::DevAuthPlus(groups)),
-        }
+        Arc::new(DevAuth {
+            dispatcher: app.dispatcher.clone(),
+        })
     } else {
         let a = Auth::new(app.store.backend());
         // The set-up page (D96): the first administrator gets what `obop admin create NAME
@@ -2337,7 +2335,12 @@ mod tests {
         let app = App::new();
         app.seed_demo();
         obop_http::router(
-            obop_http::HttpState::new(app.dispatcher.clone(), Arc::new(DevAuth)),
+            obop_http::HttpState::new(
+                app.dispatcher.clone(),
+                Arc::new(DevAuth {
+                    dispatcher: app.dispatcher.clone(),
+                }),
+            ),
             None,
         )
     }

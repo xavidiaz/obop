@@ -53,7 +53,12 @@ pub(crate) fn lead_update_in_two_batches(app: &App) {
 }
 
 fn router(app: &App) -> axum::Router {
-    router_with(app, Arc::new(DevAuth))
+    router_with(
+        app,
+        Arc::new(DevAuth {
+            dispatcher: app.dispatcher.clone(),
+        }),
+    )
 }
 
 fn router_with(app: &App, auth: Arc<dyn obop_commands::Authenticator>) -> axum::Router {

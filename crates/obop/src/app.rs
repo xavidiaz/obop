@@ -248,27 +248,22 @@ impl App {
 
 /// Development principals, selected by bearer token. Test values only: the server binds to
 /// localhost and real authentication (D33) replaces this before any non-local use.
-pub(crate) fn dev_principal(token: &str) -> Option<Principal> {
-    const ALL: &[&str] = &[
-        "base.user",
-        "privacy.officer",
-        "product.user",
-        "product.manager",
-        "product.cost_viewer",
-        "crm.user",
-        "sales.user",
-        "invoicing.user",
-        "invoicing.manager",
-        "connectors.user",
-        "connectors.admin",
-        "mileage.driver",
-        "mileage.reviewer",
-        "mileage.admin",
-        "api.import_map_read",
-    ];
+///
+/// `dev-admin` and `dev-agent` resolve with every group the registry knows at call time, so
+/// groups from installed packages and customer modules are included. `dev-sales` keeps a fixed
+/// list (tests rely on its limited groups).
+pub(crate) fn dev_principal(token: &str, dispatcher: &Dispatcher) -> Option<Principal> {
     match token {
-        "dev-admin" => Some(Principal::user("dev-admin", ALL)),
-        "dev-agent" => Some(Principal::agent("dev-agent", ALL, ALL)),
+        "dev-admin" => {
+            let groups: Vec<String> = dispatcher.known_groups();
+            let refs: Vec<&str> = groups.iter().map(|s| s.as_str()).collect();
+            Some(Principal::user("dev-admin", &refs))
+        }
+        "dev-agent" => {
+            let groups: Vec<String> = dispatcher.known_groups();
+            let refs: Vec<&str> = groups.iter().map(|s| s.as_str()).collect();
+            Some(Principal::agent("dev-agent", &refs, &refs))
+        }
         "dev-sales" => Some(Principal::user(
             "dev-sales",
             &[
@@ -283,12 +278,14 @@ pub(crate) fn dev_principal(token: &str) -> Option<Principal> {
     }
 }
 
-/// `--dev-auth`: the three fixed dev principals as an `Authenticator`. Loopback only.
-pub(crate) struct DevAuth;
+/// `--dev-auth`: the dev principals as an `Authenticator`. Loopback only.
+pub(crate) struct DevAuth {
+    pub dispatcher: Arc<Dispatcher>,
+}
 
 impl Authenticator for DevAuth {
     fn resolve(&self, token: &str) -> Option<Principal> {
-        dev_principal(token)
+        dev_principal(token, &self.dispatcher)
     }
     fn login(&self, _: &str, _: &str) -> Result<String, String> {
         Err("login is disabled with --dev-auth; use a dev token".into())
@@ -298,55 +295,7 @@ impl Authenticator for DevAuth {
     }
 }
 
-/// `--dev-auth` in a customer's build: the same three principals, and `dev-admin` and `dev-agent`
-/// also hold the groups of the customer's modules, which the fixed list above cannot know. Only
-/// those two are widened and only by groups in the own namespace of a module of origin customer
-/// (`probe.reader` for the module `probe`; never `platform.admin` or another module's group, which
-/// a customer module may use but which are not its own), so the stock build
-/// (which uses `DevAuth`) and `dev-sales` are what they always were. Loopback only, as `DevAuth`.
-pub(crate) struct DevAuthPlus(pub(crate) Vec<String>);
-
-impl Authenticator for DevAuthPlus {
-    fn resolve(&self, token: &str) -> Option<Principal> {
-        let mut p = dev_principal(token)?;
-        if matches!(token, "dev-admin" | "dev-agent") {
-            p.groups.extend(self.0.iter().cloned());
-            if let Some(scopes) = p.scopes.as_mut() {
-                scopes.extend(self.0.iter().cloned());
-            }
-        }
-        Some(p)
-    }
-    fn login(&self, user: &str, password: &str) -> Result<String, String> {
-        DevAuth.login(user, password)
-    }
-    fn issue_agent_token(&self, p: &Principal, s: &[String], l: &str) -> Result<String, String> {
-        DevAuth.issue_agent_token(p, s, l)
-    }
-}
-
 impl App {
-    /// Every permission group in the own namespace of a module of a customer's build (none in the
-    /// stock build). A group of another namespace that a customer module uses, such as
-    /// `platform.admin`, is not in the list: `--dev-auth` does not turn it into more power.
-    pub(crate) fn customer_groups(&self) -> Vec<String> {
-        let mut g: Vec<String> = self
-            .modules
-            .iter()
-            .filter(|m| m.meta.origin == obop_registry::Origin::Customer)
-            .flat_map(|m| {
-                let own = format!("{}.", m.id);
-                m.permission_groups()
-                    .into_iter()
-                    .filter(move |g| g.starts_with(&own))
-            })
-            .map(String::from)
-            .collect();
-        g.sort();
-        g.dedup();
-        g
-    }
-
     /// The platform time zone of this process (D72): `OBOP_ZONE`, any IANA name, UTC when it is
     /// unset or blank. An app built in code (tests, `modules check`) is in UTC and reads no
     /// environment; the commands that open the database call this, so a name the pinned

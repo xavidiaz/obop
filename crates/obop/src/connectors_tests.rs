@@ -114,7 +114,7 @@ fn rig_over(store: Store, extra: Vec<obop_connectors::Provider>, row: Option<Bra
     );
     connectors::register(&d, &store, &rt);
     base::seed(&store);
-    let state = obop_http::HttpState::new(d, Arc::new(DevAuth));
+    let state = obop_http::HttpState::new(d.clone(), Arc::new(DevAuth { dispatcher: d }));
     state.set_connectors(rt.clone());
     Rig {
         router: obop_http::router(state, None),

@@ -2523,7 +2523,7 @@ mod tests {
     fn mcp_lists_and_calls_tools() {
         let app = App::new();
         app.seed_demo();
-        let p = app::dev_principal("dev-agent").unwrap();
+        let p = app::dev_principal("dev-agent", &app.dispatcher).unwrap();
         let mut v = obop_mcp::Session::new();
         let list = obop_mcp::handle(
             &app.dispatcher,

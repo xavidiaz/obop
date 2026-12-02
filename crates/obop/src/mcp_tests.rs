@@ -797,7 +797,7 @@ async fn stdio_and_http_list_the_same_tools() {
     for token in ["dev-agent", "dev-sales", "dev-admin"] {
         let sid = session(&r, token).await;
         let http = tools_of(&r, token, &sid).await;
-        let p = app::dev_principal(token).unwrap();
+        let p = app::dev_principal(token, &app.dispatcher).unwrap();
         let mut s = obop_mcp::Session::new();
         let line = obop_mcp::handle(
             &app.dispatcher,

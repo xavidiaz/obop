@@ -12,6 +12,15 @@ An open-source operating system for businesses: accounting, invoicing, sales, CR
 
 The repository `SpaceCorps/obop` is public (since 2026-10-26). "obop" is a working name pending trademark clearance. The project is self-funded; the team is the owner plus AI agents. Whether that is enough to deliver on schedule is a named risk, not an assumption.
 
+
+## VenueDesk
+
+This fork is the backend for [VenueDesk](https://github.com/xavidiaz/VenueDesk), an end-user client app for venue booking and event management. VenueDesk is a React + Vite+ front end (static files) that talks to this OBOP instance through its REST API, using the **Venue Bookings** and **Events** modules (`packages/venue_bookings.toml`, `packages/events.toml`).
+
+- **Live demo:** https://venuedesk.lab.xavidiaz.com
+- **Back office:** the OBOP admin UI for the same instance runs alongside it, reachable from the owner's network.
+- **Specs:** [docs/spec/venue-bookings.md](docs/spec/venue-bookings.md) and [docs/spec/events.md](docs/spec/events.md).
+
 ## What makes it different
 
 These are design commitments of the documents; the Status section says what exists today.

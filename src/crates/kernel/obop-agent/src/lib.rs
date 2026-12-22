@@ -1,0 +1,37 @@
+//! The in-app agent (D110, docs/spec/hosted-ai.md section 4).
+//!
+//! The agent is a principal that uses the command catalogue and nothing else: each turn runs as the
+//! signed-in person's agent (`<person>/agent`), narrowed to the groups of the tools the autonomy
+//! level offers, through the one `Dispatcher`, so permissions, masking, field limits, the audit
+//! log and the approvals inbox (D97) are the ordinary ones. At the levels that propose, a change
+//! is stored as a plan and waits for a person; the agent never approves, and users, keys, tokens,
+//! billing, HR and credit scoring are never among its tools.
+//!
+//! - [`llm`]: the model client (`AnthropicLlm` for the Messages API of the llmproxy, `FakeLlm`
+//!   for tests).
+//! - [`catalogue`]: the tools of a turn, from the generator that MCP uses.
+//! - [`chat`]: a chat's storage: keyed reads, the step written under the chat's lock, the lease of
+//!   a running turn, the history a retry replays, the delete.
+//! - [`egress`]: the instance's data-flow policy, read before every call to the model.
+//! - [`turn`]: the loop with its caps.
+//! - [`vault`]: the mask vault of a chat, sealed, one per chat.
+//! - [`settings`]: `OBOP_AI*` and the `ai` settings (`enabled`, `autonomy`, `disabled_modules`).
+//! - [`module`]: the built-in module `ai` (sessions, messages, `ai.send`, `ai.status`, the
+//!   autonomy commands).
+
+pub mod catalogue;
+pub mod chat;
+pub mod egress;
+pub mod llm;
+pub mod module;
+pub mod settings;
+pub mod turn;
+pub mod vault;
+
+pub use llm::{Allowance, AnthropicLlm, FakeLlm, Llm, LlmError, LlmReply, LlmRequest};
+pub use module::{Agent, module, register};
+pub use settings::Config;
+pub use turn::{Caps, NewMessage, RecordError, Status, TurnInput, run_turn};
+
+#[cfg(test)]
+mod tests;

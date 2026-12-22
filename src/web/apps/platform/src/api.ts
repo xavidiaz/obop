@@ -1,0 +1,110 @@
+import type { Factor } from "@obop/ui";
+
+export type Instance = {
+  id: string;
+  name: string;
+  slug: string;
+  status:
+    | "awaiting_payment"
+    | "provisioning"
+    | "running"
+    | "past_due"
+    | "suspended"
+    | "failed"
+    | "deleting";
+  url: string;
+  error: string;
+  /** What the background job is doing right now. */
+  phase: string;
+  /** D110: the plan, how much the agent does on its own (0 to 3), the end of the paid period. */
+  plan: PlanId | "";
+  autonomy: number;
+  paid_until: number;
+  /** The instance has an AI key, so its allowance can be read. */
+  ai: boolean;
+  /** The instance has a subscription, so the billing portal exists. */
+  billing: boolean;
+};
+
+export type PlanId = "solo" | "team" | "business";
+
+export type Plan = {
+  id: PlanId;
+  name: string;
+  price_eur: number;
+  currency: string;
+  instances: number;
+  ai_cap_usd: number;
+  approx_tokens: number;
+  models: string[];
+  rpm: number;
+};
+
+export type AiUsage = {
+  spend_usd: number;
+  cap_usd: number;
+  approx_tokens_used: number;
+  approx_tokens_cap: number;
+  resets_at: string | null;
+};
+
+export type Result<T> =
+  | { ok: true; value: T }
+  | { ok: false; error: string; status: number; code: string };
+
+/** The code of a call that got no answer at all: status 0, `serverMessage` words it. */
+export const NETWORK = "network";
+
+async function request<T>(
+  token: string,
+  method: string,
+  path: string,
+  body?: object,
+): Promise<Result<T>> {
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: {
+        "content-type": "application/json",
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    // The network dropped, the server is restarting or the request was blocked. Never a
+    // rejection: a page must not freeze on "loading" or stay busy because a request was lost
+    // (D110, audit SGN12). Whether the server saw it first is unknown.
+    return { ok: false, error: NETWORK, status: 0, code: NETWORK };
+  }
+  const json = await res.json().catch(() => ({}));
+  return res.ok
+    ? { ok: true, value: json as T }
+    : { ok: false, error: json.error ?? res.statusText, status: res.status, code: json.code ?? "" };
+}
+
+export const signup = (email: string, password: string) =>
+  request<{ token: string }>("", "POST", "/api/platform/signup", { email, password });
+/** A sign-in step: a session, or the demand for a second factor (D53). */
+export type LoginStep = { token?: string; mfa_required?: boolean; mfa_token?: string };
+export const login = (email: string, password: string) =>
+  request<LoginStep>("", "POST", "/api/platform/login", { email, password });
+export const loginMfa = (mfaToken: string, factor: Factor) =>
+  request<LoginStep>("", "POST", "/api/platform/login/mfa", { mfa_token: mfaToken, ...factor });
+export const list = (token: string) =>
+  request<{ instances: Instance[] }>(token, "GET", "/api/platform/instances");
+/** The reply carries the instance's fields, and `checkout_url` when payment comes first. */
+export const create = (token: string, name: string, plan: PlanId, autonomy: number) =>
+  request<Instance & { checkout_url: string | null }>(token, "POST", "/api/platform/instances", {
+    name,
+    plan,
+    autonomy,
+  });
+export const plans = () =>
+  request<{ plans: Plan[]; billing?: boolean }>("", "GET", "/api/platform/plans");
+export const billingPortal = (token: string, id: string) =>
+  request<{ url: string }>(token, "POST", `/api/platform/instances/${id}/billing-portal`, {});
+export const aiUsage = (token: string, id: string) =>
+  request<AiUsage>(token, "GET", `/api/platform/instances/${id}/ai-usage`);
+export const remove = (token: string, id: string) =>
+  request<Instance>(token, "POST", `/api/platform/instances/${id}/delete`, {});

@@ -1,0 +1,674 @@
+import type { Locator, Page } from "@playwright/test";
+import { tr } from "../support/catalogue.ts";
+import { aiUrl, appUrl, fakeModelBinary } from "../support/env.ts";
+import { expect, test, type Api } from "../support/fixtures.ts";
+
+// The AI assistant's panel (D110, docs/spec/hosted-ai.md section 5) in the real built app, against the
+// real server and a scripted model. The `ai` instance (support/serve.ts) is given a model: the
+// `fake_anthropic` example of obop-agent, which answers the Messages shape with a fixed script and
+// calls no real model. What it does with what a person types:
+//   "create"                       asks for the tool lead__create (a lead titled "Created by the fake agent")
+//   "list" or "leads"              asks for lead__list
+//   "budget"                       answers the proxy's budget error (the allowance is used)
+//   after a tool's answer          says what the tool answered
+//   anything else                  "Hello from the fake model."
+// so the words typed below keep clear of those four. The other instances have no model.
+//
+// Every question ends in a number made from the clock, so a chat found by its title or its words is
+// this test's own, whatever the earlier tests (or an earlier run of this one) left in the history.
+
+const FAKE_ANSWER = "Hello from the fake model.";
+const FAKE_LEAD = "Created by the fake agent";
+
+test.skip(
+  !fakeModelBinary() && !process.env.CI,
+  "build it first: cargo build -p obop-agent --example fake_anthropic",
+);
+
+let counter = 0;
+const tag = () => `${Date.now().toString().slice(-9)}${++counter}`;
+
+const aiButton = (page: Page) => page.getByRole("button", { name: "AI assistant", exact: true });
+const sheet = (page: Page) => page.getByRole("dialog", { name: "AI assistant" });
+const composer = (scope: Page | Locator) =>
+  scope.getByRole("textbox", { name: "Message the assistant" });
+const history = (scope: Page | Locator) =>
+  scope.getByRole("complementary", { name: "Chat history" });
+const thread = (scope: Page | Locator) => scope.getByRole("log");
+const search = (page: Page) => page.getByRole("searchbox", { name: "Search your chats" });
+/** The chip beside the composer; its name says the level it is at. */
+const chip = (page: Page, level: string) =>
+  page.getByRole("button", { name: `Autonomy: ${level}. Change` });
+
+/** Say something in the open panel and wait until the assistant has answered it (`answer` is a text of the reply). */
+async function say(scope: Page | Locator, text: string, answer: string | RegExp) {
+  await composer(scope).fill(text);
+  await composer(scope).press("Enter");
+  await expect(thread(scope)).toContainText(answer);
+  await expect(composer(scope)).toBeEnabled();
+}
+
+/** A chat made through the API as `who` (the panel's own flows are tried elsewhere); returns its id. */
+async function chat(api: Api, who: "sam" | "dana" | "root", text: string): Promise<string> {
+  const said = await api.run(who, "ai.send", { text });
+  expect(said.status, JSON.stringify(said)).toBe("ok");
+  return said.session;
+}
+
+test.describe("the assistant on an instance that has a model", () => {
+  test.use({ baseURL: aiUrl() });
+
+  test("a button beside the account menu opens the panel, Ctrl+J too; a first question is answered and named", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    await signIn("sam");
+    const button = aiButton(page);
+    await expect(button).toBeVisible();
+    // In the top bar, the last control before the account menu, on the same row.
+    const before = await button.evaluate((el) => {
+      let own: Element = el; // the button may sit in a wrapper (its tooltip)
+      while (own.parentElement && !own.parentElement.classList.contains("topbar"))
+        own = own.parentElement;
+      return {
+        inTopbar: !!own.parentElement,
+        next: own.nextElementSibling?.className ?? "",
+      };
+    });
+    expect(before).toEqual({ inTopbar: true, next: "systray" });
+    const account = page.getByRole("button", { name: "Account", exact: true });
+    const [a, m] = [await button.boundingBox(), await account.boundingBox()];
+    expect(a!.x + a!.width, "the AI button is left of the account menu").toBeLessThanOrEqual(m!.x);
+    expect(Math.abs(a!.y + a!.height / 2 - (m!.y + m!.height / 2))).toBeLessThan(a!.height);
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+
+    // The button opens the panel, a sheet with its welcome and the composer; Escape closes it.
+    await button.click();
+    await expect(sheet(page)).toBeVisible();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(sheet(page).getByRole("heading", { name: "How can I help?" })).toBeVisible();
+    await expect(composer(sheet(page))).toBeEnabled();
+    await page.keyboard.press("Escape");
+    await expect(sheet(page)).toHaveCount(0);
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+
+    // Ctrl+J (Cmd+J on a Mac) toggles it from anywhere.
+    await page.keyboard.press("ControlOrMeta+j");
+    await expect(sheet(page)).toBeVisible();
+    await page.keyboard.press("ControlOrMeta+j");
+    await expect(sheet(page)).toHaveCount(0);
+    await page.keyboard.press("ControlOrMeta+j");
+    await expect(sheet(page)).toBeVisible();
+
+    // The first question: the person's words and the scripted answer show, and the chat takes its
+    // name from the question, not "New chat".
+    const question = `What is the status of the Kestrel project ${tag()}?`;
+    await say(sheet(page), question, FAKE_ANSWER);
+    await expect(thread(sheet(page))).toContainText(question);
+
+    // The history lists it under a day heading.
+    await sheet(page).getByRole("button", { name: "Chat history" }).click();
+    const list = history(sheet(page));
+    await expect(list.getByRole("heading", { name: "Today", level: 3 })).toBeVisible();
+    const row = list.getByRole("button", { name: question, exact: true });
+    await expect(row).toHaveCount(1);
+    await expect(list.getByText("New chat")).toHaveCount(0);
+
+    // After a reload the chat and both of its messages are still there.
+    await page.reload();
+    await expect(button).toBeVisible();
+    await button.click();
+    await sheet(page).getByRole("button", { name: "Chat history" }).click();
+    await expect(row).toHaveCount(1);
+    await row.click();
+    await expect(thread(sheet(page))).toContainText(question);
+    await expect(thread(sheet(page))).toContainText(FAKE_ANSWER);
+    // The level is the instance's and `ai.autonomy_set` is for administrators, so the composer has no
+    // chip for sam (audit UI9). The server answers a command a person may not run exactly as it
+    // answers one that does not exist, 404 with {"error":"not found"}, never 403 (see
+    // permissions.spec.ts). The administrator's test is the control that the command is there.
+    // "No chip" is only worth something once the page has settled: the chip waits for the command
+    // catalogue, and so does the approvals entry, which is drawn after it has been read. Without the
+    // wait the count is zero before the chip could have come.
+    await expect(page.getByRole("link", { name: /^Approvals, / })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Autonomy:/ })).toHaveCount(0);
+    const refused = await api.post("/api/ai/autonomy_set", { level: 3 }, await api.token("sam"));
+    expect(refused.status).toBe(404);
+    expect(refused.json).toMatchObject({ error: "not found" });
+    // What the server holds agrees: one chat, titled by the question, two messages.
+    const chats = (await api.run("sam", "ai_session.list")).filter(
+      (c: any) => c.title === question,
+    );
+    expect(chats).toHaveLength(1);
+    expect(chats[0].message_count).toBe(2);
+  });
+
+  test("a change the assistant proposes waits in the approvals inbox, and the record exists only once the person approves", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    // At the default level (Assistant) every change is a proposal. Leads with the scripted title, now.
+    const leads = async () =>
+      (
+        await api.run("sam", "lead.list", {
+          filter: [{ field: "title", op: "eq", value: FAKE_LEAD }],
+        })
+      ).length as number;
+    const before = await leads();
+    await signIn("sam");
+    await aiButton(page).click();
+    await say(sheet(page), `Please create a new lead for me ${tag()}`, "The tool answered");
+
+    // The assistant used a tool, and says so in a folded step; its change is a card that waits.
+    const steps = sheet(page).locator("details.ai-steps");
+    await expect(steps.locator("summary").first()).toHaveText("Used 1 tool");
+    const card = sheet(page).getByRole("link", { name: /Waiting for your approval/ });
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText("The assistant proposed a change");
+    // Nothing was created by asking.
+    expect(await leads()).toBe(before);
+
+    // The card leads to the approvals inbox, on that very plan, and the sheet is out of the way.
+    const target = (await card.getAttribute("href")) ?? "";
+    expect(target).toMatch(/^#\/approvals\?id=[0-9a-zA-Z-]+$/);
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`${target.replace("?", "\\?")}$`));
+    await expect(sheet(page)).toHaveCount(0);
+    const panel = page.locator("aside[data-plan-panel]");
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole("heading", { level: 2 })).toContainText("An agent asks to");
+    expect(await leads()).toBe(before);
+
+    // The person approves; only then is the lead made.
+    await panel.getByRole("button", { name: "Approve and create" }).click();
+    await expect(page.locator(".toast").filter({ hasText: "Approved." })).toBeVisible();
+    expect(await leads()).toBe(before + 1);
+    // It is there for the person to see, as a card on the leads board.
+    await page.goto("/#/crm/lead");
+    await expect(page.getByRole("article", { name: FAKE_LEAD, exact: true })).toHaveCount(
+      before + 1,
+    );
+
+    // The turn is in the security log: who, the level, the model, the tool call and the proposal.
+    const log = (await api.run("root", "security_event.list", { limit: 1000 })) as any[];
+    expect(
+      log.some(
+        (e) =>
+          e.kind === "ai_turn" &&
+          e.user === "sam" &&
+          /level 2, model [^,]+, 2 steps, 1 tool calls, 1 proposals, status ok$/.test(e.detail),
+      ),
+    ).toBe(true);
+  });
+
+  test("an administrator changes how much the assistant may do with the chip, once per choice, and it stays after a reload", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    await signIn("root");
+    await aiButton(page).click();
+    try {
+      await expect(chip(page, "Assistant")).toBeVisible();
+      await chip(page, "Assistant").click();
+      const slider = page.getByRole("slider", { name: "How much the agent does" });
+      await expect(slider).toHaveAttribute("aria-valuenow", "2");
+      await slider.focus();
+      // A key press only moves the slider (audit UI9): nothing is stored until the choice is made.
+      await page.keyboard.press("ArrowRight");
+      await expect(slider).toHaveAttribute("aria-valuenow", "3");
+      await expect(slider).toHaveAttribute(
+        "aria-valuetext",
+        /^Full\. Creates and edits records at once/,
+      );
+      expect(await api.run("root", "ai.autonomy_get")).toMatchObject({ level: 2 });
+      // Enter makes the choice: one write, and the chip names the new level once the server has it.
+      await page.keyboard.press("Enter");
+      await expect(chip(page, "Full")).toBeVisible();
+      expect(await api.run("root", "ai.autonomy_get")).toMatchObject({ level: 3, stored: true });
+
+      // The choice is the instance's, not the page's: it is there after a reload.
+      await page.reload();
+      await aiButton(page).click();
+      await expect(chip(page, "Full")).toBeVisible();
+
+      // And back, by the keyboard alone.
+      await chip(page, "Full").focus();
+      await page.keyboard.press("Enter");
+      await page.getByRole("slider", { name: "How much the agent does" }).focus();
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("Enter");
+      await expect(chip(page, "Assistant")).toBeVisible();
+      expect(await api.run("root", "ai.autonomy_get")).toMatchObject({ level: 2, stored: true });
+
+      // Both changes are in the security log, by the administrator.
+      const log = (await api.run("root", "security_event.list", { limit: 1000 })) as any[];
+      const changes = log.filter((e) => e.kind === "ai_autonomy_set" && e.actor === "root");
+      expect(changes.map((e) => e.detail)).toEqual(
+        expect.arrayContaining(["from 2 to 3", "from 3 to 2"]),
+      );
+    } finally {
+      // Leave the level the way the other tests expect it.
+      if ((await api.run("root", "ai.autonomy_get")).level !== 2)
+        await api.run("root", "ai.autonomy_set", { level: 2 });
+    }
+  });
+
+  test("the history is searched in full, a chat is renamed, archived and restored, and deleting one deletes its messages for good", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    const n = tag();
+    // Three chats. The title of the second is cut at 60 characters, so what it is found by, the word
+    // at its end, is in its messages only.
+    const [orchid, falcon] = [
+      `Remind me about the Orchid delivery ${n}`,
+      `Who sent the Falcon parcel ${n}`,
+    ];
+    const heron = `Summarise the latest notes about the Heron account, and mention the word zebrafish${n}`;
+    const heronTitle = `${heron.slice(0, 60)}...`;
+    await chat(api, "sam", orchid);
+    const heronId = await chat(api, "sam", heron);
+    await chat(api, "sam", falcon);
+
+    await signIn("sam", "/ai");
+    const list = history(page);
+    const row = (title: string) => list.getByRole("button", { name: title, exact: true });
+    for (const title of [orchid, heronTitle, falcon]) await expect(row(title)).toBeVisible();
+    await expect(list.getByRole("heading", { name: "Today", level: 3 })).toBeVisible();
+
+    // Search looks at the titles and at every message, after the typing pauses.
+    await search(page).fill(`orchid delivery ${n}`);
+    await expect(row(orchid)).toBeVisible();
+    await expect(row(falcon)).toHaveCount(0);
+    await expect(row(heronTitle)).toHaveCount(0);
+    await search(page).fill(`zebrafish${n}`);
+    await expect(row(heronTitle)).toBeVisible();
+    await expect(row(orchid)).toHaveCount(0);
+    await search(page).fill(`nothing says this ${n}`);
+    await expect(list.getByText("No chat matches.")).toBeVisible();
+    await search(page).fill("");
+    for (const title of [orchid, heronTitle, falcon]) await expect(row(title)).toBeVisible();
+
+    // Archive one: it leaves the list, a search still finds it marked Archived, and Restore brings it back.
+    const actions = (title: string) => list.getByRole("button", { name: `Chat actions: ${title}` });
+    await actions(falcon).click();
+    await page.getByRole("menuitem", { name: "Archive" }).click();
+    await expect(row(falcon)).toHaveCount(0);
+    await expect(row(orchid)).toBeVisible();
+    await search(page).fill(`falcon parcel ${n}`);
+    const archived = list.locator(".ai-session", { hasText: falcon });
+    await expect(archived).toContainText("Archived");
+    await actions(falcon).click();
+    await page.getByRole("menuitem", { name: "Restore" }).click();
+    await expect(archived).not.toContainText("Archived");
+    await search(page).fill("");
+    await expect(row(falcon)).toBeVisible();
+
+    // Open the Heron chat, then delete it: the question first, then it is gone with its messages.
+    await row(heronTitle).click();
+    await expect(thread(page)).toContainText(`zebrafish${n}`);
+    await expect(thread(page)).toContainText(FAKE_ANSWER);
+    await actions(heronTitle).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    const ask = page.getByRole("alertdialog", { name: "Delete this chat?" });
+    await expect(ask).toContainText(
+      `“${heronTitle}” and all its messages are deleted for good. This cannot be undone.`,
+    );
+    await ask.getByRole("button", { name: "Cancel" }).click();
+    await expect(row(heronTitle)).toBeVisible();
+    await actions(heronTitle).click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    await ask.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(row(heronTitle)).toHaveCount(0);
+    // The chat that was open is closed with it.
+    await expect(page.getByRole("heading", { name: "How can I help?" })).toBeVisible();
+    await expect(row(orchid)).toBeVisible();
+    await expect(row(falcon)).toBeVisible();
+
+    // The server really let go of it: no chat, no message, and it stays gone after a reload.
+    const gone = await api.post("/api/ai_session/get", { id: heronId }, await api.token("sam"));
+    expect(gone.status).toBe(400);
+    expect(gone.json.code).toBe("record_not_found");
+    const messages = await api.run("sam", "ai_message.list", {
+      filter: [{ field: "session", op: "eq", value: heronId }],
+    });
+    expect(messages).toEqual([]);
+    await page.reload();
+    await expect(row(orchid)).toBeVisible();
+    await expect(row(heronTitle)).toHaveCount(0);
+
+    // A chat is renamed where it stands, and keeps its new name.
+    const renamed = `Orchid plan ${n}`;
+    await actions(orchid).click();
+    await page.getByRole("menuitem", { name: "Rename" }).click();
+    const field = page.getByRole("textbox", { name: "Name of the chat" });
+    await field.fill(renamed);
+    await field.press("Enter");
+    await expect(row(renamed)).toBeVisible();
+    await expect(row(orchid)).toHaveCount(0);
+    await page.reload();
+    await expect(row(renamed)).toBeVisible();
+  });
+
+  test("a chat is private to the person who had it, an administrator included", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    const n = tag();
+    const secret = `Tell me about the Kingfisher ${n}`;
+    const id = await chat(api, "sam", secret);
+    expect((await api.run("sam", "ai_session.list")).map((c: any) => c.title)).toContain(secret);
+
+    // Another person opens the panel: she has no chats, and a search for sam's words finds nothing.
+    await signIn("dana", "/ai");
+    await expect(history(page).getByText("No chats yet.")).toBeVisible();
+    await expect(history(page).getByText(secret)).toHaveCount(0);
+    await search(page).fill(`kingfisher ${n}`);
+    await expect(history(page).getByText("No chat matches.")).toBeVisible();
+
+    // Nor can she, or the administrator, reach it by any command: it reads as a chat that is not there.
+    for (const who of ["dana", "root"] as const) {
+      const token = await api.token(who);
+      const mine = await api.run(who, "ai_session.list");
+      expect(mine.map((c: any) => c.title)).not.toContain(secret);
+      const found = await api.run(who, "ai_session.search", { q: `kingfisher ${n}` });
+      expect(found.total, `${who} searching`).toBe(0);
+      const messages = await api.run(who, "ai_message.list", {
+        filter: [{ field: "session", op: "eq", value: id }],
+      });
+      expect(messages, `${who} reading its messages`).toEqual([]);
+      for (const [command, body] of [
+        ["ai_session/get", { id }],
+        ["ai_session/update", { id, title: "mine now" }],
+        ["ai_session/delete", { id }],
+        ["ai/send", { session: id, text: "may I continue this?" }],
+      ] as const) {
+        const r = await api.post(`/api/${command}`, body, token);
+        expect(r.status, `${who} ${command}`).toBe(400);
+        expect(r.json.code, `${who} ${command}`).toBe("record_not_found");
+      }
+    }
+    // And it is still sam's, whole.
+    const kept = await api.run("sam", "ai_message.list", {
+      filter: [{ field: "session", op: "eq", value: id }],
+    });
+    expect(kept.map((m: any) => m.role)).toEqual(["user", "assistant"]);
+  });
+
+  test("a spent allowance is told in plain words; the question the server stored is in the chat, not back in the composer", async ({
+    page,
+    signIn,
+  }) => {
+    await signIn("sam");
+    await aiButton(page).click();
+    // The scripted model answers a question about the budget with the proxy's budget error.
+    const words = `What is left of the budget this month ${tag()}?`;
+    await composer(sheet(page)).fill(words);
+    await composer(sheet(page)).press("Enter");
+    // The panel's own notice (its title is exactly this) and, in the thread, the sentence the server
+    // wrote into the chat for the turn that stopped (it says more, so it is not an exact match).
+    const notice = sheet(page).getByText("This month's AI allowance is used", { exact: true });
+    await expect(notice).toBeVisible();
+    await expect(
+      sheet(page).getByText("You can read your chats. The assistant answers again when"),
+    ).toBeVisible();
+    // The server stores the question before it asks the model, so the chat has it once: it is read
+    // back into the thread, and the composer is empty (the words would otherwise be sent twice) and
+    // waits, because the allowance is used (audit ABU7, UI3).
+    await expect(thread(sheet(page)).locator(".ai-msg.mine")).toHaveCount(1);
+    await expect(thread(sheet(page))).toContainText(words);
+    await expect(composer(sheet(page))).toHaveValue("");
+    await expect(composer(sheet(page))).toBeDisabled();
+    await expect(sheet(page).getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+    // The model did not answer and no answer is made up for it: the one assistant message is the
+    // note the server wrote for a turn that stopped, which says what happened and that nothing changed.
+    const notes = thread(sheet(page)).locator(".ai-msg:not(.mine)");
+    await expect(notes).toHaveCount(1);
+    await expect(notes).toContainText("This month's AI allowance is used");
+    await expect(notes).toContainText("Nothing was changed.");
+  });
+
+  test("the administrator can switch the assistant off for everybody in Customize, and on again", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    const switchOf = page.getByRole("switch", { name: "Turn the AI assistant on" });
+    await signIn("root", "/customize/ai?tab=ai");
+    await expect(switchOf).toBeChecked();
+    await expect(aiButton(page)).toBeVisible();
+    try {
+      // The box is controlled: it changes when the setting is saved, so it is clicked, then waited for.
+      await switchOf.click();
+      await expect(switchOf).not.toBeChecked();
+      // The button is gone at once, and stays gone after a reload.
+      await expect(aiButton(page)).toHaveCount(0);
+      await page.reload();
+      await expect(switchOf).not.toBeChecked();
+      await expect(aiButton(page)).toHaveCount(0);
+      // For everybody: sam's status says off, and what he sends is answered "disabled", not asked of a model.
+      expect(await api.run("sam", "ai.status")).toMatchObject({ enabled: false });
+      const sent = await api.run("sam", "ai.send", { text: "Anybody there?" });
+      expect(sent).toMatchObject({ status: "disabled", messages: [], plan_ids: [] });
+
+      await switchOf.click();
+      await expect(switchOf).toBeChecked();
+      await expect(aiButton(page)).toBeVisible();
+      expect(await api.run("sam", "ai.status")).toMatchObject({ enabled: true });
+    } finally {
+      // The setting is the instance's: put it back whatever happened above.
+      const now = JSON.parse((await api.run("root", "setting.get", { id: "instance" })).value);
+      if (now.ai?.enabled === false)
+        await api.run("root", "setting.update", {
+          id: "instance",
+          value: JSON.stringify({ ...now, ai: { ...now.ai, enabled: true } }),
+        });
+    }
+  });
+
+  // The instance settings are one object that the theme, the apps, the sign-in policy and the AI
+  // switches share. The page keeps a copy of it, and the writers of the other screens used to save
+  // that copy whole, so "Set for everyone" on the Theme tab put back an assistant that had just been
+  // switched off, and the level somebody else had chosen meanwhile (audit API1, UI10).
+  test("'Set for everyone' on the Theme tab keeps what was changed in the AI settings, here or elsewhere", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    const switchOf = page.getByRole("switch", { name: "Turn the AI assistant on" });
+    const before = (await api.run("root", "setting.get", { id: "instance" })).value as string;
+    try {
+      await signIn("root", "/customize/ai?tab=ai");
+      await expect(switchOf).toBeChecked();
+      await switchOf.click();
+      await expect(switchOf).not.toBeChecked();
+      // Another administrator chooses a level while this page is open: the page's copy has not seen it.
+      await api.run("root", "ai.autonomy_set", { level: 1 });
+
+      // To another screen of the same page, with no reload, and save the theme for everyone.
+      await page.getByRole("tab", { name: "Theme" }).click();
+      await page.getByRole("button", { name: "Rose" }).click();
+      await page.getByRole("button", { name: "Set for everyone" }).click();
+      await expect(
+        page.locator(".toast").filter({ hasText: "Set as the default for everyone" }),
+      ).toBeVisible();
+
+      // The theme is saved, and the assistant is still off, at the level that was chosen meanwhile.
+      const now = JSON.parse((await api.run("root", "setting.get", { id: "instance" })).value);
+      expect(now.theme).toMatchObject({ accent: "#d6336c" });
+      expect(now.ai).toMatchObject({ enabled: false, autonomy: 1 });
+      expect(await api.run("sam", "ai.status")).toMatchObject({ enabled: false, level: 1 });
+    } finally {
+      await api.run("root", "setting.update", { id: "instance", value: before });
+    }
+  });
+});
+
+// The panel at the narrowest widths and in the longest languages (audit UI7, UI8, UI11): the sheet and
+// its header fit the screen, the names of the four levels do not run into each other, and the way in
+// is there at 320 px, where the bar has no room for its button. The numbers are those of the boxes in
+// the real browser; nothing is saved of the pictures.
+for (const language of ["en", "de", "fi"] as const) {
+  test.describe(`the assistant fits a phone, in ${language}`, () => {
+    test.use({ baseURL: aiUrl(), language });
+
+    for (const width of [320, 375, 768]) {
+      test(`at ${width} px the sheet, its header and the level names fit`, async ({
+        page,
+        signIn,
+      }) => {
+        await page.setViewportSize({ width, height: 820 });
+        await signIn("root");
+        const entry = page.locator("button.ai-entry");
+        if (width <= 336) {
+          // 21rem: the bar's button gives way, and the account menu carries the way in.
+          await expect(entry).toBeHidden();
+          await page.locator(".avatar-btn").click();
+          await page.getByRole("menuitem", { name: tr(language, "AI assistant") }).click();
+        } else {
+          await expect(entry).toBeVisible();
+          await entry.click();
+        }
+        // The account menu opens the full page (as the approvals item does); the bar's button, the sheet.
+        const where = width <= 336 ? "section.ai-page" : "[role=dialog].ai-sheet";
+        const sheet = page.locator(where);
+        await expect(sheet).toBeVisible();
+        await expect(sheet.locator(".ai-head")).toBeVisible();
+        // Settled: the composer is there and the chip (an administrator's) has been drawn.
+        await expect(sheet.locator("textarea")).toBeEnabled();
+        await expect(sheet.locator("button.ai-chip")).toBeVisible();
+
+        // A panel that is still sliding in sits a few pixels to the side: measure it at rest.
+        const atRest = () =>
+          page.evaluate(() =>
+            Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))),
+          );
+        const measured = async () => {
+          await atRest();
+          return page.evaluate((where) => {
+            const vw = document.documentElement.clientWidth;
+            const sheet = document.querySelector<HTMLElement>(where)!;
+            const head = sheet.querySelector<HTMLElement>(".ai-head")!;
+            const outside: string[] = [];
+            for (const el of sheet.querySelectorAll<HTMLElement>("*")) {
+              const r = el.getBoundingClientRect();
+              if (r.width && el.closest("[hidden], [aria-hidden=true], .sr-only") === null)
+                if (r.right > vw + 1 || r.left < -1)
+                  outside.push(
+                    `${el.tagName.toLowerCase()}.${el.className} ${Math.round(r.left)}..${Math.round(r.right)}`,
+                  );
+            }
+            return {
+              vw,
+              sheet: { scroll: sheet.scrollWidth, client: sheet.clientWidth },
+              head: { scroll: head.scrollWidth, client: head.clientWidth },
+              page: document.documentElement.scrollWidth,
+              outside,
+            };
+          }, where);
+        };
+        let m = await measured();
+        expect(
+          m.sheet.scroll,
+          `the sheet scrolls sideways: ${JSON.stringify(m)}`,
+        ).toBeLessThanOrEqual(m.sheet.client);
+        expect(m.head.scroll, `the header overflows: ${JSON.stringify(m)}`).toBeLessThanOrEqual(
+          m.head.client,
+        );
+        expect(m.page, `the page scrolls sideways: ${JSON.stringify(m)}`).toBeLessThanOrEqual(m.vw);
+        expect(m.outside).toEqual([]);
+
+        // The slider's names: four, side by side, none on top of its neighbour, all inside the screen.
+        await sheet.locator("button.ai-chip").click();
+        const names = page.locator(".ai-slider-names li");
+        await expect(names).toHaveCount(4);
+        await atRest();
+        const boxes = await names.evaluateAll((items) =>
+          items.map((li) => {
+            const r = li.getBoundingClientRect();
+            return { left: r.left, right: r.right, width: r.width, text: li.textContent ?? "" };
+          }),
+        );
+        for (let i = 0; i < boxes.length; i++) {
+          expect(boxes[i]!.width, `${boxes[i]!.text} has a box`).toBeGreaterThan(0);
+          expect(boxes[i]!.left).toBeGreaterThanOrEqual(-1);
+          expect(boxes[i]!.right).toBeLessThanOrEqual(width + 1);
+          if (i > 0)
+            expect(
+              boxes[i - 1]!.right,
+              `${boxes[i - 1]!.text} runs into ${boxes[i]!.text}`,
+            ).toBeLessThanOrEqual(boxes[i]!.left + 1);
+        }
+        m = await measured();
+        expect(
+          m.page,
+          `the page scrolls sideways with the slider open: ${JSON.stringify(m)}`,
+        ).toBeLessThanOrEqual(m.vw);
+        expect(m.outside).toEqual([]);
+        await page.keyboard.press("Escape");
+      });
+    }
+  });
+}
+
+test.describe("the page of the assistant on a narrow screen", () => {
+  test.use({ baseURL: aiUrl() });
+
+  // Below 50rem the history and the chat do not fit side by side: one shows at a time, and a button in
+  // the header goes between them (audit UI11). Above it both stand side by side and there is no button.
+  test("reaches the history by the header's button below 50rem, and shows both above it", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    const question = `Where is the Plover invoice ${tag()}?`;
+    await chat(api, "sam", question);
+    await page.setViewportSize({ width: 700, height: 820 });
+    await signIn("sam", "/ai");
+    const toggle = page.getByRole("button", { name: "Chat history", exact: true });
+    await expect(toggle).toBeVisible();
+    await expect(history(page)).toBeHidden();
+    await toggle.click();
+    await expect(history(page)).toBeVisible();
+    const row = history(page).getByRole("button", { name: question, exact: true });
+    await expect(row).toBeVisible();
+    // Choosing a chat shows it, and the button is back to opening the history.
+    await row.click();
+    await expect(thread(page)).toContainText(question);
+    await expect(page.getByRole("button", { name: "Chat history", exact: true })).toBeVisible();
+
+    await page.setViewportSize({ width: 1200, height: 820 });
+    await expect(history(page)).toBeVisible();
+    await expect(thread(page)).toBeVisible();
+    await expect(page.locator(".ai-page .ai-history-btn")).toBeHidden();
+  });
+});
+
+test.describe("the assistant on an instance with no model", () => {
+  test.use({ baseURL: appUrl() });
+
+  // Not configured is not the same as switched off: the button is there, so a person can see that the
+  // assistant exists and why it is silent, and nothing is asked of a model.
+  test("is there and says that AI is not set up, and sends nothing", async ({
+    page,
+    api,
+    signIn,
+  }) => {
+    expect(await api.run("sam", "ai.status")).toMatchObject({ enabled: true, configured: false });
+    await signIn("sam");
+    await aiButton(page).click();
+    await expect(sheet(page)).toBeVisible();
+    await expect(sheet(page).getByText("AI is not set up")).toBeVisible();
+    await expect(composer(sheet(page))).toBeDisabled();
+    await expect(sheet(page).getByRole("button", { name: "Send", exact: true })).toBeDisabled();
+    // Asked anyway (a script, an old page), the server says so and keeps no chat.
+    const sent = await api.run("sam", "ai.send", { text: "Hello?" });
+    expect(sent).toMatchObject({ status: "not_configured", messages: [] });
+    expect(await api.run("sam", "ai_session.list")).toEqual([]);
+  });
+});

@@ -1,0 +1,1264 @@
+[labels.fi.module]
+name = "Mukauta"
+summary = "Mukauta instanssia: teema, sovellukset, moduulit ja marketplace."
+
+[labels.fi.model.module]
+name = "Moduuli"
+description = "Asennettu moduuli: sisäänrakennettu, ladattu tai moduulikaupasta"
+
+[labels.fi.model.module.field.name]
+label = "Nimi"
+description = "Näyttönimi"
+
+[labels.fi.model.module.field.version]
+label = "Versio"
+description = "Asennettu versio"
+
+[labels.fi.model.module.field.description]
+label = "Kuvaus"
+description = "Mitä moduuli tekee"
+
+[labels.fi.model.module.field.source]
+label = "Lähde"
+description = "builtin, upload tai marketplace"
+
+[labels.fi.model.module.field.models]
+label = "Tietuetyypit"
+description = "Moduulin lisäämät tietuetyypit"
+
+[labels.fi.model.module.field.groups]
+label = "Käyttöoikeusryhmät"
+description = "Käyttöoikeusryhmät, joita moduuli käyttää"
+
+[labels.fi.model.module.action.install]
+label = "Asenna"
+description = "Asenna tai päivitä moduuli obop.toml-tiedostonsa tekstistä tarvittavine riippuvuuksineen"
+
+[labels.fi.model.module.action.uninstall]
+label = "Poista asennus"
+description = "Poista moduuli; sen tiedot jäävät tietokantaan. Evätään, kun jokin toinen moduuli tarvitsee sitä"
+
+[labels.fi.model.marketplace_listing]
+name = "Moduulikaupan moduuli"
+description = "Moduulikaupassa tarjolla oleva moduuli"
+
+[labels.fi.model.marketplace_listing.field.name]
+label = "Nimi"
+description = "Näyttönimi"
+
+[labels.fi.model.marketplace_listing.field.version]
+label = "Versio"
+description = "Uusin versio"
+
+[labels.fi.model.marketplace_listing.field.description]
+label = "Kuvaus"
+description = "Mitä moduuli tekee"
+
+[labels.fi.model.marketplace_listing.field.author]
+label = "Julkaisija"
+description = "Kuka sen julkaisee"
+
+[labels.fi.model.marketplace_listing.field.source]
+label = "Lähde"
+description = "Mistä asennus tuli"
+
+[labels.fi.model.marketplace_listing.field.models]
+label = "Tietuetyypit"
+description = "Moduulin lisäämät tietuetyypit"
+
+[labels.fi.model.marketplace_listing.field.groups]
+label = "Käyttöoikeusryhmät"
+description = "Käyttöoikeusryhmät, joita moduuli käyttää"
+
+[labels.fi.model.marketplace_listing.action.install]
+label = "Asenna"
+description = "Asenna moduuli moduulikaupasta tunnuksen perusteella tarvittavine riippuvuuksineen yhdellä toimenpiteellä"
+
+[labels.fi.model.setting]
+name = "Asetus"
+description = "Koko instanssin asetukset yhtenä JSON-objektina: teema, sovellusvalikon asettelu, tietoturvakäytäntö ja muut. Jokainen henkilö lukee ne, ylläpitäjät kirjoittavat ne; mobiilisovelluksen tunniste ei voi lukea niitä"
+
+[labels.fi.model.setting.field.value]
+label = "Arvo"
+description = "Asetukset JSON-oliona"
+
+[labels.fi.model.security_event]
+name = "Tietoturvatapahtuma"
+description = "Kirjautumiseen liittyvä tietoturvatapahtuma: kaksivaiheisen tunnistautumisen käyttöönotto, palautuskoodin käyttö, nollaus tai lukitus. Vain lisäys."
+
+[labels.fi.model.security_event.field.user]
+label = "Käyttäjä"
+description = "Tili, jota tapahtuma koskee"
+
+[labels.fi.model.security_event.field.kind]
+label = "Tapahtuma"
+description = "Mitä tapahtui: enrol_begin, enrol_confirm, disable, reset, recovery_regenerate, recovery_used, code_failed, lockout, limited_session"
+
+[labels.fi.model.security_event.field.actor]
+label = "Tekijä"
+description = "Kuka sen teki: käyttäjä, ylläpitäjä tai operaattori"
+
+[labels.fi.model.security_event.field.detail]
+label = "Lisätiedot"
+description = "Lyhyt huomautus ilman koodia tai salaisuutta"
+
+[labels.fi.model.security_event.field.at]
+label = "Aika"
+description = "Milloin se tapahtui, UTC-aikana (RFC 3339)"
+
+[labels.fi.model.module.field.summary]
+label = "Yhteenveto"
+description = "Yksi rivi moduulista, näkyy sen kortissa"
+
+[labels.fi.model.module.field.author]
+label = "Tekijä"
+description = "Kuka sen julkaisee"
+
+[labels.fi.model.module.field.authors]
+label = "Tekijät"
+description = "Kaikki tekijät (luettelo)"
+
+[labels.fi.model.module.field.license]
+label = "Lisenssi"
+description = "SPDX-lisenssilauseke, LicenseRef-... tai proprietary"
+
+[labels.fi.model.module.field.license_kind]
+label = "Lisenssin laji"
+description = "spdx, custom, proprietary tai none"
+
+[labels.fi.model.module.field.license_url]
+label = "Lisenssilinkki"
+description = "Linkki yksittäisen lisenssitunnisteen SPDX-sivulle"
+
+[labels.fi.model.module.field.homepage]
+label = "Kotisivu"
+description = "Linkki moduulin kotisivulle"
+
+[labels.fi.model.module.field.repository]
+label = "Koodivarasto"
+description = "Linkki lähdekoodin varastoon"
+
+[labels.fi.model.module.field.documentation]
+label = "Dokumentaatio"
+description = "Linkki dokumentaatioon"
+
+[labels.fi.model.module.field.support]
+label = "Tuki"
+description = "Linkki paikkaan, jossa tukea annetaan"
+
+[labels.fi.model.module.field.keywords]
+label = "Avainsanat"
+description = "Hakusanat (luettelo)"
+
+[labels.fi.model.module.field.categories]
+label = "Luokat"
+description = "Luokat: finance, sales, supply-chain, people, services, marketing, productivity, platform, other"
+
+[labels.fi.model.module.field.icon]
+label = "Kuvake"
+description = "Sisäänrakennetun kuvakkeen nimi"
+
+[labels.fi.model.module.field.maturity]
+label = "Kypsyys"
+description = "stable, beta tai experimental"
+
+[labels.fi.model.module.field.requires_core]
+label = "Vaatii ytimen"
+description = "Ytimen versiot, joilla moduuli toimii, semver-vaatimus"
+
+[labels.fi.model.module.field.compatible]
+label = "Yhteensopiva"
+description = "Täyttääkö käynnissä oleva ydin ytimen vaatimuksen"
+
+[labels.fi.model.module.field.dependencies]
+label = "Riippuvuudet"
+description = "Riippuvuudet vaatimuksineen ja nykytilanteineen (luettelo)"
+
+[labels.fi.model.module.field.dependents]
+label = "Tarvitsijat"
+description = "Asennettujen moduulien tunnisteet, jotka tarvitsevat tätä (luettelo)"
+
+[labels.fi.model.module.field.update_available]
+label = "Päivitys saatavilla"
+description = "Uudempi versio, jota moduulikauppa tarjoaa, jos sellainen on"
+
+[labels.fi.model.module.field.installed_at]
+label = "Asennusaika"
+description = "Milloin asennettu (Unix-sekunteja); tyhjä sisäänrakennetuilla moduuleilla"
+
+[labels.fi.model.module.field.installed_by]
+label = "Asentaja"
+description = "Kuka asensi"
+
+[labels.fi.model.module.field.contents]
+label = "Sisältö"
+description = "Mallit, kentät, toiminnot, hyväksyntävaiheet ja tietoluokat, jotka moduuli ilmoittaa"
+
+[labels.fi.model.module.field.uninstallable]
+label = "Poistettavissa"
+description = "Voidaanko se poistaa nyt"
+
+[labels.fi.model.module.field.uninstall_blockers]
+label = "Poiston estää"
+description = "Mikä estää sen poistamisen (luettelo)"
+
+[labels.fi.model.module.field.warnings]
+label = "Varoitukset"
+description = "Huomautukset, jotka eivät estä mitään, esimerkiksi suljettu lisenssi (luettelo)"
+
+[labels.fi.model.marketplace_listing.field.summary]
+label = "Yhteenveto"
+description = "Yksi rivi moduulista, näkyy sen kortissa"
+
+[labels.fi.model.marketplace_listing.field.authors]
+label = "Tekijät"
+description = "Kaikki tekijät (luettelo)"
+
+[labels.fi.model.marketplace_listing.field.license]
+label = "Lisenssi"
+description = "SPDX-lisenssilauseke, LicenseRef-... tai proprietary"
+
+[labels.fi.model.marketplace_listing.field.license_kind]
+label = "Lisenssin laji"
+description = "spdx, custom, proprietary tai none"
+
+[labels.fi.model.marketplace_listing.field.license_url]
+label = "Lisenssilinkki"
+description = "Linkki yksittäisen lisenssitunnisteen SPDX-sivulle"
+
+[labels.fi.model.marketplace_listing.field.homepage]
+label = "Kotisivu"
+description = "Linkki moduulin kotisivulle"
+
+[labels.fi.model.marketplace_listing.field.repository]
+label = "Koodivarasto"
+description = "Linkki lähdekoodin varastoon"
+
+[labels.fi.model.marketplace_listing.field.documentation]
+label = "Dokumentaatio"
+description = "Linkki dokumentaatioon"
+
+[labels.fi.model.marketplace_listing.field.support]
+label = "Tuki"
+description = "Linkki paikkaan, jossa tukea annetaan"
+
+[labels.fi.model.marketplace_listing.field.keywords]
+label = "Avainsanat"
+description = "Hakusanat (luettelo)"
+
+[labels.fi.model.marketplace_listing.field.categories]
+label = "Luokat"
+description = "Luokat: finance, sales, supply-chain, people, services, marketing, productivity, platform, other"
+
+[labels.fi.model.marketplace_listing.field.icon]
+label = "Kuvake"
+description = "Sisäänrakennetun kuvakkeen nimi"
+
+[labels.fi.model.marketplace_listing.field.maturity]
+label = "Kypsyys"
+description = "stable, beta tai experimental"
+
+[labels.fi.model.marketplace_listing.field.requires_core]
+label = "Vaatii ytimen"
+description = "Ytimen versiot, joilla moduuli toimii, semver-vaatimus"
+
+[labels.fi.model.marketplace_listing.field.compatible]
+label = "Yhteensopiva"
+description = "Täyttääkö käynnissä oleva ydin ytimen vaatimuksen"
+
+[labels.fi.model.marketplace_listing.field.dependencies]
+label = "Riippuvuudet"
+description = "Riippuvuudet vaatimuksineen ja nykytilanteineen (luettelo)"
+
+[labels.fi.model.marketplace_listing.field.dependents]
+label = "Tarvitsijat"
+description = "Asennettujen moduulien tunnisteet, jotka tarvitsevat tätä (luettelo)"
+
+[labels.fi.model.marketplace_listing.field.update_available]
+label = "Päivitys saatavilla"
+description = "Uudempi versio, jota moduulikauppa tarjoaa, jos sellainen on"
+
+[labels.fi.model.marketplace_listing.field.without_dependencies]
+label = "Ilman riippuvuuksia"
+description = "Täytyy olla false tai puuttua: vaadittuja riippuvuuksia ei voi ohittaa"
+
+[labels.fi.model.marketplace_listing.field.installed]
+label = "Asennettu"
+description = "Onko jokin versio asennettu"
+
+[labels.fi.model.marketplace_listing.field.installed_version]
+label = "Asennettu versio"
+description = "Asennettu versio, jos sellainen on"
+
+[labels.fi.model.marketplace_listing.field.installable]
+label = "Asennettavissa"
+description = "Voidaanko se asentaa tänne nyt"
+
+[labels.fi.model.marketplace_listing.field.blockers]
+label = "Esteet"
+description = "Mikä estää asennuksen (luettelo)"
+
+[labels.fi.model.module_plan]
+name = "Asennussuunnitelma"
+description = "Mitä moduulin asentaminen tekisi täällä: vaiheet järjestyksessä, esteet ja varoitukset"
+
+[labels.fi.model.module_plan.action.preview]
+label = "Esikatselu"
+description = "Suunnittele asennus tekemättä sitä: vaiheet järjestyksessä versioineen ja lisensseineen, esteet ja varoitukset. Anna id (moduulikauppa) tai manifest (obop.toml-teksti)"
+
+[labels.fi.model.module_plan.field.manifest]
+label = "Manifesti"
+description = "Syöte: suunniteltavan obop.toml-tiedoston teksti (tai id moduulikaupan paketille)"
+
+[labels.fi.model.module_plan.field.ok]
+label = "Toteutettavissa"
+description = "Onko suunnitelma vailla esteitä"
+
+[labels.fi.model.module_plan.field.root]
+label = "Moduuli"
+description = "Moduuli, jota suunnitelma koskee"
+
+[labels.fi.model.module_plan.field.core_version]
+label = "Ytimen versio"
+description = "Käynnissä olevan ytimen versio"
+
+[labels.fi.model.module_plan.field.steps]
+label = "Vaiheet"
+description = "Asennettavat tai päivitettävät moduulit, riippuvuudet ensin (luettelo)"
+
+[labels.fi.model.module_plan.field.blockers]
+label = "Esteet"
+description = "Mikä estää asennuksen (luettelo)"
+
+[labels.fi.model.module_plan.field.warnings]
+label = "Varoitukset"
+description = "Huomautukset, jotka eivät estä mitään, esimerkiksi suljettu lisenssi (luettelo)"
+
+[labels.fi.model.module.field.steps]
+label = "Vaiheet"
+description = "Asennettavat tai päivitettävät moduulit, riippuvuudet ensin (luettelo)"
+
+[labels.fi.model.marketplace_listing.field.steps]
+label = "Vaiheet"
+description = "Asennettavat tai päivitettävät moduulit, riippuvuudet ensin (luettelo)"
+
+[labels.fi.model.marketplace_listing.field.warnings]
+label = "Varoitukset"
+description = "Huomautukset, jotka eivät estä mitään, esimerkiksi suljettu lisenssi (luettelo)"
+
+[labels.fi.model.module.field.changelog]
+label = "Muutosloki"
+description = "Tämän version julkaisutiedot"
+
+[labels.fi.model.module.field.upgraded_at]
+label = "Päivitetty"
+description = "Milloin viimeksi päivitettiin (Unix-sekunteja); tyhjä, jos ei koskaan"
+
+[labels.fi.model.module.field.rollback_version]
+label = "Palautusversio"
+description = "Versio ennen viimeisintä päivitystä, jos se säilytetään"
+
+[labels.fi.model.module.field.rollback_available]
+label = "Palautus mahdollinen"
+description = "Voiko viimeisen päivityksen perua nyt"
+
+[labels.fi.model.module.field.rollback_blocker]
+label = "Palautuksen este"
+description = "Miksi viimeistä päivitystä ei voi perua, jos sitä ei voi"
+
+[labels.fi.model.module.field.update_changelog]
+label = "Päivityksen muutosloki"
+description = "Tarjottavan version julkaisutiedot"
+
+[labels.fi.model.module.field.update_compatible]
+label = "Päivitys yhteensopiva"
+description = "Voiko tarjottavan version asentaa tänne nyt"
+
+[labels.fi.model.module.field.update_blockers]
+label = "Päivityksen esteet"
+description = "Mikä estää päivityksen tarjottuun versioon (luettelo)"
+
+[labels.fi.model.module.field.update_changes]
+label = "Päivityksen muutokset"
+description = "Mitä tarjottu versio muuttaa malleissa: lisätyt, poistetut ja tyypiltään muuttuneet kentät (luettelo)"
+
+[labels.fi.model.module.field.update_migrations]
+label = "Päivityksen migraatiot"
+description = "Datavaiheet, jotka päivitys ajaisi, sanoin kuvattuna (luettelo)"
+
+[labels.fi.model.module.field.updated]
+label = "Päivitetyt"
+description = "upgrade_all-toiminnon tulos: päivitetyt moduulit (luettelo)"
+
+[labels.fi.model.module.field.skipped]
+label = "Ohitetut"
+description = "upgrade_all-toiminnon tulos: moduulit, joiden päivitys oli estetty, syineen (luettelo)"
+
+[labels.fi.model.module.field.stored_limits]
+label = "Tallennetut arvot rajojen ulkopuolella"
+description = "stored_limits-komennon tulos: jokaiselle rajatulle kentälle tietueet, kuinka monessa on arvo rajojen ulkopuolella, ja pisin teksti (luettelo)"
+
+[labels.fi.model.module.field.not_loaded]
+label = "Lataamattomat"
+description = "not_loaded-komennon tulos: asennetut paketit, joita vastaava prosessi ei ole ladannut, kustakin id, nimi, versio ja syy (luettelo)"
+
+[labels.fi.model.module.action.upgrade]
+label = "Päivitä"
+description = "Päivitä asennettu moduuli moduulikaupan tarjoamaan uudempaan versioon suunnitelman tarvitsemine riippuvuuksineen yhtenä atomisena toimintona. Anna id"
+
+[labels.fi.model.module.action.upgrade_all]
+label = "Päivitä kaikki"
+description = "Päivitä jokainen moduuli, jolla on uudempi versio, jonka tämä instanssi voi ottaa; moduuli, jonka päivitys on estetty, jää ennalleen ja siitä ilmoitetaan"
+
+[labels.fi.model.module.action.stored_limits]
+label = "Tarkista tallennetut arvot"
+description = "Vain luku: jokaiselle kentälle, jolla on pituus, raja tai muoto, tietueiden määrä, kuinka monessa on arvo nyt voimassa olevien rajojen ulkopuolella (asetettu tai tiukennettu kirjoittamisen jälkeen), ja pisin tallennettu teksti. Anna id tarkastellaksesi yhtä moduulia; komento lukee jokaisen tarkasteltavan mallin jokaisen tietueen"
+
+[labels.fi.model.module.action.not_loaded]
+label = "Lataamattomat paketit"
+description = "Vain luku: asennetut paketit, joita vastaava prosessi ei ole ladannut, kustakin syy, esimerkiksi tarvittu moduuli, joka on pois päältä. Tyhjä luettelo tarkoittaa, ettei mitään puutu. Avoimet tilaosoitteet eivät koskaan kerro tätä"
+
+[labels.fi.model.module.action.rollback]
+label = "Palauta"
+description = "Palauta moduuli versioon ennen sen viimeisintä päivitystä, kun tiedot sen sallivat. Anna id"
+
+[labels.fi.model.marketplace_listing.field.changelog]
+label = "Muutosloki"
+description = "Tämän version julkaisutiedot"
+
+[labels.fi.model.instance_update]
+name = "Instanssin päivitys"
+description = "Itse instanssin päivittäminen: käynnissä oleva ja uusin ytimen versio, sopivatko asennetut moduulit siihen, sekä pyyntö ohjaustasolle, joka ajaa päivityksen"
+
+[labels.fi.model.instance_update.field.version]
+label = "Versio"
+description = "start-toiminnon syöte: julkaistu versio, johon päivitetään"
+
+[labels.fi.model.instance_update.field.skip_backup]
+label = "Ohita varmuuskopio"
+description = "start-toiminnon syöte: valitse, kun sinulla on oma varmuuskopio eikä täällä voi ottaa sellaista"
+
+[labels.fi.model.instance_update.field.mode]
+label = "Tila"
+description = "managed (ohjaustaso ajaa päivityksen) tai self_hosted (komennot ajettavaksi itse)"
+
+[labels.fi.model.instance_update.field.current_version]
+label = "Nykyinen versio"
+description = "Ytimen versio, jota tämä instanssi käyttää"
+
+[labels.fi.model.instance_update.field.latest_version]
+label = "Uusin versio"
+description = "Uusin julkaistu ytimen versio"
+
+[labels.fi.model.instance_update.field.update_available]
+label = "Päivitys saatavilla"
+description = "Onko uudempi ytimen versio julkaistu"
+
+[labels.fi.model.instance_update.field.feed]
+label = "Syöte"
+description = "Mistä julkaisut luettiin"
+
+[labels.fi.model.instance_update.field.feed_error]
+label = "Syötteen virhe"
+description = "Miksi syötettä ei voitu lukea, jos ei voitu"
+
+[labels.fi.model.instance_update.field.checked_at]
+label = "Tarkistettu"
+description = "Milloin syöte luettiin (Unix-sekunteja)"
+
+[labels.fi.model.instance_update.field.releases]
+label = "Julkaisut"
+description = "Julkaistut versiot, uusin ensin, kukin julkaisutietoineen, tieto siitä sopivatko asennetut moduulit siihen ja mikä sen estää (luettelo)"
+
+[labels.fi.model.instance_update.field.dropped]
+label = "Pois jätetyt"
+description = "Syötteen merkinnät, jotka jätettiin pois, koska ne eivät läpäisseet eheystarkistusta (luettelo)"
+
+[labels.fi.model.instance_update.field.instructions]
+label = "Ohjeet"
+description = "Komennot käsin päivittämiseen (luettelo)"
+
+[labels.fi.model.instance_update.field.backup_dir]
+label = "Varmuuskopiohakemisto"
+description = "Minne ennen päivitystä otettava varmuuskopio kirjoitetaan, jos se on määritetty"
+
+[labels.fi.model.instance_update.field.state]
+label = "Tila"
+description = "idle, requested, running, succeeded, failed tai rolled_back"
+
+[labels.fi.model.instance_update.field.kind]
+label = "Laji"
+description = "update tai rollback"
+
+[labels.fi.model.instance_update.field.target_version]
+label = "Kohdeversio"
+description = "Versio, johon pyyntö siirtää"
+
+[labels.fi.model.instance_update.field.from_version]
+label = "Lähtöversio"
+description = "Versio, josta pyyntö siirtää"
+
+[labels.fi.model.instance_update.field.phase]
+label = "Vaihe"
+description = "Mitä päivitys tekee juuri nyt"
+
+[labels.fi.model.instance_update.field.error]
+label = "Virhe"
+description = "Miksi pyyntö epäonnistui tai palautettiin"
+
+[labels.fi.model.instance_update.field.backup]
+label = "Varmuuskopio"
+description = "Ennen päivitystä otetun varmuuskopion polku"
+
+[labels.fi.model.instance_update.field.started_at]
+label = "Aloitettu"
+description = "Milloin pyyntö tehtiin (Unix-sekunteja)"
+
+[labels.fi.model.instance_update.field.started_by]
+label = "Aloittaja"
+description = "Kuka teki pyynnön"
+
+[labels.fi.model.instance_update.field.finished_at]
+label = "Päättynyt"
+description = "Milloin se päättyi (Unix-sekunteja)"
+
+[labels.fi.model.instance_update.field.can_rollback]
+label = "Voi palauttaa"
+description = "Voiko viimeisen päivityksen kumota ohjaustason kautta"
+
+[labels.fi.model.instance_update.action.check]
+label = "Tarkista"
+description = "Lue julkaisusyöte ja arvioi jokainen uudempi julkaisu asennettuja moduuleja vasten; sisältää viimeisen pyynnön tilan"
+
+[labels.fi.model.instance_update.action.status]
+label = "Tila"
+description = "Viimeisen päivityspyynnön tila, päivitetään ohjaustasolta sen ajon aikana"
+
+[labels.fi.model.instance_update.action.start]
+label = "Käynnistä"
+description = "Päivitä instanssi julkaistuun ytimen versioon: ottaa varmuuskopion ja pyytää sitten ohjaustasoa ajamaan päivityksen. Anna version"
+
+[labels.fi.model.instance_update.action.rollback]
+label = "Palauta"
+description = "Pyydä ohjaustasoa palauttamaan instanssi versioon ennen viimeisintä päivitystä"
+
+
+[labels.fi.model.user_account]
+name = "Käyttäjätili"
+description = "Henkilö, joka voi kirjautua tähän instanssiin, ja hänen käyttöoikeusryhmänsä. Vain ylläpitäjät muuttavat sitä; agentti voi vain ehdottaa muutosta"
+
+[labels.fi.model.user_account.field.groups]
+label = "Ryhmät"
+description = "Tilin käyttöoikeusryhmät pilkuilla erotettuina. Komentojen add ja set_groups syöte: koko luettelo, joka tilillä on oltava sen jälkeen"
+
+[labels.fi.model.user_account.field.previous_groups]
+label = "Aiemmat ryhmät"
+description = "set_groups-komennon tulos: ryhmät, jotka tilillä oli aiemmin"
+
+[labels.fi.model.user_account.field.password]
+label = "Salasana"
+description = "Komennon add syöte: alkusalasana (vähintään 12 merkkiä); henkilö valitsee oman salasanansa ensimmäisellä kirjautumiskerralla. Ei näytetä koskaan"
+
+[labels.fi.model.user_account.field.must_change_password]
+label = "Salasana on vaihdettava"
+description = "Onko henkilön valittava uusi salasana seuraavalla kirjautumiskerralla"
+
+[labels.fi.model.user_account.field.note]
+label = "Huomautus"
+description = "Komennon offboard syöte: lyhyt syy, joka tallentuu tietoturvalokiin (ei salaisuuksia; 200 merkkiä)"
+
+[labels.fi.model.user_account.field.revoked]
+label = "Peruutettu"
+description = "offboard-komennon tulos: mitä päätettiin pysyvästi, sanoin"
+
+[labels.fi.model.user_account.field.admin]
+label = "Ylläpitäjä"
+description = "Kuuluuko tili ylläpitäjien ryhmään"
+
+[labels.fi.model.user_account.field.disabled]
+label = "Poistettu käytöstä"
+description = "Onko tili poistettu käytöstä: se ei voi kirjautua eivätkä sen tunnisteet toimi"
+
+[labels.fi.model.user_account.field.offboarded]
+label = "Poistettu lopullisesti"
+description = "Onko tili poistettu lopullisesti: poistettu käytöstä, ja kaikki istunnot, agenttitunnisteet ja yhdistetyt sovellukset peruutettu pysyvästi"
+
+[labels.fi.model.user_account.field.mfa_enabled]
+label = "Kaksivaiheinen"
+description = "Onko tilillä toinen kirjautumistekijä (todennussovellus tai pääsyavain)"
+
+[labels.fi.model.user_account.field.sessions]
+label = "Istunnot"
+description = "Kirjautuneet istunnot, jotka ovat vielä voimassa"
+
+[labels.fi.model.user_account.action.add]
+label = "Lisää"
+description = "Luo tili. Anna id (käyttäjätunnus), password (vähintään 12 merkkiä) ja groups. Henkilö valitsee uuden salasanan ensimmäisellä kirjautumiskerralla"
+
+[labels.fi.model.user_account.action.set_groups]
+label = "Aseta ryhmät"
+description = "Korvaa tilin käyttöoikeusryhmät. Anna id ja groups (koko luettelo jälkeenpäin). Tulee voimaan tilin seuraavassa pyynnössä. Hylätään tuntemattomille ryhmille sekä silloin, kun ylläpitäjäryhmä otetaan itseltä tai viimeiseltä ylläpitäjältä"
+
+[labels.fi.model.user_account.action.offboard]
+label = "Poista lopullisesti"
+description = "Poista tili käytöstä ja päätä pysyvästi jokainen istunto, agenttitunniste ja yhdistetty sovellus. Käyttöönotto myöhemmin ei palauta niitä. Anna id ja halutessasi note"
+
+[labels.fi.model.user_account.action.disable]
+label = "Poista käytöstä"
+description = "Poista tili käytöstä: se ei voi kirjautua ja sen tunnisteet lakkaavat toimimasta, kunnes tili otetaan uudelleen käyttöön. Anna id"
+
+[labels.fi.model.user_account.action.enable]
+label = "Ota käyttöön"
+description = "Ota käytöstä poistettu tili uudelleen käyttöön. Lopullisen poiston yhteydessä peruutetut oikeudet pysyvät peruutettuina. Anna id"
+
+[labels.fi.model.device]
+name = "Laite"
+description = "Puhelin tai tabletti, johon mobiilisovellus on kirjautunut: syntyy sovelluksen kirjautuessa ja päättyy mitätöimällä. Henkilö näkee, nimeää uudelleen ja mitätöi omat laitteensa; laitteiden ylläpitäjät näkevät ja mitätöivät kaikki."
+
+[labels.fi.model.device.field.user]
+label = "Käyttäjä"
+description = "Tili, jolle laite kuuluu"
+
+[labels.fi.model.device.field.name]
+label = "Nimi"
+description = "Laitteen nimi; henkilö voi nimetä sen uudelleen"
+
+[labels.fi.model.device.field.client_name]
+label = "Sovellus"
+description = "Kirjautunut mobiilisovellus sellaisena kuin se nimesi itsensä"
+
+[labels.fi.model.device.field.platform]
+label = "Alusta"
+description = "Sovelluksen ilmoittama alusta, esimerkiksi android tai ios"
+
+[labels.fi.model.device.field.app_version]
+label = "Sovelluksen versio"
+description = "Sovelluksen versio sellaisena kuin se ilmoitti sen kirjautuessa ja jokaisella uusimiskerralla"
+
+[labels.fi.model.device.field.push_token]
+label = "Push-tunnus"
+description = "Tämän laitteen push-palvelun osoite. Ei näytetä kenellekään eikä kirjoiteta tässä versiossa: push ei kuulu mobiilin ensimmäiseen vaiheeseen"
+
+[labels.fi.model.device.field.registered_at]
+label = "Kirjautunut"
+description = "Milloin sovellus kirjautui tälle laitteelle"
+
+[labels.fi.model.device.field.last_seen]
+label = "Viimeksi aktiivinen"
+description = "Milloin laite viimeksi uusi kirjautumisensa (viimeisen uusimisen aika, ei jokaisen pyynnön)"
+
+[labels.fi.model.device.field.expires_at]
+label = "Päättyy"
+description = "Milloin laitteen kirjautuminen päättyy, ellei sitä uusita"
+
+[labels.fi.model.device.field.state]
+label = "Tila"
+description = "active niin kauan kuin laite saa kirjautua; revoked, kun se on päätetty"
+
+[labels.fi.model.device.field.state.options]
+active = "Aktiivinen"
+revoked = "Mitätöity"
+
+[labels.fi.model.device.field.revoked_at]
+label = "Mitätöity"
+description = "Milloin laite päätettiin"
+
+[labels.fi.model.device.field.grant]
+label = "Kirjautumisperhe"
+description = "Päivitystunnusten perhe, johon laite on sidottu (tunniste, ei tunnus)"
+
+[labels.fi.model.device.action.revoke]
+label = "Mitätöi"
+description = "Päätä laite lopullisesti: sen päivitystunnukset lakkaavat toimimasta, sen käyttötunnus lakkaa toimimasta seuraavassa pyynnössä ja sovelluksen on kirjauduttava uudelleen. Henkilö mitätöi omat laitteensa; agentti voi vain ehdottaa sitä. Anna id"
+
+[labels.fi.model.user_account.field.oid]
+label = "Objektitunnus"
+description = "Komennon bind_sso syöte: henkilön objektitunnus Microsoft-hakemistossa, GUID (ei sähköpostiosoite eikä käyttäjän pääasiallinen nimi)"
+
+[labels.fi.model.user_account.field.sso_oid]
+label = "Microsoft-objektitunnus"
+description = "Objektitunnus, johon tili on sidottu Microsoft-kirjautumista varten; tyhjä, jos tiliä ei ole sidottu"
+
+[labels.fi.model.user_account.field.sso_only]
+label = "Vain Microsoft"
+description = "Kirjautuuko tili vain Microsoftilla: sillä ei ole omaa salasana- tai pääsyavainkirjautumista. Komennon set_sso_only syöte (true tai false)"
+
+[labels.fi.model.user_account.action.bind_sso]
+label = "Sido Microsoftiin"
+description = "Sido olemassa oleva tili henkilön Microsoft-identiteettiin, jotta hän voi kirjautua Microsoftilla. Anna id ja oid (henkilön objektitunnus hakemistossa, GUID). Ei luo tiliä eikä anna oikeuksia"
+
+[labels.fi.model.user_account.action.unbind_sso]
+label = "Poista sidos Microsoftiin"
+description = "Poista tilin sidos Microsoft-identiteettiin. Hylätään, kun tili kirjautuu vain Microsoftilla. Anna id"
+
+[labels.fi.model.user_account.action.set_sso_only]
+label = "Aseta vain Microsoft"
+description = "Tili kirjautuu vain Microsoftilla (se hylkää silloin pelkän salasanan ja pelkän pääsyavaimen) tai asetus poistetaan. Anna id ja sso_only (true tai false). Tilin on oltava sidottu, ja vähintään kahden muun ylläpitäjän on voitava yhä kirjautua paikallisesti toisella tekijällä. Päättää tilin istunnot"
+
+[labels.fi.model.user_account.field.sso_email]
+label = "Microsoft-kirjautumisosoite"
+description = "Microsoftin viimeisessä avoimessa kirjautumisessa antama osoite, johon myöntölista vertaa; tyhjä, kun avoin kirjautuminen ei hallitse tiliä"
+
+[labels.fi.model.user_account.field.sso_name]
+label = "Microsoft-nimi"
+description = "Microsoftin viimeisessä avoimessa kirjautumisessa antama nimi; tyhjä, kun avoin kirjautuminen ei hallitse tiliä"
+
+[labels.fi.model.sso_provider]
+name = "Microsoft-kirjautuminen"
+description = "Microsoft Entra -vuokraaja, jolla henkilöt kirjautuvat: yksi vuokraaja, lukittu sen tunnuksella. Vain ylläpitäjät muuttavat sitä, ei koskaan agentti"
+
+[labels.fi.model.sso_provider.field.tenant]
+label = "Vuokraaja"
+description = "Vuokraajan tunnus (GUID), jota vasten jokainen Microsoft-kirjautuminen tarkistetaan"
+
+[labels.fi.model.sso_provider.field.client_id]
+label = "Asiakastunnus"
+description = "Sovellusrekisteröinnin sovellustunnus (asiakastunnus) tässä vuokraajassa"
+
+[labels.fi.model.sso_provider.field.client_secret]
+label = "Asiakassalaisuus"
+description = "Komennon configure syöte: sovellusrekisteröinnin asiakassalaisuus, tallennettuna sinetöitynä palvelimen salaisuudella. Ei koskaan näytetä"
+
+[labels.fi.model.sso_provider.field.enabled]
+label = "Käytössä"
+description = "Tarjoaako kirjautumissivu vaihtoehtoa ”Kirjaudu Microsoftilla”"
+
+[labels.fi.model.sso_provider.field.secret_set]
+label = "Salaisuus tallennettu"
+description = "Onko asiakassalaisuus tallennettu"
+
+[labels.fi.model.sso_provider.field.modified_at]
+label = "Muutettu"
+description = "Milloin asetukset muutettiin viimeksi"
+
+[labels.fi.model.sso_provider.field.last_editor]
+label = "Viimeksi muuttanut"
+description = "Kuka muutti viimeksi"
+
+[labels.fi.model.sso_provider.field.break_glass]
+label = "Varaylläpitäjät"
+description = "Ylläpitäjät, jotka kirjautuvat paikallisesti salasanalla ja toisella tekijällä (tie sisään, kun Microsoftia ei tavoiteta), pilkuilla erotettuina"
+
+[labels.fi.model.sso_provider.field.break_glass_enough]
+label = "Varaylläpitäjiä riittävästi"
+description = "Onko heitä tarpeeksi (vähintään kaksi), jotta tili voi kirjautua vain Microsoftilla"
+
+[labels.fi.model.sso_provider.action.configure]
+label = "Määritä"
+description = "Aseta Microsoft Entra -vuokraaja, jolla henkilöt kirjautuvat. Anna tenant (vuokraajan tunnus, GUID; common, organizations ja consumers hylätään), client_id (sovellusrekisteröinnin sovellustunnus) ja ensimmäisellä kerralla client_secret; enabled on oletuksena true. Tilit sidotaan komennolla user_account.bind_sso. Hylätään agenteilta"
+
+[labels.fi.model.sso_provider.action.clear]
+label = "Poista"
+description = "Poista Microsoft-kirjautumisen asetukset. Sidokset säilyvät. Vain Microsoftilla kirjautuvat tilit pääsevät silloin sisään vain ylläpitäjien kautta, joilla on salasana ja toinen tekijä. Hylätään agenteilta"
+
+[labels.fi.model.sso_provider.field.auto_create]
+label = "Tilien automaattinen luonti"
+description = "Luoko vuokraajan ensimmäinen Microsoft-kirjautuminen, johon ketään ei ole sidottu, itse vain Microsoftia käyttävän tilin (avoin kirjautuminen)"
+
+[labels.fi.model.sso_provider.field.allowed_domains]
+label = "Sallitut verkkotunnukset"
+description = "Kirjautumisosoitteiden verkkotunnukset, jotka avoin kirjautuminen hyväksyy, pilkuilla erotettuina; tyhjä ei hyväksy ketään"
+
+[labels.fi.model.sso_provider.field.default_groups]
+label = "Oletusryhmät"
+description = "Ryhmät, jotka jokaisella avoimen kirjautumisen hallitsemalla tilillä on, pilkuilla erotettuina"
+
+[labels.fi.model.sso_provider.field.trust_idp_for_admins]
+label = "Luota Microsoftiin ylläpitäjien kohdalla"
+description = "Riittääkö Microsoft-kirjautuminen myöntölistan tekemälle ylläpitäjälle ilman obopin toista tekijää"
+
+[labels.fi.model.sso_provider.action.set_open]
+label = "Aseta avoin kirjautuminen"
+description = "Muuta avointa kirjautumista: auto_create (vaatii kaksi ylläpitäjää, jotka kirjautuvat paikallisesti toisella tekijällä), allowed_domains, default_groups ja trust_idp_for_admins. Antamatta jätetty säilyttää arvonsa. Evätään agenteilta"
+
+[labels.fi.model.sso_grant]
+name = "Microsoft-kirjautumisen myöntölista"
+description = "Ryhmät, jotka kukin avoimen Microsoft-kirjautumisen osoite saa. Se päättää antamistaan ryhmistä heti ja jokaisessa kirjautumisessa; käsin annettuihin ryhmiin se ei koske. Vain ylläpitäjät muuttavat sitä; agentti voi vain ehdottaa"
+
+[labels.fi.model.sso_grant.field.email]
+label = "Kirjautumisosoite"
+description = "Merkinnän kirjautumisosoite, verrataan kirjainkoosta riippumatta"
+
+[labels.fi.model.sso_grant.field.groups]
+label = "Ryhmät"
+description = "Osoitteen ryhmät pilkuilla erotettuina. add-komennon syöte: koko lista muutoksen jälkeen"
+
+[labels.fi.model.sso_grant.field.accounts]
+label = "Tilit"
+description = "Tilit, joita avoin kirjautuminen hallitsee tällä osoitteella, pilkuilla erotettuina"
+
+[labels.fi.model.sso_grant.field.csv]
+label = "CSV-teksti"
+description = "import-komennon syöte: koko lista CSV-tekstinä sarakkein email ja groups; se korvaa listan. export-komennon tulos: lista tässä muodossa"
+
+[labels.fi.model.sso_grant.field.dry_run]
+label = "Kuivaharjoitus"
+description = "import-komennon syöte: kerro vain, mikä muuttuisi"
+
+[labels.fi.model.sso_grant.field.result]
+label = "Tulos"
+description = "remove-, import- ja apply-komentojen tulos: mikä muuttui, sanoin"
+
+[labels.fi.model.sso_grant.action.add]
+label = "Lisää"
+description = "Anna kirjautumisosoitteelle sen ryhmät (koko lista; olemassa oleva merkintä korvataan). Koskee heti osoitteen hallittua tiliä. platform.admin vain, kun jäljellä on kaksi paikallista ylläpitäjää toisella tekijällä. Anna email ja groups"
+
+[labels.fi.model.sso_grant.action.remove]
+label = "Poista"
+description = "Poista kirjautumisosoitteen merkintä. Sen antamat ryhmät otetaan tililtä heti; käsin annetut jäävät. Anna email"
+
+[labels.fi.model.sso_grant.action.import]
+label = "Tuo"
+description = "Korvaa koko lista CSV-tekstillä (sarakkeet email ja groups) ja ota se heti käyttöön. Jokainen rivi tarkistetaan ensin; yksi virheellinen rivi ei muuta mitään. Anna csv ja valinnaisesti dry_run"
+
+[labels.fi.model.sso_grant.action.export]
+label = "Vie"
+description = "Koko lista CSV-tekstinä (sarakkeet email ja groups) siinä muodossa, jonka import lukee"
+
+[labels.fi.model.sso_grant.action.apply]
+label = "Ota käyttöön"
+description = "Ota lista ja oletusryhmät nyt käyttöön jokaisella hallitulla tilillä (palautuksen jälkeen tai kun paikallisia ylläpitäjiä on taas kaksi)"
+
+[labels.fi.model.instance_brand]
+name = "Instanssin brändi"
+description = "Instanssin brändäys: nimi, lyhyt tunniste, logo sekä otsikko ja viesti kullekin kielelle. Yksi tietue, tarkoituksella julkinen, jota muuttaa vain platform.admin-oikeuden omaava henkilö eikä koskaan agentti"
+
+[labels.fi.model.instance_brand.field.name]
+label = "Nimi"
+description = "Tuotteen nimi, 1–40 merkkiä (kirjaimet, numerot, välilyönnit sekä - . , & ' + _ ( ) !). Pakollinen: brändiä ilman nimeä ei tallenneta. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.slug]
+label = "Lyhyt tunniste"
+description = "Lyhyt tunniste: a-z, 0-9 ja -, alkaa kirjaimella, ei pääty merkkiin -, enintään 30 merkkiä. Tyhjä tarkoittaa nimestä johdettua. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.title_en]
+label = "Otsikko (englanti)"
+description = "Otsikko englanniksi: logon vieressä oleva rivi, enintään 60 merkkiä. Tyhjä tarkoittaa nimeä. Se on myös jokaisen sellaisen kielen otsikko, jolla ei ole omaa. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.title_de]
+label = "Otsikko (saksa)"
+description = "Otsikko saksaksi: logon vieressä oleva rivi, enintään 60 merkkiä. Tyhjä tarkoittaa englanninkielistä otsikkoa ja sitten nimeä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.title_fr]
+label = "Otsikko (ranska)"
+description = "Otsikko ranskaksi: logon vieressä oleva rivi, enintään 60 merkkiä. Tyhjä tarkoittaa englanninkielistä otsikkoa ja sitten nimeä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.title_pl]
+label = "Otsikko (puola)"
+description = "Otsikko puolaksi: logon vieressä oleva rivi, enintään 60 merkkiä. Tyhjä tarkoittaa englanninkielistä otsikkoa ja sitten nimeä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.title_fi]
+label = "Otsikko (suomi)"
+description = "Otsikko suomeksi: logon vieressä oleva rivi, enintään 60 merkkiä. Tyhjä tarkoittaa englanninkielistä otsikkoa ja sitten nimeä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.title_sv]
+label = "Otsikko (ruotsi)"
+description = "Otsikko ruotsiksi: logon vieressä oleva rivi, enintään 60 merkkiä. Tyhjä tarkoittaa englanninkielistä otsikkoa ja sitten nimeä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.title_es]
+label = "Otsikko (espanja)"
+description = "Otsikko espanjaksi: logon vieressä oleva rivi, enintään 60 merkkiä. Tyhjä tarkoittaa englanninkielistä otsikkoa ja sitten nimeä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.message_en]
+label = "Viesti (englanti)"
+description = "Viesti englanniksi: yksi pelkkä teksti, enintään 240 merkkiä, ilman linkkejä tai merkintäkieltä. Tyhjä tarkoittaa, ettei viestiä ole. Se on myös jokaisen sellaisen kielen viesti, jolla ei ole omaa. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.message_de]
+label = "Viesti (saksa)"
+description = "Viesti saksaksi: yksi pelkkä teksti, enintään 240 merkkiä, ilman linkkejä tai merkintäkieltä. Tyhjä tarkoittaa englanninkielistä viestiä, ja jos sitäkään ei ole, ei viestiä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.message_fr]
+label = "Viesti (ranska)"
+description = "Viesti ranskaksi: yksi pelkkä teksti, enintään 240 merkkiä, ilman linkkejä tai merkintäkieltä. Tyhjä tarkoittaa englanninkielistä viestiä, ja jos sitäkään ei ole, ei viestiä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.message_pl]
+label = "Viesti (puola)"
+description = "Viesti puolaksi: yksi pelkkä teksti, enintään 240 merkkiä, ilman linkkejä tai merkintäkieltä. Tyhjä tarkoittaa englanninkielistä viestiä, ja jos sitäkään ei ole, ei viestiä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.message_fi]
+label = "Viesti (suomi)"
+description = "Viesti suomeksi: yksi pelkkä teksti, enintään 240 merkkiä, ilman linkkejä tai merkintäkieltä. Tyhjä tarkoittaa englanninkielistä viestiä, ja jos sitäkään ei ole, ei viestiä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.message_sv]
+label = "Viesti (ruotsi)"
+description = "Viesti ruotsiksi: yksi pelkkä teksti, enintään 240 merkkiä, ilman linkkejä tai merkintäkieltä. Tyhjä tarkoittaa englanninkielistä viestiä, ja jos sitäkään ei ole, ei viestiä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.message_es]
+label = "Viesti (espanja)"
+description = "Viesti espanjaksi: yksi pelkkä teksti, enintään 240 merkkiä, ilman linkkejä tai merkintäkieltä. Tyhjä tarkoittaa englanninkielistä viestiä, ja jos sitäkään ei ole, ei viestiä. Tarkoituksella julkinen, joten se ei sisällä henkilötietoja"
+
+[labels.fi.model.instance_brand.field.logo_svg]
+label = "Logo (SVG)"
+description = "Komennon configure syöte: SVG-tiedoston teksti, enintään 256 KiB, tiukka osajoukko (muodot ja polut yksivärisinä; ei skriptiä, tekstiä, kuvaa tai linkkiä). Tallennetaan kanoninen teksti, jonka palvelin kirjoitti uudelleen, ei koskaan syötettä; get ei palauta sitä. Tyhjä poistaa sen, ja logo piirretään silloin nimestä"
+
+[labels.fi.model.instance_brand.field.hide_product_docs]
+label = "Piilota tuotteen ohjeet"
+description = "true tai false: piilota brändikirja ja opas kohdista Mukauta, tilin valikosta ja komentopaletista. Pois päältä, kunnes tallennetaan totuusarvo true. Ei näytetä ennen kirjautumista; jokainen kirjautunut henkilö voi lukea sen"
+
+[labels.fi.model.instance_brand.field.dry_run]
+label = "Kokeilu"
+description = "Komentojen configure ja clear syöte: true tai false. Arvolla true kaikki tarkistetaan eikä mitään kirjoiteta tai kirjata; vastaus kertoo, mitä tapahtuisi, ja palauttaa dry_run-arvon"
+
+[labels.fi.model.instance_brand.field.set]
+label = "Asetettu"
+description = "Komennon get vastaus: onko brändi asetettu eli onko tietue olemassa"
+
+[labels.fi.model.instance_brand.field.v]
+label = "Logon versio"
+description = "Komentojen get ja configure vastaus: logon versio (16 heksadesimaalinumeroa), joka muuttuu logon mukana; tyhjä, kun brändiä ei ole asetettu"
+
+[labels.fi.model.instance_brand.field.effective]
+label = "Voimassa olevat"
+description = "Komennon get vastaus: JSON-objekti, jossa jokaisen voimassa olevan arvon (name, slug, logo, tile_accent, accent, authenticator_issuer, site.title, site.logo_url, site.accent, favicon, title_XX ja message_XX; XX on kielikoodi: en, de, fr, pl, fi, sv, es) arvo ja voittanut lähde: record, env, site, theme, unreadable tai default"
+
+[labels.fi.model.instance_brand.field.fallbacks]
+label = "Varaarvot"
+description = "Komennon get vastaus: JSON-lista tallennetuista kentistä, jotka eivät läpäisseet lukutarkistusta ja palasivat oletusarvoon, kussakin on kenttä ja syy"
+
+[labels.fi.model.instance_brand.field.changes]
+label = "Muutokset"
+description = "Komennon configure vastaus: JSON-lista muuttuneista kentistä (dry_run-arvolla: jotka muuttuisivat), kussakin on avaimet field, old ja new; logo vanhana ja uutena versiona"
+
+[labels.fi.model.instance_brand.field.refusals]
+label = "Hylkäykset"
+description = "Komennon configure vastaus dry_run-arvolla: JSON-lista siitä, mitä oikea kutsu hylkäisi, kussakin on avaimet field ja rule"
+
+[labels.fi.model.instance_brand.field.cleared]
+label = "Poistettu"
+description = "Komennon clear vastaus: poistettiinko brändi (dry_run-arvolla: poistettaisiinko)"
+
+[labels.fi.model.instance_brand.action.configure]
+label = "Määritä"
+description = "Aseta brändäys. Anna vain muutettavat kentät (muut säilyvät); ensimmäinen kutsu vaatii kentän name. Kentät: name, slug, title_XX, message_XX, logo_svg (SVG-teksti), hide_product_docs (true tai false). Tyhjä teksti tyhjentää kentän, paitsi name. dry_run (true tai false) ei kirjoita mitään. Vastaa kentillä changes ja v (dry_run-arvolla myös refusals). Vain platform.admin-henkilö voi ajaa sen"
+
+[labels.fi.model.instance_brand.action.clear]
+label = "Poista"
+description = "Poista instanssin brändäys: yksi tietue poistetaan, joten brändiä ei ole asetettu. dry_run (true tai false) vain tarkistaa eikä poista mitään. Vastaa kentällä cleared: true, kun brändi poistettiin (dry_run-arvolla: poistettaisiin), muuten false, eikä silloin kirjoiteta mitään. Vain platform.admin-oikeuden omaava henkilö voi ajaa sen"
+
+[labels.fi.model.import_map]
+name = "Tuontikartta"
+description = "Mistä tuotu tietue on peräisin: sen luoneen rivin avain (lähdejärjestelmä, lähdetaulu, lähdetunniste). Avaimen hakee komento search, tietueen komento get."
+
+[labels.fi.model.import_map.field.model]
+label = "Malli"
+description = "Tuodun tietueen malli"
+
+[labels.fi.model.import_map.field.record]
+label = "Tietue"
+description = "Tuodun tietueen tunniste"
+
+[labels.fi.model.import_map.field.source_system]
+label = "Lähdejärjestelmä"
+description = "Ulkoinen järjestelmä, josta rivi tuli, sellaisena kuin tuonti sen nimesi"
+
+[labels.fi.model.import_map.field.source_table]
+label = "Lähdetaulu"
+description = "Kyseisen järjestelmän taulu, taulukko tai tiedosto, josta rivi tuli"
+
+[labels.fi.model.import_map.field.source_id]
+label = "Lähdetunniste"
+description = "Rivin tunniste kyseisessä taulussa"
+
+[labels.fi.model.import_map.field.imported_at]
+label = "Tuotu"
+description = "Milloin tietue tuotiin"
+
+[labels.fi.model.import_map.field.imported_by]
+label = "Tuoja"
+description = "Kuka tuonnin teki"
+
+[labels.fi.model.service_account]
+name = "Palvelutili"
+description = "Koneellinen kutsuja, jolla on käyttöoikeusryhmiä ja päättyviä avaimia, mutta ei salasanaa eikä kirjautumista. Vain ylläpitäjät muuttavat sitä; agentti voi vain ehdottaa muutosta"
+
+[labels.fi.model.service_account.field.description]
+label = "Kuvaus"
+description = "Mihin tili on tarkoitettu, yhdellä rivillä"
+
+[labels.fi.model.service_account.field.groups]
+label = "Ryhmät"
+description = "Tilin käyttöoikeusryhmät pilkuilla erotettuina. Ei koskaan alustan ryhmiä tai admin-nimisiä ryhmiä"
+
+[labels.fi.model.service_account.field.per_minute]
+label = "Kutsuja minuutissa"
+description = "Kuinka monta kutsua minuutissa tili saa tehdä, 1–100000"
+
+[labels.fi.model.service_account.field.bulk_per_minute]
+label = "Massakutsuja minuutissa"
+description = "Kuinka monta bulk_create-kutsua minuutissa; 0 ei salli yhtään"
+
+[labels.fi.model.service_account.field.uploads_per_10_minutes]
+label = "Lähetyksiä kymmenessä minuutissa"
+description = "Kuinka monta lähetystä kymmenessä minuutissa; 0 ei salli yhtään"
+
+[labels.fi.model.service_account.field.disabled]
+label = "Pois käytöstä"
+description = "Onko sen avaimet pysäytetty, kunnes se otetaan käyttöön"
+
+[labels.fi.model.service_account.field.retired]
+label = "Poistettu pysyvästi"
+description = "Onko se poistettu pysyvästi ja kaikki avaimet peruutettu"
+
+[labels.fi.model.service_account.field.live_keys]
+label = "Toimivat avaimet"
+description = "Kuinka monta avainta toimii nyt, enintään 2"
+
+[labels.fi.model.service_account.field.last_used_at]
+label = "Viimeksi käytetty"
+description = "Milloin avainta käytettiin viimeksi, sekunteina vuodesta 1970"
+
+[labels.fi.model.service_account.field.made_at]
+label = "Luotu"
+description = "Milloin se luotiin, sekunteina vuodesta 1970"
+
+[labels.fi.model.service_account.field.made_by]
+label = "Luonut"
+description = "Kuka sen loi"
+
+[labels.fi.model.service_account.field.previous_groups]
+label = "Aiemmat ryhmät"
+description = "set_groupsin tulos: ryhmät, jotka sillä oli aiemmin"
+
+[labels.fi.model.service_account.field.note]
+label = "Muistiinpano"
+description = "retiren syöte: lyhyt syy turvalokiin, ei salaisuuksia"
+
+[labels.fi.model.service_account.field.revoked_keys]
+label = "Peruutetut avaimet"
+description = "retiren tulos: kuinka monta avainta peruutettiin"
+
+[labels.fi.model.service_account.action.add]
+label = "Lisää"
+description = "Luo palvelutili. Anna: id, description, groups ja halutessasi rajat"
+
+[labels.fi.model.service_account.action.set_groups]
+label = "Aseta ryhmät"
+description = "Korvaa ryhmät. Anna: id ja groups"
+
+[labels.fi.model.service_account.action.set_limits]
+label = "Aseta rajat"
+description = "Muuta rajoja. Anna: id ja mikä tahansa kolmesta"
+
+[labels.fi.model.service_account.action.disable]
+label = "Poista käytöstä"
+description = "Pysäytä sen avaimet, kunnes se otetaan käyttöön. Anna: id"
+
+[labels.fi.model.service_account.action.enable]
+label = "Ota käyttöön"
+description = "Anna sen avainten toimia taas. Anna: id"
+
+[labels.fi.model.service_account.action.retire]
+label = "Poista pysyvästi"
+description = "Poista se pysyvästi käytöstä ja peruuta kaikki avaimet. Anna: id ja halutessasi note"
+
+[labels.fi.model.service_key]
+name = "Palveluavain"
+description = "Palvelutilin avain: se päättyy tiettynä päivänä, enintään kaksi toimii samaan aikaan, ja vain tiiviste säilytetään. Vain ylläpitäjät muuttavat sitä; agentti voi vain ehdottaa muutosta"
+
+[labels.fi.model.service_key.field.account]
+label = "Tili"
+description = "Palvelutili, jolle avain kuuluu"
+
+[labels.fi.model.service_key.field.label]
+label = "Nimike"
+description = "Mihin avain on tarkoitettu, yhdellä rivillä, ei salaisuuksia"
+
+[labels.fi.model.service_key.field.days]
+label = "Päivät"
+description = "issuen ja importin syöte: kuinka monta päivää avain toimii, 1–180"
+
+[labels.fi.model.service_key.field.contracts]
+label = "Sopimukset"
+description = "Sopimukset, joihin avain on rajattu, pilkuilla erotettuina; tyhjä avaimelle, joka kutsuu komentoja"
+
+[labels.fi.model.service_key.field.hash]
+label = "Avaimen tiiviste"
+description = "importin syöte: tiivistetyökalun rivi olemassa olevalle avaimelle, ei koskaan itse avain"
+
+[labels.fi.model.service_key.field.unchecked]
+label = "Tarkistamaton"
+description = "importin syöte: true pelkälle tiivisteelle, jota kukaan ei tarkistanut"
+
+[labels.fi.model.service_key.field.key]
+label = "Avain"
+description = "issuen tulos: näytetään kerran hyväksyjälle, ei koskaan tallenneta"
+
+[labels.fi.model.service_key.field.imported]
+label = "Tuotu"
+description = "Onko se tuotu tiivisteensä perusteella"
+
+[labels.fi.model.service_key.field.status]
+label = "Tila"
+description = "live (toimii), ended (päättynyt) tai revoked (peruutettu)"
+
+[labels.fi.model.service_key.field.expires_at]
+label = "Päättyy"
+description = "Milloin se päättyy, sekunteina vuodesta 1970"
+
+[labels.fi.model.service_key.field.days_left]
+label = "Päiviä jäljellä"
+description = "Päiviä sen päättymiseen"
+
+[labels.fi.model.service_key.field.expiring_soon]
+label = "Päättyy pian"
+description = "Päättyykö se 14 päivän sisällä"
+
+[labels.fi.model.service_key.field.last_used_at]
+label = "Viimeksi käytetty"
+description = "Milloin sitä käytettiin viimeksi, viiden minuutin tarkkuudella, sekunteina vuodesta 1970"
+
+[labels.fi.model.service_key.field.made_at]
+label = "Luotu"
+description = "Milloin se luotiin, sekunteina vuodesta 1970"
+
+[labels.fi.model.service_key.field.made_by]
+label = "Luonut"
+description = "Kuka sen loi"
+
+[labels.fi.model.service_key.action.issue]
+label = "Myönnä"
+description = "Tee avain, joka päättyy days päivän kuluttua, 1–180. Anna: account, days ja halutessasi label ja contracts. Vastaus näyttää avaimen kerran"
+
+[labels.fi.model.service_key.action.import]
+label = "Tuo"
+description = "Ota olemassa oleva avain haltuun sen tiivisteen perusteella. Anna: account, hash, days ja halutessasi label ja contracts"
+
+[labels.fi.model.service_key.action.revoke]
+label = "Peruuta"
+description = "Lopeta avain pysyvästi. Anna: account ja id"
+
+[labels.fi.model.plan]
+name = "Hyväksyntäpyyntö"
+description = "Agentin tekemä pyyntö, joka odottaa henkilöä tai joka on ratkaistu: kuka ehdotti mitä komentoa mihin tietueeseen, milloin ja mitä sille tapahtui. Henkilö näkee pyynnöt, jotka hän voisi ratkaista, ja omien agenttiensa pyynnöt; agentti näkee vain omansa, get-komennolla"
+
+[labels.fi.model.plan.field.seen_version]
+label = "Nähty versio"
+description = "approve-komennon syöte: tietueen versio, joka henkilölle näytettiin (seen_version get-komennon vastauksessa); jos tietue on sen jälkeen muuttunut, mitään ei suoriteta ja pyyntö jää odottamaan"
+
+[labels.fi.model.plan.field.reason]
+label = "Syy"
+description = "reject-komennon syöte: miksi, enintään 300 merkkiä, agentin luettavaksi; pidetään erillään kaikista ohjeista"
+
+[labels.fi.model.plan.action.count]
+label = "Laske"
+description = "Kuinka monta pyyntöä odottaa kysyjää (waiting), kuinka monta niistä hänen omat agenttinsa tekivät (mine_waiting) ja saako hän ratkaista niitä (can_decide). Vain henkilölle"
+
+[labels.fi.model.plan.action.approve]
+label = "Hyväksy"
+description = "Hyväksy odottava pyyntö: komento suoritetaan niin kuin agentti sen ehdotti. Anna id ja get-komennosta seen_version: jos tietue on sen jälkeen muuttunut, mitään ei suoriteta. Vain henkilölle"
+
+[labels.fi.model.plan.action.reject]
+label = "Hylkää"
+description = "Hylkää odottava pyyntö: mitään ei suoriteta ja agentille kerrotaan. Anna id ja halutessasi syy (enintään 300 merkkiä). Vain henkilölle"
+
+[labels.fi.model.route_owner]
+name = "Reitin omistaja"
+description = "Kuka vastaa reittiin, johon ylävirran palvelu voi vastata: instanssi (local) vai ylävirran palvelu. Vaihto tulee voimaan seuraavasta pyynnöstä. Reitin saa vaihtaa vain operaattori, jolla itsellään on routes.operator, ja vain henkilö"
+
+[labels.fi.model.route_owner.field.owner]
+label = "Omistaja"
+description = "local tai upstream. Setin syöte: kuka vastaa reittiin tästä lähtien"
+
+[labels.fi.model.route_owner.field.tree]
+label = "Reittipuu"
+description = "Sen reittipuun etuliite, johon reitti kuuluu"
+
+[labels.fi.model.route_owner.field.kind]
+label = "Laji"
+description = "route, tai fallback puun poluille, joita mikään reitti ei omista"
+
+[labels.fi.model.route_owner.field.source]
+label = "Lähde"
+description = "record kun operaattori asetti omistajan, start kun se on koonnin ilmoittama omistaja"
+
+[labels.fi.model.route_owner.field.start]
+label = "Alkuomistaja"
+description = "Koonnin ilmoittama omistaja"
+
+[labels.fi.model.route_owner.field.relay_writes]
+label = "Välittää kirjoitukset"
+description = "Välittääkö reitti muun menetelmän kuin GET ja HEAD, kun ylävirran palvelu omistaa sen"
+
+[labels.fi.model.route_owner.field.writes]
+label = "Kirjoittaa"
+description = "Vastaako reitti muuhun menetelmään kuin GET ja HEAD"
+
+[labels.fi.model.route_owner.field.breaker]
+label = "Katkaisin"
+description = "Puun ylävirran palvelun katkaisin siten kuin palvelin sen viimeksi ilmoitti: closed, open tai half_open, tai unknown ennen ensimmäistä pyyntöä"
+
+[labels.fi.model.route_owner.field.breaker_since]
+label = "Katkaisin alkaen"
+description = "Milloin katkaisin viimeksi vaihtoi tilaa, sekunteina vuodesta 1970"
+
+[labels.fi.model.route_owner.field.changed_at]
+label = "Muutettu"
+description = "Milloin operaattori viimeksi asetti omistajan, sekunteina vuodesta 1970"
+
+[labels.fi.model.route_owner.field.changed_by]
+label = "Muuttaja"
+description = "Kuka asetti omistajan viimeksi"
+
+[labels.fi.model.route_owner.field.previous]
+label = "Edellinen"
+description = "Setin tulos: omistaja ennen"
+
+[labels.fi.model.route_owner.action.set]
+label = "Aseta omistaja"
+description = "Kerro, kuka vastaa reittiin seuraavasta pyynnöstä: anna id (reitin tunnus, tai PUU:fallback puun poluille, joita mikään reitti ei omista) ja owner (local tai upstream). Vain henkilö, jolla on routes.operator, saa ajaa tämän"
+
+[labels.fi.model.route_owner.field.contract]
+label = "Sopimus"
+description = "Statuksen tulos: reitin sopimus, name@major"
+
+[labels.fi.model.route_owner.field.path]
+label = "Polku"
+description = "Statuksen tulos: reitin polku puunsa etuliitteen alla"
+
+[labels.fi.model.route_owner.field.methods]
+label = "Metodit"
+description = "Statuksen tulos: reitin metodit pilkuilla erotettuna"
+
+[labels.fi.model.route_owner.field.access]
+label = "Pääsy"
+description = "Statuksen tulos: key, kun reitti vaatii palveluavaimen, open, kun se ei vaadi mitään"
+
+[labels.fi.model.route_owner.field.group]
+label = "Ryhmä"
+description = "Statuksen tulos: ryhmä, jonka tili tarvitsee reittiä varten; tyhjä avoimella reitillä"
+
+[labels.fi.model.route_owner.field.calls]
+label = "Kutsut"
+description = "Statuksen tulos: viimeisen 28 päivän kutsut (tänään ja 27 päivää ennen), molemmat omistajat yhteensä"
+
+[labels.fi.model.route_owner.field.calls_local]
+label = "Täällä vastatut kutsut"
+description = "Statuksen tulos: viimeisen 28 päivän kutsut, joihin instanssi vastasi"
+
+[labels.fi.model.route_owner.field.calls_upstream]
+label = "Ylävirran vastaamat kutsut"
+description = "Statuksen tulos: viimeisen 28 päivän kutsut, joihin ylävirran palvelu vastasi"
+
+[labels.fi.model.route_owner.field.idle]
+label = "Käyttämätön"
+description = "Statuksen tulos: tosi, kun reitillä ei ollut yhtään kutsua viimeisen 28 päivän aikana"
+
+[labels.fi.model.route_owner.field.limit_per_day]
+label = "Päiväraja"
+description = "Statuksen tulos: kutsut, jotka yksi osoite saa tehdä avoimelle reitille UTC-päivässä; tyhjä, kun rajaa ei ole tai reitti ei ole avoin"
+
+[labels.fi.model.route_owner.field.no_limit]
+label = "Ei rajaa"
+description = "Statuksen tulos: tosi avoimelle reitille, jolla ei ole osoitekohtaista rajaa"
+
+[labels.fi.model.route_owner.field.caller]
+label = "Kutsuja"
+description = "Statuksen syöte: laskettava kutsuja (palvelutilin tunnus tai unknown:XXXXXXXX tuntemattomalle avaimelle sellaisena kuin loki sen näyttää). Tulos: sama"
+
+[labels.fi.model.route_owner.field.caller_calls]
+label = "Kutsujan kutsut"
+description = "Statuksen tulos, kun caller on annettu: tämän kutsujan kutsut viimeisen 28 päivän aikana"
+
+[labels.fi.model.route_owner.action.status]
+label = "Tila"
+description = "Vain luku: jokainen moduulien reittipuiden reitti omistajineen, viimeisen 28 päivän kutsuineen omistajittain (instanssi tai ylävirran palvelu) ja tieto siitä, onko avoimella reitillä osoitekohtainen raja. Id antaa yhden reitin, caller yhden kutsujan kutsut. Reitti, jolla ei ole ollut kutsua 28 päivään, on idle"

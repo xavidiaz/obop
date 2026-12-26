@@ -1,0 +1,33 @@
+[labels.pl.module]
+name = "Podpisy z DocuSeal"
+description = "Odbiera zdarzenia serwera DocuSeal (otwarto, podpisano, odrzucono, wygasło) jako rekordy obok próśb z aplikacji Podpisy. Prośbę wysyła do DocuSeal konektor DocuSeal po akcji sign_request.send, a podpisany dokument i jego historię przechowuje DocuSeal. Zdarzenie nie zmienia statusu prośby: podpis nadal odnotowuje człowiek akcją sign, która wymaga zatwierdzenia."
+summary = "Odbiera zdarzenia podpisów z DocuSeal obok próśb o podpis. Podpis nadal odnotowuje człowiek."
+
+[labels.pl.model.sign_docuseal_event]
+name = "Zdarzenie DocuSeal"
+plural = "Zdarzenia DocuSeal"
+description = "Jedno zdarzenie zgłoszone przez DocuSeal w sprawie prośby o podpis, zapisane przez konektor DocuSeal"
+
+[labels.pl.model.sign_docuseal_event.field.event]
+label = "Zdarzenie"
+description = "Rodzaj zdarzenia w DocuSeal, na przykład form.completed, form.declined lub submission.expired"
+
+[labels.pl.model.sign_docuseal_event.field.request_ref]
+label = "Numer referencyjny prośby"
+description = "Numer referencyjny prośby o podpis, której dotyczy zdarzenie, tak jak wysłał go konektor (external_id w DocuSeal)"
+
+[labels.pl.model.sign_docuseal_event.field.submission_id]
+label = "Identyfikator w DocuSeal"
+description = "Identyfikator zgłoszenia (submission) w DocuSeal, aby można było je tam znaleźć"
+
+[labels.pl.model.sign_docuseal_event.field.status]
+label = "Status"
+description = "Status w DocuSeal w tamtej chwili, na przykład completed lub declined"
+
+[labels.pl.model.sign_docuseal_event.field.document_url]
+label = "Adres dokumentu"
+description = "Adres podpisanego dokumentu na serwerze DocuSeal; aby go otworzyć, trzeba mieć dostęp do DocuSeal"
+
+[labels.pl.model.sign_docuseal_event.field.completed_at]
+label = "Czas zakończenia"
+description = "Kiedy według DocuSeal podpisujący skończył, w zapisie DocuSeal"

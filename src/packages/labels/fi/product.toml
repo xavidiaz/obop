@@ -1,0 +1,28 @@
+[labels.fi.module]
+name = "Tuotteet"
+summary = "Tuotteet ja palvelut hintoineen ja kustannuksineen myynnin, laskutuksen ja varaston yhteiseen käyttöön."
+
+[labels.fi.model.product]
+name = "Tuote"
+plural = "Tuotteet"
+description = "Tavara tai palvelu, jota yritys myy"
+
+[labels.fi.model.product.field.name]
+label = "Nimi"
+description = "Tuotteen nimi"
+
+[labels.fi.model.product.field.sku]
+label = "SKU"
+description = "Tuotekoodi (SKU); kahdella tuotteella ei voi olla samaa koodia"
+
+[labels.fi.model.product.field.list_price_minor]
+label = "Myyntihinta"
+description = "Myyntihinta valuutan pienimmässä yksikössä"
+
+[labels.fi.model.product.field.cost_minor]
+label = "Kustannus"
+description = "Yksikkökustannus valuutan pienimmässä yksikössä"
+
+[labels.fi.model.product.field.image]
+label = "Kuva"
+description = "Tuotteen kuva (PNG, JPEG, WebP tai GIF, enintään 5 MiB)"

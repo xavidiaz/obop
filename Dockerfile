@@ -10,17 +10,17 @@ RUN cargo install cargo-chef --locked --version 0.1.78
 WORKDIR /src
 
 FROM chef AS planner
-COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
-COPY crates ./crates
-COPY packages ./packages
+COPY src/Cargo.toml src/Cargo.lock src/rust-toolchain.toml ./
+COPY src/crates ./crates
+COPY src/packages ./packages
 RUN cargo chef prepare --recipe-path recipe.json
 
 FROM chef AS build
 COPY --from=planner /src/recipe.json recipe.json
 RUN cargo chef cook --release --locked --recipe-path recipe.json -p obop
-COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
-COPY crates ./crates
-COPY packages ./packages
+COPY src/Cargo.toml src/Cargo.lock src/rust-toolchain.toml ./
+COPY src/crates ./crates
+COPY src/packages ./packages
 # The commit `obop --version` reports (crates/obop/build.rs). The image has no .git, so the build
 # says it: `docker build --build-arg OBOP_BUILD_COMMIT=$(git rev-parse HEAD) .`. It is declared here,
 # after the dependencies are cooked, so a new commit rebuilds the workspace and not them. Without
@@ -31,18 +31,23 @@ RUN cargo build --release --locked -p obop
 FROM node:24-slim AS web
 RUN corepack enable
 WORKDIR /src
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY src/package.json src/pnpm-lock.yaml src/pnpm-workspace.yaml ./
 # pnpm-workspace.yaml names patch files (patchedDependencies); pnpm reads them on every install,
 # also when the patched package is filtered out.
-COPY patches ./patches
-COPY web ./web
+COPY src/patches ./patches
+COPY src/web ./web
 # The website (web/apps/site) is generated from these: bundled packages, the module guide, the
 # ASCII hero. It has no .git here, so its changelog comes from data/changelog.snapshot.json.
-COPY packages ./packages
-COPY design ./design
-COPY docs/MODULES.md ./docs/MODULES.md
+COPY src/packages ./packages
+COPY src/design ./design
+COPY docs/MODULES.md /docs/MODULES.md
 # The website reports the core version, which is the workspace version in Cargo.toml (D55).
-COPY Cargo.toml ./Cargo.toml
+COPY src/Cargo.toml ./Cargo.toml
+# The website built into the image names no forum: a control plane runs without one unless it is
+# started with OBOP_COMMUNITY on, and then the image is built with --build-arg OBOP_SITE_FORUM=1 (the
+# sitemap index and robots.txt then name /community/sitemap.xml). docs/DEPLOY.md "The free trial".
+ARG OBOP_SITE_FORUM=0
+ENV OBOP_SITE_FORUM=${OBOP_SITE_FORUM}
 RUN corepack prepare pnpm@12.6.0 --activate \
  && pnpm install --frozen-lockfile --filter '!@obop/mileage-app' --filter '!@obop/host-app' --filter '!@obop/ui-native' --filter '!@obop/storybook' \
  && OBOP_ADMIN_BASE=/admin/ pnpm --filter @obop/backoffice exec vp build \
@@ -52,15 +57,16 @@ RUN corepack prepare pnpm@12.6.0 --activate \
 
 FROM debian:stable-slim AS cli
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
-# The Sliplane CLI (SpaceCorps/Sliplane-Cli v1.0.0, linux x86_64), pinned by checksum.
-RUN curl -fsSL -o /tmp/sl.tgz https://github.com/SpaceCorps/Sliplane-Cli/releases/download/v1.0.0/sliplane-v1.0.0-x86_64-unknown-linux-musl.tar.gz \
- && echo "cf63711036544a7d3232b96a2e0eba96645e9bb78260fbb0245daeac04df0999  /tmp/sl.tgz" | sha256sum -c - \
- && tar -xzf /tmp/sl.tgz -C /tmp && mv /tmp/sliplane-v1.0.0-x86_64-unknown-linux-musl/sliplane /usr/local/bin/sliplane
+# The Sliplane CLI (SpaceCorps/Sliplane-Cli v1.4.0, linux x86_64), pinned by checksum. 1.3.0 is the
+# first that reads an instance's secrets from a file and not from its command line (D117).
+RUN curl -fsSL -o /tmp/sl.tgz https://github.com/SpaceCorps/Sliplane-Cli/releases/download/v1.4.0/sliplane-v1.4.0-x86_64-unknown-linux-musl.tar.gz \
+ && echo "c83b7a144dfc64682ff525146e5096eb2f88ee3107a3967dd6ec1b80d128b1b0  /tmp/sl.tgz" | sha256sum -c - \
+ && tar -xzf /tmp/sl.tgz -C /tmp && mv /tmp/sliplane-v1.4.0-x86_64-unknown-linux-musl/sliplane /usr/local/bin/sliplane
 
 FROM debian:stable-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=cli /usr/local/bin/sliplane /usr/local/bin/sliplane
-COPY deploy/entrypoint.sh /usr/local/bin/obop-entrypoint
+COPY src/deploy/entrypoint.sh /usr/local/bin/obop-entrypoint
 COPY --from=build /src/target/release/obop /usr/local/bin/obop
 COPY --from=web /src/web/apps/backoffice/dist /srv/backoffice
 COPY --from=web /site /srv/site

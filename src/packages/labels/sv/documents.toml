@@ -1,0 +1,119 @@
+[labels.sv.module]
+name = "Dokument"
+description = "Ett register över företagets dokument: mappar, dokument med typ, ägare, utgångsdatum och sekretess samt flödet utkast, publicerat och arkiverat. Det lagrar referenser och, när du laddar upp en, själva filen. Sekretessen upprätthålls: konfidentiella och begränsade dokument syns bara för sin ägare och documents.manager; offentliga och interna för alla som får läsa dokument."
+summary = "Ett register över företagets dokument med ägare, utgångsdatum och sekretess samt flödet utkast, publicerat och arkiverat."
+
+[labels.sv.model.documents_folder]
+name = "Mapp"
+plural = "Mappar"
+description = "En mapp som samlar dokument"
+
+[labels.sv.model.documents_folder.field.name]
+label = "Namn"
+description = "Mappens namn"
+
+[labels.sv.model.documents_folder.field.parent_id]
+label = "Överordnad mapp"
+description = "Mappen som den här ligger i"
+
+[labels.sv.model.documents_folder.field.description]
+label = "Beskrivning"
+description = "Vad som hör hemma i mappen"
+
+[labels.sv.model.documents_document]
+name = "Dokument"
+plural = "Dokument"
+description = "Ett avtal, en policy, ett certifikat eller ett annat registrerat dokument"
+
+[labels.sv.model.documents_document.field.title]
+label = "Titel"
+description = "Dokumentets titel"
+
+[labels.sv.model.documents_document.field.folder_id]
+label = "Mapp"
+description = "Mappen som dokumentet ligger i"
+
+[labels.sv.model.documents_document.field.kind]
+label = "Typ"
+description = "Typ av dokument: avtal, faktura, policy, rapport, certifikat, övrigt"
+
+[labels.sv.model.documents_document.field.kind.options]
+contract = "Avtal"
+invoice = "Faktura"
+policy = "Policy"
+report = "Rapport"
+certificate = "Certifikat"
+other = "Övrigt"
+
+[labels.sv.model.documents_document.field.confidentiality]
+label = "Sekretess"
+description = "Vem som får se det: offentliga och interna dokument alla som får läsa dokument, konfidentiella och begränsade bara ägaren och documents.manager"
+
+[labels.sv.model.documents_document.field.confidentiality.options]
+public = "Offentligt"
+internal = "Internt"
+confidential = "Konfidentiellt"
+restricted = "Begränsat"
+
+[labels.sv.model.documents_document.field.owner]
+label = "Ägare"
+description = "Användarnamn för personen som ansvarar för dokumentet; den som skapar det om inget annat anges. Ägare ser sina konfidentiella dokument"
+
+[labels.sv.model.documents_document.field.reference]
+label = "Referens"
+description = "Referensnummer, till exempel ett avtalsnummer"
+
+[labels.sv.model.documents_document.field.location]
+label = "Förvaringsplats"
+description = "Var filen förvaras, till exempel en länk eller en arkivlåda"
+
+[labels.sv.model.documents_document.field.expires_on]
+label = "Utgångsdatum"
+description = "Datum efter vilket dokumentet inte längre gäller (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.documents_document.field.summary]
+label = "Sammanfattning"
+description = "Vad dokumentet säger, på några rader"
+
+[labels.sv.model.documents_document.field.state]
+label = "Status"
+description = "Dokumentets status: utkast, publicerat, arkiverat"
+
+[labels.sv.model.documents_document.field.state.options]
+draft = "Utkast"
+published = "Publicerat"
+archived = "Arkiverat"
+
+[labels.sv.model.documents_document.action.publish]
+label = "Publicera"
+description = "Gör ett utkast till gällande version"
+done = "Dokumentet är publicerat"
+
+[labels.sv.model.documents_document.action.archive]
+label = "Arkivera"
+description = "Arkivera ett publicerat dokument (endast ansvarig)"
+confirm = "Arkivera det här dokumentet? Det går inte att ångra."
+done = "Dokumentet är arkiverat"
+
+[labels.sv.model.documents_document.field.attachment]
+label = "Fil"
+description = "Själva dokumentfilen (PDF, bild, text, kalkylblad eller kontorsdokument, upp till 25 MiB); levereras bara som nedladdning till dem som får läsa posten"
+
+[labels.sv.model.documents_document.field.open_to_all]
+label = "Öppen för alla"
+description = "Om alla som får läsa dokument kan se det här: ja för offentliga och interna dokument"
+
+[labels.sv.model.documents_document.section.document]
+label = "Dokument"
+
+[labels.sv.model.documents_document.section.where_it_is_kept]
+label = "Förvaring"
+
+[labels.sv.model.documents_document.filter.expiring_soon]
+label = "Går snart ut"
+
+[labels.sv.model.documents_document.filter.drafts]
+label = "Utkast"
+
+[labels.sv.model.documents_document.filter.confidential]
+label = "Konfidentiella"

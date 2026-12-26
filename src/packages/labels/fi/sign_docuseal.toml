@@ -1,0 +1,33 @@
+[labels.fi.module]
+name = "Allekirjoitus DocuSealilla"
+description = "Vastaanottaa DocuSeal-palvelimen tapahtumat (katsottu, allekirjoitettu, kieltäydytty, vanhentunut) tietueina Allekirjoitus-sovelluksen pyyntöjen rinnalle. DocuSeal säilyttää allekirjoitetun asiakirjan ja sen lokin; tapahtuma viittaa pyyntöön ja linkittää asiakirjaan. Tapahtuma ei muuta pyynnön tilaa: henkilö merkitsee allekirjoituksen yhä itse, ja se vaatii hyväksynnän."
+summary = "Vastaanottaa DocuSealin allekirjoitustapahtumat pyyntöjen rinnalle. Henkilö merkitsee allekirjoituksen edelleen itse."
+
+[labels.fi.model.sign_docuseal_event]
+name = "DocuSeal-tapahtuma"
+plural = "DocuSeal-tapahtumat"
+description = "DocuSealin ilmoittama allekirjoituspyynnön tapahtuma, jonka DocuSeal-liitin kirjoittaa"
+
+[labels.fi.model.sign_docuseal_event.field.event]
+label = "Tapahtuma"
+description = "DocuSealin tapahtumatyyppi, esimerkiksi form.completed, form.declined tai submission.expired"
+
+[labels.fi.model.sign_docuseal_event.field.request_ref]
+label = "Pyynnön viite"
+description = "Sen allekirjoituspyynnön viite, jota tapahtuma koskee, sellaisena kuin liitin sen lähetti (external_id DocuSealissa)"
+
+[labels.fi.model.sign_docuseal_event.field.submission_id]
+label = "Lähetyksen tunnus"
+description = "Lähetyksen (submission) tunnus DocuSealissa, jotta sen löytää sieltä"
+
+[labels.fi.model.sign_docuseal_event.field.status]
+label = "Tila"
+description = "Tila DocuSealissa sillä hetkellä, esimerkiksi completed tai declined"
+
+[labels.fi.model.sign_docuseal_event.field.document_url]
+label = "Asiakirjan osoite"
+description = "Allekirjoitetun asiakirjan osoite DocuSeal-palvelimella; avaaminen vaatii pääsyn DocuSealiin"
+
+[labels.fi.model.sign_docuseal_event.field.completed_at]
+label = "Valmistui"
+description = "Milloin allekirjoittaja sai DocuSealin mukaan allekirjoituksen valmiiksi, DocuSealin kirjoittamassa muodossa"

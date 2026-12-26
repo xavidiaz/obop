@@ -1,0 +1,608 @@
+[labels.de.module]
+name = "E-Commerce"
+description = "Ein Onlineshop: Kategorien, Artikel mit Bildern und Übersetzungen, Versandarten, Rabattcodes, Steuersätze und Webbestellungen. Der Server bucht den Bestand ab, wendet Rabatte und Steuern an und rechnet jeden Preis selbst. Bezahlt wird per Überweisung, Karte (Stripe Checkout) oder im Demomodus. Erstattungen muss ein Manager genehmigen. Kundendaten sind nie öffentlich. Benötigt das Paket Produkte."
+
+summary = "Ein Onlineshop: Artikel, Versand, Rabattcodes und Webbestellungen, mit öffentlichem Shop, wenn die Website aktiv ist."
+
+[labels.de.model.ecommerce_category]
+name = "Kategorie"
+plural = "Kategorien"
+description = "Eine Gruppe von Artikeln, die im Shop zusammen angezeigt werden"
+
+[labels.de.model.ecommerce_category.field.name]
+label = "Name"
+description = "Kategoriename, wie er im Shop erscheint"
+
+[labels.de.model.ecommerce_category.field.slug]
+label = "URL-Pfad"
+description = "URL-Teil der Kategorie, Kleinbuchstaben mit Bindestrichen"
+
+[labels.de.model.ecommerce_category.field.description]
+label = "Beschreibung"
+description = "Kurzer Text zur Kategorie"
+
+[labels.de.model.ecommerce_category.field.sequence]
+label = "Reihenfolge"
+description = "Reihenfolge unter den Kategorien, niedrigste zuerst"
+
+[labels.de.model.ecommerce_category.field.published]
+label = "Im Shop zeigen"
+description = "Ob die Kategorie für Kunden sichtbar ist"
+
+[labels.de.model.ecommerce_listing]
+name = "Shop-Artikel"
+plural = "Shop-Artikel"
+description = "Ein Produkt, wie es im Onlineshop erscheint"
+
+[labels.de.model.ecommerce_listing.field.product_id]
+label = "Produkt"
+description = "Das online verkaufte Produkt"
+
+[labels.de.model.ecommerce_listing.field.title]
+label = "Titel"
+description = "Titel, wie er im Shop erscheint; ohne Angabe der Name des Produkts"
+
+[labels.de.model.ecommerce_listing.field.slug]
+label = "URL-Pfad"
+description = "URL-Teil der Produktseite, Kleinbuchstaben mit Bindestrichen"
+
+[labels.de.model.ecommerce_listing.field.summary]
+label = "Zusammenfassung"
+description = "Ein bis zwei Sätze für die Produktkarten"
+
+[labels.de.model.ecommerce_listing.field.description]
+label = "Beschreibung"
+description = "Beschreibung auf der Produktseite, in Markdown"
+
+[labels.de.model.ecommerce_listing.field.category_id]
+label = "Kategorie"
+description = "Die Kategorie, unter der der Artikel angezeigt wird"
+
+[labels.de.model.ecommerce_listing.field.price]
+label = "Preis"
+description = "Shop-Preis inklusive Steuer (kleinste Währungseinheit, z. B. Cent); ohne Angabe der Verkaufspreis des Produkts"
+
+[labels.de.model.ecommerce_listing.field.compare_at_price]
+label = "Streichpreis"
+description = "Früherer Preis, durchgestrichen angezeigt (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_listing.field.currency]
+label = "Währung"
+description = "Währungscode der Preise nach ISO 4217, zum Beispiel EUR; leer bedeutet die Shop-Währung aus den Instanzeinstellungen"
+
+[labels.de.model.ecommerce_listing.field.sku]
+label = "Artikelnummer"
+description = "Artikelnummer (SKU), auf der Produktseite angezeigt; ohne Angabe die des Produkts"
+
+[labels.de.model.ecommerce_listing.field.stock_policy]
+label = "Bestandsregel"
+description = "Was bei leerem Lager passiert: immer verfügbar, bei Ausverkauf sperren, Überverkauf erlauben"
+
+[labels.de.model.ecommerce_listing.field.stock_policy.options]
+always_available = "Immer verfügbar"
+block_when_out = "Bei Ausverkauf sperren"
+allow_backorder = "Überverkauf erlauben"
+
+[labels.de.model.ecommerce_listing.field.stock_quantity]
+label = "Lagerbestand"
+description = "Vorrätige Stückzahl, zusammen mit der Bestandsregel verwendet. Jede Bestellung bucht ihre Menge beim Bestellen ab, eine stornierte, abgelaufene oder erstattete Bestellung bucht sie zurück; nach einer Inventur von Hand korrigieren"
+
+[labels.de.model.ecommerce_listing.field.published]
+label = "Im Shop zeigen"
+description = "Ob der Artikel für Kunden sichtbar ist"
+
+[labels.de.model.ecommerce_listing_translation]
+name = "Übersetzung des Shop-Artikels"
+plural = "Übersetzungen der Shop-Artikel"
+description = "Ein in eine andere Sprache übersetzter Shop-Artikel"
+
+[labels.de.model.ecommerce_listing_translation.field.listing_id]
+label = "Shop-Artikel"
+description = "Der Artikel, der hier übersetzt wird"
+
+[labels.de.model.ecommerce_listing_translation.field.lang]
+label = "Sprache"
+description = "Sprache der Übersetzung: en, de, fr, pl, fi, sv oder es"
+
+[labels.de.model.ecommerce_listing_translation.field.lang.options]
+en = "Englisch"
+de = "Deutsch"
+fr = "Französisch"
+pl = "Polnisch"
+fi = "Finnisch"
+sv = "Schwedisch"
+es = "Spanisch"
+
+[labels.de.model.ecommerce_listing_translation.field.title]
+label = "Titel"
+description = "Übersetzter Titel"
+
+[labels.de.model.ecommerce_listing_translation.field.summary]
+label = "Zusammenfassung"
+description = "Übersetzter Text der Produktkarte"
+
+[labels.de.model.ecommerce_listing_translation.field.description]
+label = "Beschreibung"
+description = "Übersetzte Beschreibung in Markdown"
+
+[labels.de.model.ecommerce_listing_translation.field.published]
+label = "Veröffentlicht"
+description = "Ob die Übersetzung angezeigt wird; sie ist nur erreichbar, solange ihr Artikel veröffentlicht ist"
+
+[labels.de.model.ecommerce_shipping_method]
+name = "Versandart"
+plural = "Versandarten"
+description = "Eine Versandart für Bestellungen mit ihrem Preis"
+
+[labels.de.model.ecommerce_shipping_method.field.name]
+label = "Name"
+description = "Name an der Kasse, zum Beispiel Standardversand"
+
+[labels.de.model.ecommerce_shipping_method.field.carrier]
+label = "Versanddienstleister"
+description = "Dienstleister, der zustellt, zum Beispiel DHL"
+
+[labels.de.model.ecommerce_shipping_method.field.price]
+label = "Preis"
+description = "Versandpreis (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_shipping_method.field.free_over]
+label = "Versandkostenfrei ab"
+description = "Bestellsumme, ab der der Versand kostenlos ist (kleinste Währungseinheit); leer bedeutet nie"
+
+[labels.de.model.ecommerce_shipping_method.field.delivery_days]
+label = "Lieferzeit (Tage)"
+description = "Übliche Anzahl der Tage bis zur Lieferung"
+
+[labels.de.model.ecommerce_shipping_method.field.active]
+label = "Aktiv"
+description = "Ob Kunden sie wählen können"
+
+[labels.de.model.ecommerce_discount_code]
+name = "Rabattcode"
+plural = "Rabattcodes"
+description = "Ein Code, den Kunden an der Kasse für eine Ermäßigung eingeben"
+
+[labels.de.model.ecommerce_discount_code.field.code]
+label = "Code"
+description = "Der Code, den Kunden eingeben, zum Beispiel SPRING10"
+
+[labels.de.model.ecommerce_discount_code.field.kind]
+label = "Art"
+description = "Art der Ermäßigung: Prozent oder Festbetrag"
+
+[labels.de.model.ecommerce_discount_code.field.kind.options]
+percent = "Prozent"
+fixed = "Festbetrag"
+
+[labels.de.model.ecommerce_discount_code.field.value]
+label = "Wert"
+description = "Ermäßigung: Basispunkte bei Prozent (1000 sind 10,00 Prozent), kleinste Währungseinheit bei Festbetrag"
+
+[labels.de.model.ecommerce_discount_code.field.starts_on]
+label = "Beginnt am"
+description = "Erster Tag, an dem der Code gilt (JJJJ-MM-TT)"
+
+[labels.de.model.ecommerce_discount_code.field.ends_on]
+label = "Endet am"
+description = "Letzter Tag, an dem der Code gilt (JJJJ-MM-TT)"
+
+[labels.de.model.ecommerce_discount_code.field.max_uses]
+label = "Max. Einlösungen"
+description = "Wie oft der Code insgesamt eingelöst werden darf; leer bedeutet unbegrenzt"
+
+[labels.de.model.ecommerce_discount_code.field.used_count]
+label = "Eingelöst"
+description = "Wie oft er bereits eingelöst wurde. Der Shop zählt eine Einlösung bei der Bestellung und gibt sie zurück, wenn die Bestellung storniert oder nie bezahlt wird"
+
+[labels.de.model.ecommerce_discount_code.field.minimum_order]
+label = "Mindestbestellwert"
+description = "Kleinste Bestellsumme, für die der Code gilt (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_discount_code.field.active]
+label = "Aktiv"
+description = "Ob der Code verwendet werden kann"
+
+[labels.de.model.ecommerce_order]
+name = "Webbestellung"
+plural = "Webbestellungen"
+description = "Eine online aufgegebene Bestellung"
+
+[labels.de.model.ecommerce_order.guard]
+message = "Eine gelieferte, stornierte oder erstattete Bestellung kann nicht geändert werden, nur ihr Kontakt und ihre Sendungsnummer."
+
+[labels.de.model.ecommerce_order.field.number]
+label = "Nummer"
+description = "Bestellnummer, die dem Kunden angezeigt wird. Freitext: Pakete können keine Nummernkreise erzeugen; die öffentliche Kasse vergibt eine Zufallsnummer"
+
+[labels.de.model.ecommerce_order.field.customer_email]
+label = "Kunden-E-Mail"
+description = "E-Mail-Adresse des Kunden"
+
+[labels.de.model.ecommerce_order.field.customer_name]
+label = "Kundenname"
+description = "Name des Kunden"
+
+[labels.de.model.ecommerce_order.field.customer_id]
+label = "Kontakt"
+description = "Der passende Kontakt, sobald der Kunde bekannt ist"
+
+[labels.de.model.ecommerce_order.field.shipping_address]
+label = "Lieferadresse"
+description = "Adresse für die Lieferung"
+
+[labels.de.model.ecommerce_order.field.billing_address]
+label = "Rechnungsadresse"
+description = "Rechnungsadresse, wenn sie von der Lieferadresse abweicht"
+
+[labels.de.model.ecommerce_order.field.shipping_method_id]
+label = "Versandart"
+description = "Die gewählte Art der Zustellung"
+
+[labels.de.model.ecommerce_order.field.discount_code_id]
+label = "Rabattcode"
+description = "Der verwendete Rabattcode, falls vorhanden"
+
+[labels.de.model.ecommerce_order.field.placed_on]
+label = "Bestellt am"
+description = "Tag, an dem die Bestellung aufgegeben wurde (JJJJ-MM-TT)"
+
+[labels.de.model.ecommerce_order.field.currency]
+label = "Währung"
+description = "Währungscode nach ISO 4217, zum Beispiel EUR"
+
+[labels.de.model.ecommerce_order.field.subtotal]
+label = "Zwischensumme"
+description = "Summe der Positionen zu Listenpreisen (kleinste Währungseinheit, beim Bestellen vom Shop berechnet)"
+
+[labels.de.model.ecommerce_order.field.discount_total]
+label = "Rabattbetrag"
+description = "Ermäßigung durch den Rabattcode (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_order.field.shipping_total]
+label = "Versandkosten"
+description = "Versandgebühr (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_order.field.tax_total]
+label = "Steuerbetrag"
+description = "Gesamte Steuer der Bestellung, sowohl der in den Preisen enthaltene als auch der aufgeschlagene Teil (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_order.field.total]
+label = "Gesamt"
+description = "Betrag, den der Kunde zahlt: Positionen minus Rabatt plus Lieferung plus aufgeschlagene Steuer (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_order.field.payment_reference]
+label = "Zahlungsreferenz"
+description = "Referenz des Zahlungsanbieters; nie eine Kartennummer"
+
+[labels.de.model.ecommerce_order.field.tracking_reference]
+label = "Sendungsnummer"
+description = "Sendungsverfolgungsnummer des Versanddienstleisters"
+
+[labels.de.model.ecommerce_order.field.access_token]
+label = "Zugriffstoken"
+description = "Geheimes Link-Token, mit dem der Kunde einer öffentlichen Bestellung deren Bestätigungsseite sieht. Niemand kann es auslesen"
+
+[labels.de.model.ecommerce_order.field.state]
+label = "Status"
+description = "Abwicklungsstatus: ausstehend, bezahlt, versandt, geliefert, storniert, erstattet"
+
+[labels.de.model.ecommerce_order.field.state.options]
+pending = "Ausstehend"
+paid = "Bezahlt"
+shipped = "Versandt"
+delivered = "Geliefert"
+cancelled = "Storniert"
+refunded = "Erstattet"
+
+[labels.de.model.ecommerce_order.action.mark_paid]
+label = "Als bezahlt markieren"
+description = "Die Zahlung ist eingegangen"
+done = "Als bezahlt markiert"
+
+[labels.de.model.ecommerce_order.action.ship]
+label = "Versenden"
+description = "Das Paket wurde dem Versanddienstleister übergeben"
+confirm = "Diese Bestellung als versandt markieren? Tragen Sie zuerst die Sendungsnummer ein, falls es eine gibt."
+done = "Versandt"
+
+[labels.de.model.ecommerce_order.action.deliver]
+label = "Als geliefert markieren"
+description = "Das Paket hat den Kunden erreicht"
+done = "Geliefert"
+
+[labels.de.model.ecommerce_order.action.cancel]
+label = "Stornieren"
+description = "Eine Bestellung stornieren, die nie bezahlt wurde"
+confirm = "Diese Bestellung stornieren? Ihr Bestand wird auf die Shop-Artikel zurückgebucht, und sie kann nicht mehr geändert werden."
+
+[labels.de.model.ecommerce_order.action.refund]
+label = "Erstatten"
+description = "Das Geld für eine bezahlte, nicht gelieferte Bestellung zurückzahlen (nur Manager)"
+confirm = "Diese Bestellung erstatten? Das Geld geht an den Kunden zurück, und der Bestand wird auf die Shop-Artikel zurückgebucht."
+done = "Erstattet"
+
+[labels.de.model.ecommerce_order.action.refund_delivered]
+label = "Erstatten"
+description = "Das Geld für eine gelieferte Bestellung zurückzahlen, zum Beispiel nach einer Rücksendung (nur Manager)"
+confirm = "Diese gelieferte Bestellung erstatten? Das Geld geht an den Kunden zurück; der Bestand wird nicht zurückgebucht."
+done = "Erstattet"
+
+[labels.de.model.ecommerce_order_line]
+name = "Bestellposition"
+plural = "Bestellpositionen"
+description = "Eine Produktposition einer Webbestellung"
+
+[labels.de.model.ecommerce_order_line.guard]
+message = "Die Positionen einer gelieferten, stornierten oder erstatteten Bestellung können nicht geändert werden."
+
+[labels.de.model.ecommerce_order_line.field.order_id]
+label = "Bestellung"
+description = "Die Bestellung, zu der die Position gehört"
+
+[labels.de.model.ecommerce_order_line.field.product_id]
+label = "Produkt"
+description = "Das bestellte Produkt"
+
+[labels.de.model.ecommerce_order_line.field.listing_id]
+label = "Shop-Artikel"
+description = "Der Shop-Artikel, über den die Position bestellt wurde"
+
+[labels.de.model.ecommerce_order_line.field.description]
+label = "Beschreibung"
+description = "Produkttext zum Zeitpunkt der Bestellung"
+
+[labels.de.model.ecommerce_order_line.field.quantity]
+label = "Menge"
+description = "Bestellte Stückzahl"
+
+[labels.de.model.ecommerce_order_line.field.unit_price]
+label = "Einzelpreis"
+description = "Preis pro Stück inklusive Steuer (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_order_line.field.subtotal]
+label = "Zwischensumme"
+description = "Positionssumme (kleinste Währungseinheit, erfasst, nicht berechnet)"
+
+[labels.de.model.ecommerce_listing.field.image]
+label = "Bild"
+description = "Hauptbild des Produkts (PNG, JPEG, WebP oder GIF, bis 5 MiB; wird beim Hochladen neu kodiert und von Metadaten befreit)"
+
+[labels.de.model.ecommerce_listing.field.image_alt]
+label = "Bildbeschreibung"
+description = "Text, der das Hauptbild für Menschen beschreibt, die es nicht sehen können"
+
+[labels.de.model.ecommerce_listing_image]
+name = "Produktbild"
+plural = "Produktbilder"
+description = "Ein zusätzliches Bild eines Shop-Artikels für die Galerie"
+
+[labels.de.model.ecommerce_listing_image.field.listing_id]
+label = "Shop-Artikel"
+description = "Der Shop-Artikel, zu dem das Bild gehört; es wird nur gezeigt, solange der Artikel veröffentlicht ist"
+
+[labels.de.model.ecommerce_listing_image.field.image]
+label = "Bild"
+description = "Das Bild (PNG, JPEG, WebP oder GIF, bis 5 MiB)"
+
+[labels.de.model.ecommerce_listing_image.field.alt]
+label = "Bildbeschreibung"
+description = "Text, der das Bild für Menschen beschreibt, die es nicht sehen können"
+
+[labels.de.model.ecommerce_listing_image.field.sequence]
+label = "Reihenfolge"
+description = "Reihenfolge in der Galerie, niedrigste zuerst"
+
+[labels.de.model.ecommerce_listing_image.field.published]
+label = "Veröffentlicht"
+description = "Ob das Bild im Shop gezeigt wird"
+
+[labels.de.model.ecommerce_discount_code.field.per_customer_limit]
+label = "Limit pro Kunde"
+description = "Wie oft ein Kunde (nach E-Mail-Adresse) den Code nutzen darf; leer bedeutet unbegrenzt"
+
+[labels.de.model.ecommerce_discount_code.field.category_id]
+label = "Kategorie"
+description = "Nur Artikel dieser Kategorie erhalten die Ermäßigung; leer bedeutet die ganze Bestellung"
+
+[labels.de.model.ecommerce_discount_use]
+name = "Code-Nutzung"
+plural = "Code-Nutzungen"
+description = "Wie oft ein Kunde einen Rabattcode genutzt hat (der Kunde wird als Hash gespeichert, nie als E-Mail-Adresse)"
+
+[labels.de.model.ecommerce_discount_use.field.code_id]
+label = "Rabattcode"
+description = "Der Rabattcode"
+
+[labels.de.model.ecommerce_discount_use.field.customer_hash]
+label = "Kunden-Hash"
+description = "Hash der E-Mail-Adresse des Kunden, damit das Limit pro Kunde geprüft werden kann, ohne die Adresse hier zu speichern"
+
+[labels.de.model.ecommerce_discount_use.field.count]
+label = "Nutzungen"
+description = "Bisherige Nutzungen"
+
+[labels.de.model.ecommerce_tax_rate]
+name = "Steuersatz"
+plural = "Steuersätze"
+description = "Ein Steuersatz, den der Shop auf Artikel anwendet, auf dem Server berechnet"
+
+[labels.de.model.ecommerce_tax_rate.field.name]
+label = "Name"
+description = "Name auf der Bestellung, zum Beispiel MwSt."
+
+[labels.de.model.ecommerce_tax_rate.field.rate_bp]
+label = "Steuersatz"
+description = "Satz in Basispunkten: 1900 sind 19,00 Prozent"
+
+[labels.de.model.ecommerce_tax_rate.field.country]
+label = "Land"
+description = "Zweibuchstabiger Ländercode (zum Beispiel DE) der Lieferadresse, für die dieser Satz gilt; leer bedeutet jedes Land ohne eigenen Satz"
+
+[labels.de.model.ecommerce_tax_rate.field.category_id]
+label = "Kategorie"
+description = "Nur Artikel dieser Kategorie; leer bedeutet jeder Artikel (und der Versand)"
+
+[labels.de.model.ecommerce_tax_rate.field.included]
+label = "In Preisen enthalten"
+description = "Ob die Preise der Artikel diese Steuer schon enthalten (in der EU üblich). Wenn nicht, wird sie an der Kasse aufgeschlagen"
+
+[labels.de.model.ecommerce_tax_rate.field.active]
+label = "Aktiv"
+description = "Ob der Satz angewendet wird"
+
+[labels.de.model.ecommerce_order.field.discount_code]
+label = "Verwendeter Rabattcode"
+description = "Der vom Kunden eingegebene Code, wie er auf der Bestellung steht"
+
+[labels.de.model.ecommerce_order.field.discount_use_id]
+label = "Code-Nutzung"
+description = "Auf welchem Zähler je Kunde diese Bestellung gezählt wurde, damit die Nutzung zurückgegeben werden kann"
+
+[labels.de.model.ecommerce_order.field.country]
+label = "Land"
+description = "Zweibuchstabiger Ländercode der Lieferadresse; er bestimmt den Steuersatz"
+
+[labels.de.model.ecommerce_order.field.tax_summary]
+label = "Steuerübersicht"
+description = "Die Steuerzeilen der Bestellung als JSON: Name, Satz in Basispunkten, ob in den Preisen enthalten, Betrag"
+
+[labels.de.model.ecommerce_order.field.stock_returned]
+label = "Bestand zurückgebucht"
+description = "Gesetzt, wenn die Stücke einer stornierten, abgelaufenen oder erstatteten Bestellung auf die Shop-Artikel zurückgebucht wurden, damit es nur einmal geschieht"
+
+[labels.de.model.ecommerce_order.field.reserved_until]
+label = "Bestand reserviert bis"
+description = "Unix-Zeit, bis zu der eine unbezahlte Bestellung ihren Bestand reserviert; danach wird sie storniert und der Bestand zurückgebucht"
+
+[labels.de.model.ecommerce_order.field.payment_method]
+label = "Zahlungsart"
+description = "Wie der Kunde bezahlen möchte: manual (Überweisung oder Rechnung), stripe (Karte) oder fake (Demo)"
+
+[labels.de.model.ecommerce_order.field.payment_method.options]
+manual = "Überweisung oder Rechnung"
+stripe = "Karte (Stripe)"
+fake = "Demo (kein Geld)"
+
+[labels.de.model.ecommerce_order_line.field.discount_amount]
+label = "Rabatt"
+description = "Teil des Bestellrabatts, der auf diese Position entfällt (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_order_line.field.tax_name]
+label = "Steuer"
+description = "Name der auf diese Position angewendeten Steuer"
+
+[labels.de.model.ecommerce_order_line.field.tax_rate_bp]
+label = "Steuersatz"
+description = "Steuersatz dieser Position in Basispunkten"
+
+[labels.de.model.ecommerce_order_line.field.tax_amount]
+label = "Steuerbetrag"
+description = "Steuer auf dieser Position, in den Preisen enthalten oder aufgeschlagen (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_payment]
+name = "Zahlung"
+plural = "Zahlungen"
+description = "Eine Zahlung für eine Webbestellung: welcher Anbieter, seine Referenz, der Betrag und was daraus wurde. Der Shop sieht nie Kartendaten"
+
+[labels.de.model.ecommerce_payment.field.order_id]
+label = "Bestellung"
+description = "Die Bestellung, die bezahlt wird"
+
+[labels.de.model.ecommerce_payment.field.provider]
+label = "Anbieter"
+description = "Wer die Zahlung annimmt: manual (Überweisung oder Rechnung), stripe (Stripe Checkout) oder fake (lokale Demo)"
+
+[labels.de.model.ecommerce_payment.field.provider.options]
+manual = "Überweisung oder Rechnung"
+stripe = "Karte (Stripe)"
+fake = "Demo (kein Geld)"
+
+[labels.de.model.ecommerce_payment.field.external_id]
+label = "Referenz des Anbieters"
+description = "Die Referenz des Anbieters für diese Zahlung, zum Beispiel eine Stripe-Checkout-Session-ID. Nie eine Kartennummer"
+
+[labels.de.model.ecommerce_payment.field.checkout_url]
+label = "Zahlungsseite"
+description = "Wo der Kunde bezahlt; gespeichert, damit die Zahlungsseite ihn dorthin zurückschicken kann, solange die Zahlung offen ist"
+
+[labels.de.model.ecommerce_payment.field.state]
+label = "Status"
+description = "Zahlungsstatus: offen (wartet auf den Kunden), erfolgreich, fehlgeschlagen, abgelaufen, abgebrochen, erstattet"
+
+[labels.de.model.ecommerce_payment.field.state.options]
+open = "Offen"
+succeeded = "Erfolgreich"
+failed = "Fehlgeschlagen"
+expired = "Abgelaufen"
+cancelled = "Abgebrochen"
+refunded = "Erstattet"
+
+[labels.de.model.ecommerce_payment.field.amount]
+label = "Betrag"
+description = "Zu zahlender Betrag, vom Server aus der Bestellung gesetzt (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_payment.field.currency]
+label = "Währung"
+description = "ISO-4217-Währungscode des Betrags"
+
+[labels.de.model.ecommerce_payment.field.refund_id]
+label = "Erstattungsreferenz"
+description = "Die Referenz des Anbieters für die Erstattung, sobald die Zahlung erstattet wurde"
+
+[labels.de.model.ecommerce_payment.field.refunded_amount]
+label = "Erstatteter Betrag"
+description = "An den Kunden zurückgezahlter Betrag (kleinste Währungseinheit)"
+
+[labels.de.model.ecommerce_payment.field.event_ids]
+label = "Verarbeitete Ereignisse"
+description = "IDs der bereits angewendeten Anbieter-Ereignisse als JSON, damit eine wiederholte Meldung nichts ändert"
+
+[labels.de.model.ecommerce_payment.action.mark_failed]
+label = "Als fehlgeschlagen markieren"
+description = "Der Anbieter meldet, dass die Zahlung fehlgeschlagen ist"
+confirm = "Diese Zahlung als fehlgeschlagen markieren?"
+
+[labels.de.model.ecommerce_payment.action.cancel]
+label = "Abbrechen"
+description = "Nicht länger auf diese Zahlung warten"
+confirm = "Nicht mehr auf diese Zahlung warten?"
+
+[labels.de.model.ecommerce_listing.section.in_the_shop]
+label = "Im Shop"
+
+[labels.de.model.ecommerce_listing.section.stock]
+label = "Bestand"
+
+[labels.de.model.ecommerce_listing.section.product_page]
+label = "Produktseite"
+
+[labels.de.model.ecommerce_listing.section.advanced]
+label = "Erweitert"
+
+[labels.de.model.ecommerce_order.section.customer]
+label = "Kunde"
+
+[labels.de.model.ecommerce_order.section.delivery]
+label = "Lieferung"
+
+[labels.de.model.ecommerce_order.section.amounts]
+label = "Beträge"
+
+[labels.de.model.ecommerce_order.section.payment]
+label = "Zahlung"
+
+[labels.de.model.ecommerce_order.section.checkout_record]
+label = "Daten des Bestellvorgangs"
+
+[labels.de.model.ecommerce_listing.filter.in_the_shop]
+label = "Im Shop"
+
+[labels.de.model.ecommerce_listing.filter.out_of_stock]
+label = "Nicht vorrätig"
+
+[labels.de.model.ecommerce_order.filter.to_ship]
+label = "Zu versenden"
+
+[labels.de.model.ecommerce_order.filter.waiting_for_payment]
+label = "Wartet auf Zahlung"

@@ -1,0 +1,92 @@
+[labels.pl.module]
+name = "Pulpity"
+description = "Pulpity i ich kafelki zapisane jako dane do wyświetlenia w interfejsie. Pulpit ma tytuł i właściciela i jest prywatny (widzi go też dashboards.manager), dopóki nie zostanie udostępniony. Kafelek określa rodzaj, czytany model, pole miary, agregację, grupowanie, okres, filtr i kolejność. Pakiet nie sprawdza modelu ani pól i niczego nie oblicza."
+summary = "Pulpity i kafelki zapisane jako dane, które interfejs wyświetla jako KPI, wykresy i tabele."
+
+[labels.pl.model.dashboards_dashboard]
+name = "Pulpit"
+plural = "Pulpity"
+description = "Pulpit: uporządkowany zbiór kafelków z tytułem"
+
+[labels.pl.model.dashboards_dashboard.field.title]
+label = "Tytuł"
+description = "Tytuł pulpitu, na przykład Przegląd sprzedaży"
+
+[labels.pl.model.dashboards_dashboard.field.owner]
+label = "Właściciel"
+description = "Nazwa użytkownika właściciela pulpitu; domyślnie osoba, która go tworzy"
+
+[labels.pl.model.dashboards_dashboard.field.description]
+label = "Opis"
+description = "Co pokazuje pulpit i dla kogo"
+
+[labels.pl.model.dashboards_dashboard.field.shared]
+label = "Udostępniony"
+description = "Czy pulpit (i jego kafelki) widzą wszyscy z prawem odczytu pulpitów, czy tylko właściciel i dashboards.manager; pilnuje tego serwer"
+
+[labels.pl.model.dashboards_dashboard.field.position]
+label = "Kolejność"
+description = "Kolejność wśród pulpitów, od najmniejszej liczby"
+
+[labels.pl.model.dashboards_widget]
+name = "Kafelek"
+plural = "Kafelki"
+description = "Jeden kafelek pulpitu: jakie dane czyta i jak je zestawia"
+
+[labels.pl.model.dashboards_widget.field.dashboard_id]
+label = "Pulpit"
+description = "Pulpit, na którym jest kafelek"
+
+[labels.pl.model.dashboards_widget.field.title]
+label = "Tytuł"
+description = "Tytuł kafelka, na przykład Opłacone zamówienia"
+
+[labels.pl.model.dashboards_widget.field.kind]
+label = "Rodzaj"
+description = "Sposób rysowania kafelka: KPI, słupkowy, liniowy, kołowy, tabela"
+
+[labels.pl.model.dashboards_widget.field.kind.options]
+kpi = "KPI"
+bar = "Słupkowy"
+line = "Liniowy"
+pie = "Kołowy"
+table = "Tabela"
+
+[labels.pl.model.dashboards_widget.field.model_name]
+label = "Nazwa modelu"
+description = "Model, z którego kafelek czyta dane, na przykład sale_order"
+
+[labels.pl.model.dashboards_widget.field.measure_field]
+label = "Pole miary"
+description = "Pole, którego wartości się zlicza: liczbowe lub kwotowe pole modelu; puste, gdy liczy się rekordy"
+
+[labels.pl.model.dashboards_widget.field.aggregate]
+label = "Agregacja"
+description = "Sposób łączenia rekordów: liczba lub suma"
+
+[labels.pl.model.dashboards_widget.field.aggregate.options]
+count = "Liczba"
+sum = "Suma"
+
+[labels.pl.model.dashboards_widget.field.group_by]
+label = "Grupuj według"
+description = "Pole, według którego dzieli się wynik (wybór, odwołanie lub data); puste oznacza jedną wartość"
+
+[labels.pl.model.dashboards_widget.field.period]
+label = "Okres"
+description = "Gdy group_by to data lub data z godziną: okres, za jaki liczy się wartości (dzień, tydzień, tydzień ISO, miesiąc lub rok); puste oznacza miesiąc"
+
+[labels.pl.model.dashboards_widget.field.period.options]
+day = "Dzień"
+week = "Tydzień"
+iso_week = "Tydzień ISO"
+month = "Miesiąc"
+year = "Rok"
+
+[labels.pl.model.dashboards_widget.field.filter]
+label = "Filtr"
+description = "Obiekt JSON z nazwami pól i dokładnymi wartościami, które muszą spełniać rekordy, np. pole state o wartości paid; puste oznacza wszystkie rekordy"
+
+[labels.pl.model.dashboards_widget.field.position]
+label = "Kolejność"
+description = "Kolejność kafelka na pulpicie, od najmniejszej liczby"

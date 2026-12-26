@@ -1,0 +1,495 @@
+[labels.sv.module]
+name = "Bokföring"
+description = "Kontoplan, journaler, momssatser, verifikationer med debet- och kreditrader, räkenskapsår, perioder och banktransaktioner. Belopp anges i valutans minsta enhet. En verifikation kan bara bokföras när debet och kredit är lika; den får då nästa nummer i en obruten årlig serie. Att bokföra och att stänga en period eller ett år kräver mänskligt godkännande; agenter får bara föreslå."
+summary = "Kontoplan, journaler, momssatser, perioder och verifikationer. Bokföring och stängning kräver mänskligt godkännande."
+
+[labels.sv.model.accounting_account]
+name = "Konto"
+plural = "Kontoplan"
+description = "Ett konto i kontoplanen"
+
+[labels.sv.model.accounting_account.field.code]
+label = "Kontonummer"
+description = "Kontonummer som det används i kontoplanen, till exempel 1510; inga två konton har samma nummer"
+
+[labels.sv.model.accounting_account.field.name]
+label = "Namn"
+description = "Kontonamn, till exempel Kundfordringar"
+
+[labels.sv.model.accounting_account.field.account_type]
+label = "Kontotyp"
+description = "Kontotyp: kundfordringar, kassa och bank, omsättningstillgångar, anläggningstillgångar, leverantörsskulder, kortfristiga skulder, långfristiga skulder, eget kapital, intäkter, övriga intäkter, kostnader, direkta kostnader"
+
+[labels.sv.model.accounting_account.field.account_type.options]
+asset_receivable = "Kundfordringar"
+asset_cash = "Kassa och bank"
+asset_current = "Omsättningstillgångar"
+asset_fixed = "Anläggningstillgångar"
+liability_payable = "Leverantörsskulder"
+liability_current = "Kortfristiga skulder"
+liability_non_current = "Långfristiga skulder"
+equity = "Eget kapital"
+income = "Intäkter"
+income_other = "Övriga intäkter"
+expense = "Kostnader"
+expense_direct_cost = "Direkta kostnader"
+
+[labels.sv.model.accounting_account.field.reconcile]
+label = "Tillåt avstämning"
+description = "Om öppna poster på kontot kan stämmas av (kundfordringar, leverantörsskulder, avräkningskonton för bank)"
+
+[labels.sv.model.accounting_account.field.deprecated]
+label = "Utfasat"
+description = "Om kontot är stängt för nya bokningar"
+
+[labels.sv.model.accounting_account.field.note]
+label = "Anteckning"
+description = "Interna kommentarer om hur kontot används"
+
+[labels.sv.model.accounting_journal]
+name = "Journal"
+plural = "Journaler"
+description = "En journal som samlar verifikationer av ett slag (försäljning, inköp, bank, kassa, övrigt)"
+
+[labels.sv.model.accounting_journal.field.name]
+label = "Namn"
+description = "Journalens namn, till exempel Kundfakturor"
+
+[labels.sv.model.accounting_journal.field.code]
+label = "Kod"
+description = "Journalens korta kod, till exempel KF; inga två journaler har samma kod"
+
+[labels.sv.model.accounting_journal.field.kind]
+label = "Typ"
+description = "Vad journalen registrerar: försäljning, inköp, kassa, bank, övrigt"
+
+[labels.sv.model.accounting_journal.field.kind.options]
+sale = "Försäljning"
+purchase = "Inköp"
+cash = "Kassa"
+bank = "Bank"
+general = "Övrigt"
+
+[labels.sv.model.accounting_journal.field.default_account_id]
+label = "Standardkonto"
+description = "Standardkonto för verifikationer i journalen (bankkontot för en bankjournal)"
+
+[labels.sv.model.accounting_journal.field.currency]
+label = "Valuta"
+description = "Journalens valutakod enligt ISO 4217, till exempel SEK; tomt betyder företagets valuta"
+
+[labels.sv.model.accounting_journal.field.active]
+label = "Aktiv"
+description = "Om journalen fortfarande kan ta emot verifikationer"
+
+[labels.sv.model.accounting_tax]
+name = "Momssats"
+plural = "Momssatser"
+description = "En momssats som verifikationsrader kan hänvisa till"
+
+[labels.sv.model.accounting_tax.field.name]
+label = "Namn"
+description = "Momssatsens namn, till exempel Moms 25 % försäljning"
+
+[labels.sv.model.accounting_tax.field.rate_bp]
+label = "Sats"
+description = "Sats i baspunkter: 2000 betyder 20,00 procent, 550 betyder 5,50 procent"
+
+[labels.sv.model.accounting_tax.field.scope]
+label = "Tillämpning"
+description = "Var momsen gäller: försäljning, inköp, ingen"
+
+[labels.sv.model.accounting_tax.field.scope.options]
+sales = "Försäljning"
+purchases = "Inköp"
+none = "Ingen"
+
+[labels.sv.model.accounting_tax.field.price_included]
+label = "Ingår i priset"
+description = "Om priserna redan inkluderar momsen"
+
+[labels.sv.model.accounting_tax.field.tax_account_id]
+label = "Momskonto"
+description = "Konto som momsbeloppet bokförs på"
+
+[labels.sv.model.accounting_tax.field.active]
+label = "Aktiv"
+description = "Om momssatsen fortfarande kan väljas på nya rader"
+
+[labels.sv.model.accounting_fiscal_year]
+name = "Räkenskapsår"
+plural = "Räkenskapsår"
+description = "Ett räkenskapsår som öppnas och stängs som en helhet"
+
+[labels.sv.model.accounting_fiscal_year.guard]
+message = "Ett stängt räkenskapsår kan inte ändras. Öppna det igen för att rätta det."
+
+[labels.sv.model.accounting_fiscal_year.field.name]
+label = "Namn"
+description = "Räkenskapsårets namn, till exempel Räkenskapsår 2026"
+
+[labels.sv.model.accounting_fiscal_year.field.start_on]
+label = "Startdatum"
+description = "Räkenskapsårets första dag (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.accounting_fiscal_year.field.end_on]
+label = "Slutdatum"
+description = "Räkenskapsårets sista dag (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.accounting_fiscal_year.field.state]
+label = "Status"
+description = "Räkenskapsårets status: öppet, stängt"
+
+[labels.sv.model.accounting_fiscal_year.field.state.options]
+open = "Öppet"
+closed = "Stängt"
+
+[labels.sv.model.accounting_fiscal_year.action.close]
+label = "Stäng"
+description = "Stäng räkenskapsåret så att inget mer bokförs i det (endast godkännare)"
+confirm = "Stänga det här räkenskapsåret? Verifikationer daterade i det kan inte bokföras eller ändras förrän det öppnas igen."
+done = "Räkenskapsåret stängt"
+
+[labels.sv.model.accounting_fiscal_year.action.reopen]
+label = "Öppna igen"
+description = "Öppna ett stängt räkenskapsår för att rätta det (endast godkännare)"
+confirm = "Öppna det här stängda räkenskapsåret igen?"
+done = "Räkenskapsåret öppnat igen"
+
+[labels.sv.model.accounting_period]
+name = "Period"
+plural = "Perioder"
+description = "En bokföringsperiod (vanligtvis en månad) inom ett räkenskapsår"
+
+[labels.sv.model.accounting_period.guard]
+message = "En stängd period kan inte ändras. Öppna den igen för att rätta den."
+
+[labels.sv.model.accounting_period.field.fiscal_year_id]
+label = "Räkenskapsår"
+description = "Räkenskapsåret som perioden tillhör"
+
+[labels.sv.model.accounting_period.field.name]
+label = "Namn"
+description = "Periodens namn, till exempel 2026-03"
+
+[labels.sv.model.accounting_period.field.start_on]
+label = "Startdatum"
+description = "Periodens första dag (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.accounting_period.field.end_on]
+label = "Slutdatum"
+description = "Periodens sista dag (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.accounting_period.field.state]
+label = "Status"
+description = "Periodens status: öppen, stängd"
+
+[labels.sv.model.accounting_period.field.state.options]
+open = "Öppen"
+closed = "Stängd"
+
+[labels.sv.model.accounting_period.action.close]
+label = "Stäng"
+description = "Stäng perioden för vidare bokföring (endast godkännare)"
+confirm = "Stänga den här perioden? Verifikationer daterade i den kan inte längre bokföras eller ändras."
+done = "Perioden stängd"
+
+[labels.sv.model.accounting_period.action.reopen]
+label = "Öppna igen"
+description = "Öppna en stängd period (endast godkännare)"
+confirm = "Öppna den här perioden igen? Verifikationsutkast daterade i den kan ändras och bokföras igen."
+done = "Perioden öppnad igen"
+
+[labels.sv.model.accounting_move]
+name = "Verifikation"
+plural = "Verifikationer"
+description = "En verifikation: en daterad uppsättning debet- och kreditrader i en journal"
+
+[labels.sv.model.accounting_move.guard]
+message = "Bokförda, makulerade och återförda verifikationer, och verifikationer daterade i en stängd period, kan inte ändras. Återför en bokförd verifikation för att rätta den."
+
+[labels.sv.model.accounting_move.field.journal_id]
+label = "Journal"
+description = "Journalen som verifikationen tillhör"
+
+[labels.sv.model.accounting_move.field.date]
+label = "Datum"
+description = "Verifikationens bokföringsdatum (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.accounting_move.field.number]
+label = "Nummer"
+description = "Verifikationsnummer, till exempel JE/2026/00042; tilldelas vid bokföring ur en obruten serie som börjar om varje år"
+
+[labels.sv.model.accounting_move.field.reference]
+label = "Referens"
+description = "Extern referens, till exempel leverantörens fakturanummer"
+
+[labels.sv.model.accounting_move.field.partner_id]
+label = "Kontakt"
+description = "Kontakten som verifikationen gäller"
+
+[labels.sv.model.accounting_move.field.narration]
+label = "Verifikationstext"
+description = "Anteckning i fritext om verifikationen"
+
+[labels.sv.model.accounting_move.field.state]
+label = "Status"
+description = "Verifikationens status: utkast, bokförd, makulerad, återförd"
+
+[labels.sv.model.accounting_move.field.state.options]
+draft = "Utkast"
+posted = "Bokförd"
+cancelled = "Makulerad"
+reversed = "Återförd"
+
+[labels.sv.model.accounting_move.action.post]
+label = "Bokför"
+description = "Bokför ett verifikationsutkast i huvudboken och ge det ett nummer (endast godkännare; nekas om belopp saknas eller om debet och kredit inte är lika)"
+confirm = "Bokföra den här verifikationen? Den får sitt nummer och kan inte längre ändras."
+done = "Verifikationen bokförd"
+
+[labels.sv.model.accounting_move.action.cancel]
+label = "Makulera"
+description = "Makulera ett verifikationsutkast som aldrig har bokförts"
+confirm = "Makulera det här verifikationsutkastet?"
+done = "Verifikationsutkastet makulerat"
+
+[labels.sv.model.accounting_move.action.reverse]
+label = "Återför"
+description = "Markera en bokförd verifikation som återförd och skapa motverifikationen som ett utkast som en godkännare bokför (endast godkännare)"
+confirm = "Återföra den här verifikationen? Ett utkast med omvända rader skapas, som en godkännare bokför."
+done = "Verifikationen återförd; motverifikationen är ett utkast"
+
+[labels.sv.model.accounting_move_line]
+name = "Verifikationsrad"
+plural = "Verifikationsrader"
+description = "En debet- eller kreditrad i en verifikation"
+
+[labels.sv.model.accounting_move_line.guard]
+message = "Raderna i en bokförd, makulerad eller återförd verifikation, eller i en verifikation daterad i en stängd period, kan inte ändras."
+
+[labels.sv.model.accounting_move_line.field.move_id]
+label = "Verifikation"
+description = "Verifikationen som raden tillhör"
+
+[labels.sv.model.accounting_move_line.field.account_id]
+label = "Konto"
+description = "Kontot som raden bokförs på"
+
+[labels.sv.model.accounting_move_line.field.partner_id]
+label = "Kontakt"
+description = "Kontakten som raden gäller"
+
+[labels.sv.model.accounting_move_line.field.label]
+label = "Beskrivning"
+description = "Beskrivning av raden"
+
+[labels.sv.model.accounting_move_line.field.debit]
+label = "Debet"
+description = "Debetbelopp i valutans minsta enhet; 0 när raden är en kreditrad"
+
+[labels.sv.model.accounting_move_line.field.credit]
+label = "Kredit"
+description = "Kreditbelopp i valutans minsta enhet; 0 när raden är en debetrad"
+
+[labels.sv.model.accounting_move_line.field.tax_id]
+label = "Moms"
+description = "Momssatsen på raden, om den har någon"
+
+[labels.sv.model.accounting_move_line.field.due_on]
+label = "Förfallodatum"
+description = "Förfallodatum för rader med kundfordringar och leverantörsskulder (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.accounting_move_line.field.entry_state]
+label = "Verifikationens status"
+description = "Status för radens verifikation, hålls ihop med verifikationen: utkast, bokförd, makulerad, återförd"
+
+[labels.sv.model.accounting_move_line.field.entry_state.options]
+draft = "Utkast"
+posted = "Bokförd"
+cancelled = "Makulerad"
+reversed = "Återförd"
+
+[labels.sv.model.accounting_move_line.field.account_type]
+label = "Kontotyp"
+description = "Typ av radens konto, hålls ihop med kontot"
+
+[labels.sv.model.accounting_move_line.field.account_reconcile]
+label = "Konto som stäms av"
+description = "Om radens konto stäms av, hålls ihop med kontot"
+
+[labels.sv.model.accounting_move_line.field.settles_line_id]
+label = "Reglerar post"
+description = "Posten som raden betalar eller återtar: sätts på motraden till en bankbetalning, en kreditfaktura och en återföring"
+
+[labels.sv.model.accounting_move_line.field.ledger_debit]
+label = "Debet i huvudboken"
+description = "Debetbelopp när verifikationen är bokförd eller återförd och alltså finns i huvudboken; annars 0"
+
+[labels.sv.model.accounting_move_line.field.ledger_credit]
+label = "Kredit i huvudboken"
+description = "Kreditbelopp när verifikationen är bokförd eller återförd och alltså finns i huvudboken; annars 0"
+
+[labels.sv.model.accounting_move_line.field.credited_by_line_id]
+label = "Krediterad av"
+description = "Raden i en kreditfakturas verifikation som återtar den här raden"
+
+[labels.sv.model.accounting_move_line.field.credited_state]
+label = "Kreditens status"
+description = "Status för verifikationen som återtar raden, hålls ihop med den verifikationen: utkast, bokförd, makulerad, återförd"
+
+[labels.sv.model.accounting_move_line.field.credited_state.options]
+draft = "Utkast"
+posted = "Bokförd"
+cancelled = "Makulerad"
+reversed = "Återförd"
+
+[labels.sv.model.accounting_move_line.field.account_type.options]
+asset_receivable = "Kundfordringar"
+asset_cash = "Kassa och bank"
+asset_current = "Omsättningstillgångar"
+asset_fixed = "Anläggningstillgångar"
+liability_payable = "Leverantörsskulder"
+liability_current = "Kortfristiga skulder"
+liability_non_current = "Långfristiga skulder"
+equity = "Eget kapital"
+income = "Intäkter"
+income_other = "Övriga intäkter"
+expense = "Kostnader"
+expense_direct_cost = "Direkta kostnader"
+
+[labels.sv.model.accounting_move_line.field.keeps_open_items]
+label = "För öppna poster"
+description = "Om radens konto för öppna poster: ett fordrings-, skuld- eller avstämningskonto"
+
+[labels.sv.model.accounting_bank_statement_line]
+name = "Banktransaktion"
+plural = "Banktransaktioner"
+description = "En rad i ett kontoutdrag som väntar på att matchas mot verifikationer"
+
+[labels.sv.model.accounting_bank_statement_line.guard]
+message = "En avstämd banktransaktion kan inte ändras. En ansvarig kan först ångra avstämningen."
+
+[labels.sv.model.accounting_bank_statement_line.field.journal_id]
+label = "Bankjournal"
+description = "Bankjournalen som kontoutdraget tillhör"
+
+[labels.sv.model.accounting_bank_statement_line.field.date]
+label = "Datum"
+description = "Bokföringsdatum hos banken (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.accounting_bank_statement_line.field.label]
+label = "Betalningsreferens"
+description = "Betalningsreferens eller beskrivning så som banken anger den"
+
+[labels.sv.model.accounting_bank_statement_line.field.amount]
+label = "Belopp"
+description = "Belopp i valutans minsta enhet; positivt för inbetalning, negativt för utbetalning"
+
+[labels.sv.model.accounting_bank_statement_line.field.counterparty_name]
+label = "Motpart"
+description = "Betalarens eller mottagarens namn så som banken anger det"
+
+[labels.sv.model.accounting_bank_statement_line.field.counterparty_iban]
+label = "Motpartens IBAN"
+description = "Betalarens eller mottagarens IBAN"
+
+[labels.sv.model.accounting_bank_statement_line.field.move_line_id]
+label = "Matchad verifikationsrad"
+description = "Verifikationsraden som banktransaktionen matchades mot"
+
+[labels.sv.model.accounting_bank_statement_line.field.settles_line_id]
+label = "Reglerad öppen post"
+description = "Den öppna kundfordran eller leverantörsskuld som betalningen reglerar; två banktransaktioner kan inte reglera samma post"
+
+[labels.sv.model.accounting_bank_statement_line.field.state]
+label = "Status"
+description = "Matchningsstatus: att matcha, matchad, avstämd"
+
+[labels.sv.model.accounting_bank_statement_line.field.state.options]
+unmatched = "Att matcha"
+matched = "Matchad"
+reconciled = "Avstämd"
+
+[labels.sv.model.accounting_bank_statement_line.action.match]
+label = "Matcha"
+description = "Registrera att raden motsvarar verifikationsraden som anges i move_line_id"
+done = "Matchad"
+
+[labels.sv.model.accounting_bank_statement_line.action.reconcile]
+label = "Stäm av"
+description = "Stäm av en matchad rad (endast ansvarig)"
+confirm = "Stämma av den här banktransaktionen? Den kan inte ändras förrän en ansvarig ångrar avstämningen."
+done = "Avstämd"
+
+[labels.sv.model.accounting_bank_statement_line.action.unmatch]
+label = "Ångra matchning"
+description = "Ångra en matchning som gjorts för hand; en bokförd transaktion tas tillbaka med ”Ångra bokföringen”"
+confirm = "Ångra den här matchningen?"
+done = "Matchningen ångrad"
+
+[labels.sv.model.accounting_bank_statement_line.action.unreconcile]
+label = "Ångra avstämning"
+description = "Ångra en avstämning som blev fel; raden blir matchad igen och kan ändras (endast ansvarig)"
+confirm = "Ångra avstämningen av den här banktransaktionen? Den blir matchad igen och kan ändras."
+done = "Avstämningen ångrad"
+
+[labels.sv.model.accounting_move.field.total_debit]
+label = "Summa debet"
+description = "Summan av debetbeloppen på verifikationens rader (valutans minsta enhet)"
+
+[labels.sv.model.accounting_move.field.total_credit]
+label = "Summa kredit"
+description = "Summan av kreditbeloppen på verifikationens rader (valutans minsta enhet)"
+
+[labels.sv.model.accounting_move.action.post.assert.has_amount]
+message = "Verifikationen saknar belopp: lägg till debet- och kreditrader innan den bokförs"
+
+[labels.sv.model.accounting_move.action.post.assert.balanced]
+message = "Verifikationen balanserar inte: summa debet och summa kredit måste vara lika"
+
+[labels.sv.model.accounting_bank_statement_line.action.match.assert.has_line]
+message = "Välj verifikationsraden som den här banktransaktionen hör till"
+
+[labels.sv.model.accounting_fiscal_year.rule.ends_after_start]
+message = "Räkenskapsåret slutar innan det börjar: ange en sista dag som inte ligger före den första dagen"
+
+[labels.sv.model.accounting_period.rule.ends_after_start]
+message = "Perioden slutar innan den börjar: ange en sista dag som inte ligger före den första dagen"
+
+[labels.sv.model.accounting_fiscal_year.rule.no_overlapping_years]
+message = "Ett annat räkenskapsår täcker redan några av de här dagarna: låt det här börja efter det andra årets sista dag"
+
+[labels.sv.model.accounting_period.rule.no_overlapping_periods]
+message = "En annan period täcker redan några av de här dagarna: låt den här börja efter den andra periodens sista dag"
+
+[labels.sv.model.accounting_move_line.field.settled]
+label = "Reglerad"
+description = "Om inget längre är öppet på raden: den är betald eller återtagen, betalar eller återtar själv en annan post, dess verifikation är makulerad eller återförd eller dess konto för inga öppna poster"
+
+[labels.sv.model.accounting_account.filter.reconcilable]
+label = "Avstämningsbara"
+
+[labels.sv.model.accounting_account.filter.in_use]
+label = "Används"
+
+[labels.sv.model.accounting_period.filter.open]
+label = "Öppna"
+
+[labels.sv.model.accounting_move.filter.drafts]
+label = "Utkast"
+
+[labels.sv.model.accounting_move.filter.posted]
+label = "Bokförda"
+
+[labels.sv.model.accounting_move_line.filter.open_items]
+label = "Öppna poster"
+
+[labels.sv.model.accounting_move_line.filter.overdue]
+label = "Förfallna"
+
+[labels.sv.model.accounting_move_line.filter.due_in_30_days]
+label = "Förfaller inom 30 dagar"
+
+[labels.sv.model.accounting_bank_statement_line.filter.to_match]
+label = "Att matcha"

@@ -1,0 +1,69 @@
+[labels.fi.module]
+name = "CRM"
+summary = "Liidit ja myyntimahdollisuudet ensimmäisestä yhteydenotosta voitettuun tai hävittyyn kauppaan."
+
+[labels.fi.model.lead]
+name = "Liidi"
+plural = "Liidit"
+description = "Mahdollinen kauppa yhteyshenkilön kanssa"
+
+[labels.fi.model.lead.field.title]
+label = "Otsikko"
+description = "Lyhyt kuvaus myyntimahdollisuudesta"
+
+[labels.fi.model.lead.field.contact_name]
+label = "Yhteyshenkilön nimi"
+description = "Yhteyshenkilön nimi"
+
+[labels.fi.model.lead.field.contact_email]
+label = "Yhteyshenkilön sähköposti"
+description = "Yhteyshenkilön sähköpostiosoite"
+
+[labels.fi.model.lead.field.expected_revenue_minor]
+label = "Odotettu myynti"
+description = "Odotettu myynti valuutan pienimmässä yksikössä"
+
+[labels.fi.model.lead.field.party_id]
+label = "Asiakas"
+description = "Asiakas: yhteystieto, jolle liidistä tehtävä tarjous osoitetaan"
+
+[labels.fi.model.lead.field.expected_close]
+label = "Arvioitu päätöspäivä"
+description = "Päivä, jona kaupan odotetaan ratkeavan (VVVV-KK-PP)"
+
+[labels.fi.model.lead.field.lost_reason]
+label = "Häviön syy"
+description = "Miksi kauppa hävittiin"
+
+[labels.fi.model.lead.field.stage]
+label = "Vaihe"
+description = "Myyntiputken vaihe: uusi, kvalifioitu, voitettu tai hävitty"
+
+[labels.fi.model.lead.field.stage.options]
+new = "Uusi"
+qualified = "Kvalifioitu"
+won = "Voitettu"
+lost = "Hävitty"
+
+[labels.fi.model.lead.action.qualify]
+label = "Kvalifioi"
+description = "Siirrä uusi liidi kvalifioituun vaiheeseen"
+done = "Liidi kvalifioitu"
+
+[labels.fi.model.lead.action.mark_won]
+label = "Merkitse voitetuksi"
+description = "Siirrä liidi voitettuun vaiheeseen"
+done = "Merkitty voitetuksi"
+
+[labels.fi.model.lead.action.mark_lost]
+label = "Merkitse hävityksi"
+description = "Siirrä liidi hävittyyn vaiheeseen"
+confirm = "Merkitäänkö tämä liidi hävityksi?"
+done = "Merkitty hävityksi"
+
+[labels.fi.model.lead.action.reopen]
+label = "Avaa uudelleen"
+description = "Siirrä liidi takaisin uuteen vaiheeseen"
+
+[labels.fi.model.lead.section.why_it_was_lost]
+label = "Miksi kauppa hävittiin"

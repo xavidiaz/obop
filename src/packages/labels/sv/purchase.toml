@@ -1,0 +1,160 @@
+[labels.sv.module]
+name = "Inköp"
+description = "Leverantörer, inköpsorder och orderrader med flödet utkast, skickad, bekräftad, mottagen och annullerad. En order har ett nummer ur en serie, dess totalbelopp är summan av raderna, och när varorna tas emot skapas ett lagerrörelseutkast per rad på mottagningsplatsen (lagret bekräftar dem)."
+summary = "Leverantörer, inköpsorder och orderrader med flödet utkast, skickad, bekräftad, mottagen."
+
+[labels.sv.model.purchase_vendor]
+name = "Leverantör"
+plural = "Leverantörer"
+description = "Inköpsvillkor för en kontakt som du köper från"
+
+[labels.sv.model.purchase_vendor.field.party_id]
+label = "Kontakt"
+description = "Leverantörens kontaktpost"
+
+[labels.sv.model.purchase_vendor.field.vendor_reference]
+label = "Vårt kundnummer"
+description = "Ditt kundnummer hos leverantören"
+
+[labels.sv.model.purchase_vendor.field.payment_terms_days]
+label = "Betalningsvillkor (dagar)"
+description = "Antal dagar som en faktura får betalas inom"
+
+[labels.sv.model.purchase_vendor.field.lead_time_days]
+label = "Ledtid (dagar)"
+description = "Vanligt antal dagar mellan beställning och leverans"
+
+[labels.sv.model.purchase_vendor.field.iban]
+label = "IBAN"
+description = "Bankkontot som leverantören får betalt till"
+
+[labels.sv.model.purchase_vendor.field.active]
+label = "Aktiv"
+description = "Om du fortfarande köper från leverantören"
+
+[labels.sv.model.purchase_order]
+name = "Inköpsorder"
+plural = "Inköpsorder"
+description = "En beställning hos en leverantör av varor eller tjänster"
+
+[labels.sv.model.purchase_order.guard]
+message = "En mottagen eller annullerad order kan inte ändras, bara dess anteckningar."
+
+[labels.sv.model.purchase_order.field.reference]
+label = "Leverantörens offert/referens"
+description = "Leverantörens offert- eller referensnummer för ordern, om det finns något"
+
+[labels.sv.model.purchase_order.field.vendor_id]
+label = "Leverantör"
+description = "Leverantören som beställningen görs hos"
+
+[labels.sv.model.purchase_order.field.ordered_on]
+label = "Orderdatum"
+description = "Datum då ordern lades (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.purchase_order.field.expected_on]
+label = "Förväntad leverans"
+description = "Datum då varorna förväntas (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.purchase_order.field.currency]
+label = "Valuta"
+description = "Valutakod enligt ISO 4217, till exempel SEK"
+
+[labels.sv.model.purchase_order.field.total]
+label = "Totalt"
+description = "Orderns totalbelopp: summan av radbeloppen (valutans minsta enhet, till exempel öre)"
+
+[labels.sv.model.purchase_order.field.notes]
+label = "Anteckningar"
+description = "Leveransinstruktioner och kommentarer till leverantören"
+
+[labels.sv.model.purchase_order.field.state]
+label = "Status"
+description = "Orderstatus: utkast, skickad, bekräftad, mottagen, annullerad"
+
+[labels.sv.model.purchase_order.field.state.options]
+draft = "Utkast"
+sent = "Skickad"
+confirmed = "Bekräftad"
+received = "Mottagen"
+cancelled = "Annullerad"
+
+[labels.sv.model.purchase_order.action.send]
+label = "Skicka"
+description = "Skicka ett orderutkast till leverantören som en offertförfrågan"
+done = "Markerad som skickad"
+
+[labels.sv.model.purchase_order.action.confirm]
+label = "Bekräfta"
+description = "Gör ordern bindande hos leverantören (endast ansvarig)"
+confirm = "Bekräfta den här ordern med leverantören?"
+done = "Ordern bekräftad"
+
+[labels.sv.model.purchase_order.action.receive]
+label = "Ta emot"
+description = "Registrera att varorna har kommit: för varje rad skapas ett lagerrörelseutkast på mottagningsplatsen som lagret bekräftar, för det mottagna antalet om det är angivet och annars för det beställda; rörelserna har ordernumret som källdokument (kräver gruppen inventory.user)"
+confirm = "Ta emot varorna? Om en mottagningsplats är angiven skapas ett lagerrörelseutkast för varje rad som lagret bekräftar, och ordern kan inte längre ändras."
+done = "Ordern mottagen"
+
+[labels.sv.model.purchase_order.action.cancel]
+label = "Annullera"
+description = "Annullera en order som ännu inte skickats"
+confirm = "Annullera den här ordern?"
+done = "Ordern annullerad"
+
+[labels.sv.model.purchase_order_line]
+name = "Inköpsorderrad"
+plural = "Inköpsorderrader"
+description = "En produkt eller tjänst på en inköpsorder"
+
+[labels.sv.model.purchase_order_line.guard]
+message = "Raderna i en mottagen eller annullerad order kan inte ändras."
+
+[labels.sv.model.purchase_order_line.field.order_id]
+label = "Inköpsorder"
+description = "Ordern som raden tillhör"
+
+[labels.sv.model.purchase_order_line.field.product_id]
+label = "Produkt"
+description = "Den beställda produkten"
+
+[labels.sv.model.purchase_order_line.field.description]
+label = "Beskrivning"
+description = "Formulering till leverantören om den skiljer sig från produktnamnet"
+
+[labels.sv.model.purchase_order_line.field.quantity]
+label = "Beställt antal"
+description = "Antal beställda enheter"
+
+[labels.sv.model.purchase_order_line.field.unit_price]
+label = "À-pris"
+description = "Överenskommet pris per enhet (valutans minsta enhet, till exempel öre)"
+
+[labels.sv.model.purchase_order_line.field.received_quantity]
+label = "Mottaget antal"
+description = "Antal enheter som faktiskt kom, om det skiljer sig från beställningen; tomt betyder att det beställda antalet kom. Ange det innan ordern tas emot"
+
+[labels.sv.model.purchase_order.field.number]
+label = "Nummer"
+description = "Inköpsordernummer, till exempel PO-00042; tilldelas när ordern skapas"
+
+[labels.sv.model.purchase_order.field.receive_location_id]
+label = "Mottagningsplats"
+description = "Var varorna ska tas emot; när ordern tas emot skapas lagerrörelserna till den här platsen"
+
+[labels.sv.model.purchase_order_line.field.amount]
+label = "Belopp"
+description = "Radbelopp: antal gånger à-pris (valutans minsta enhet)"
+
+[labels.sv.model.purchase_order_line.field.receipt_quantity]
+label = "Antal att ta emot"
+description = "Antal enheter som inleveransen lägger in i lagret: det mottagna antalet om det är angivet, annars det beställda"
+
+[labels.sv.model.purchase_order.filter.to_send]
+label = "Att skicka"
+
+[labels.sv.model.purchase_order.filter.to_receive]
+label = "Att ta emot"
+
+[labels.sv.model.purchase_order.filter.late]
+label = "Försenade"

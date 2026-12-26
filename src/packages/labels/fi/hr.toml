@@ -1,0 +1,265 @@
+[labels.fi.module]
+name = "Henkilöstö"
+description = "Työntekijät, osastot ja poissaolopyynnöt. Henkilötiedot on luokiteltu tiukasti: palkka, pankkitili ja henkilötunnus näkyvät vain pääkäyttäjille, terveys- ja ammattiliittotiedot vain erityisryhmälle. Työntekijä näkee ja jättää vain omat poissaolopyyntönsä; hr.manager näkee kaikki."
+summary = "Työntekijät, osastot ja poissaolopyynnöt; palkka- ja terveystiedot näkyvät vain oikeille ryhmille."
+
+[labels.fi.model.hr_department]
+name = "Osasto"
+plural = "Osastot"
+description = "Yrityksen tiimi tai osasto"
+
+[labels.fi.model.hr_department.field.name]
+label = "Nimi"
+description = "Osaston nimi"
+
+[labels.fi.model.hr_department.field.head]
+label = "Osastonjohtaja (nimi tekstinä)"
+description = "Osastonjohtajan nimi vapaana tekstinä ajalta, jolloin johtaja ei voinut olla työntekijä; jätä tyhjäksi, kun Osastonjohtaja on valittu"
+
+[labels.fi.model.hr_department.field.cost_centre]
+label = "Kustannuspaikka"
+description = "Talouden käyttämä kustannuspaikan koodi"
+
+[labels.fi.model.hr_employee]
+name = "Työntekijä"
+plural = "Työntekijät"
+description = "Yrityksen palveluksessa oleva henkilö"
+
+[labels.fi.model.hr_employee.field.name]
+label = "Nimi"
+description = "Koko nimi"
+
+[labels.fi.model.hr_employee.field.job_title]
+label = "Tehtävänimike"
+description = "Tehtävänimike"
+
+[labels.fi.model.hr_employee.field.work_email]
+label = "Työsähköposti"
+description = "Työsähköpostiosoite"
+
+[labels.fi.model.hr_employee.field.work_phone]
+label = "Työpuhelin"
+description = "Työpuhelinnumero"
+
+[labels.fi.model.hr_employee.field.department_id]
+label = "Osasto"
+description = "Osasto, johon henkilö kuuluu"
+
+[labels.fi.model.hr_employee.field.reports_to_id]
+label = "Esihenkilö"
+description = "Henkilön esihenkilö"
+
+[labels.fi.model.hr_employee.field.hired_on]
+label = "Työsuhde alkoi"
+description = "Työsuhteen ensimmäinen päivä (VVVV-KK-PP)"
+
+[labels.fi.model.hr_employee.field.contract_type]
+label = "Sopimustyyppi"
+description = "Työsopimuksen tyyppi: vakituinen, määräaikainen, toimeksisaaja, harjoittelija"
+
+[labels.fi.model.hr_employee.field.contract_type.options]
+permanent = "Vakituinen"
+fixed_term = "Määräaikainen"
+contractor = "Toimeksisaaja"
+intern = "Harjoittelija"
+
+[labels.fi.model.hr_employee.field.private_email]
+label = "Yksityinen sähköposti"
+description = "Yksityinen sähköpostiosoite"
+
+[labels.fi.model.hr_employee.field.private_phone]
+label = "Yksityinen puhelin"
+description = "Yksityinen puhelinnumero"
+
+[labels.fi.model.hr_employee.field.home_address]
+label = "Kotiosoite"
+description = "Yksityinen kotiosoite"
+
+[labels.fi.model.hr_employee.field.birth_date]
+label = "Syntymäaika"
+description = "Syntymäaika (VVVV-KK-PP)"
+
+[labels.fi.model.hr_employee.field.national_id]
+label = "Henkilötunnus"
+description = "Henkilötunnus tai muu kansallinen henkilötunniste"
+
+[labels.fi.model.hr_employee.field.emergency_contact]
+label = "Hätäyhteyshenkilö"
+description = "Hätätilanteessa soitettavan henkilön nimi ja puhelinnumero"
+
+[labels.fi.model.hr_employee.field.salary]
+label = "Vuosipalkka"
+description = "Vuosipalkka bruttona (valuutan pienimmässä yksikössä, esimerkiksi sentteinä)"
+
+[labels.fi.model.hr_employee.field.bank_iban]
+label = "Pankkitili (IBAN)"
+description = "Pankkitili, jolle palkka maksetaan"
+
+[labels.fi.model.hr_employee.field.union_member]
+label = "Ammattiliiton jäsen"
+description = "Onko henkilö ammattiliiton jäsen"
+
+[labels.fi.model.hr_employee.field.work_permit_expiry]
+label = "Työluvan päättymispäivä"
+description = "Päivä, jona ulkomaan kansalaisen työlupa päättyy (VVVV-KK-PP)"
+
+[labels.fi.model.hr_employee.field.health_note]
+label = "Terveystiedot"
+description = "Työn kannalta merkityksellinen terveydentila tai vamma"
+
+[labels.fi.model.hr_employee.field.state]
+label = "Tila"
+description = "Työsuhteen tila: perehdytys, aktiivinen, työsuhde päättynyt"
+
+[labels.fi.model.hr_employee.field.state.options]
+onboarding = "Perehdytys"
+active = "Aktiivinen"
+offboarded = "Työsuhde päättynyt"
+
+[labels.fi.model.hr_employee.action.activate]
+label = "Aktivoi"
+description = "Päätä perehdytys ja merkitse työntekijä aktiiviseksi"
+done = "Työntekijä on nyt aktiivinen"
+
+[labels.fi.model.hr_employee.action.offboard]
+label = "Päätä työsuhde"
+description = "Merkitse työsuhde päättyneeksi; merkinnän voi kumota vain henkilöstöhallinnon päätöksellä"
+confirm = "Merkitäänkö tämän työntekijän työsuhde päättyneeksi? Tietue ja sen tiedot säilyvät, eikä mikään toiminto palauta sitä."
+done = "Työsuhde merkitty päättyneeksi"
+
+[labels.fi.model.hr_leave_request]
+name = "Poissaolopyyntö"
+plural = "Poissaolot"
+description = "Pyyntö saada vapaata"
+
+[labels.fi.model.hr_leave_request.field.employee_id]
+label = "Työntekijä"
+description = "Vapaata pyytävä työntekijä"
+
+[labels.fi.model.hr_leave_request.field.leave_kind]
+label = "Poissaolon laji"
+description = "Poissaolon laji: palkallinen, palkaton, perhevapaa, opintovapaa, muu"
+
+[labels.fi.model.hr_leave_request.field.leave_kind.options]
+paid = "Palkallinen"
+unpaid = "Palkaton"
+parental = "Perhevapaa"
+study = "Opintovapaa"
+other = "Muu"
+
+[labels.fi.model.hr_leave_request.field.start_on]
+label = "Alkaa"
+description = "Poissaolon ensimmäinen päivä (VVVV-KK-PP)"
+
+[labels.fi.model.hr_leave_request.field.end_on]
+label = "Päättyy"
+description = "Poissaolon viimeinen päivä (VVVV-KK-PP)"
+
+[labels.fi.model.hr_leave_request.field.days]
+label = "Työpäivät"
+description = "Pyydettyjen työpäivien määrä"
+
+[labels.fi.model.hr_leave_request.field.reason]
+label = "Syy"
+description = "Miksi vapaata pyydetään"
+
+[labels.fi.model.hr_leave_request.field.is_sick_leave]
+label = "Sairauspoissaolo"
+description = "Johtuuko poissaolo sairaudesta"
+
+[labels.fi.model.hr_leave_request.field.medical_note]
+label = "Lääkärintodistus"
+description = "Viite lääkärintodistukseen, jos sellainen on"
+
+[labels.fi.model.hr_leave_request.field.state]
+label = "Tila"
+description = "Pyynnön tila: luonnos, pyydetty, hyväksytty, hylätty"
+
+[labels.fi.model.hr_leave_request.field.state.options]
+draft = "Luonnos"
+requested = "Pyydetty"
+approved = "Hyväksytty"
+refused = "Hylätty"
+
+[labels.fi.model.hr_leave_request.action.request]
+label = "Lähetä hyväksyttäväksi"
+description = "Lähetä pyyntö pääkäyttäjän hyväksyttäväksi"
+done = "Lähetetty hyväksyttäväksi"
+
+[labels.fi.model.hr_leave_request.action.approve]
+label = "Hyväksy"
+description = "Hyväksy pyydetty poissaolo (vain pääkäyttäjä)"
+done = "Poissaolo hyväksytty"
+
+[labels.fi.model.hr_leave_request.action.refuse]
+label = "Hylkää"
+description = "Hylkää pyydetty poissaolo (vain pääkäyttäjä)"
+confirm = "Hylätäänkö tämä poissaolopyyntö?"
+done = "Poissaolo hylätty"
+
+[labels.fi.model.hr_employee.field.photo]
+label = "Valokuva"
+description = "Henkilön valokuva (PNG, JPEG, WebP tai GIF; metatiedot, kuten sijainti, poistetaan, kun kuva ladataan palveluun). Henkilötieto: ei koskaan julkinen"
+
+[labels.fi.model.hr_leave_request.field.requested_by]
+label = "Pyytäjä"
+description = "Käyttäjätunnus, jolle pyyntö kuuluu. Vain palvelin asettaa sen (lähetetty arvo hylätään): työntekijän käyttäjätunnus, jos hänellä on sellainen, muuten pyynnön jättäjän. Se asetetaan uudelleen, kun pyyntö siirretään toiselle työntekijälle. Vain tämä käyttäjä ja ryhmä hr.manager näkevät pyynnön"
+
+[labels.fi.model.hr_leave_request.action.request.assert.dates_in_order]
+message = "Poissaolon viimeinen päivä on ennen sen ensimmäistä päivää"
+
+[labels.fi.model.hr_leave_request.action.request.assert.days_given]
+message = "Anna poissaolon työpäivien määrä"
+
+[labels.fi.model.hr_leave_request.action.approve.assert.dates_in_order]
+message = "Poissaolon viimeinen päivä on ennen sen ensimmäistä päivää"
+
+[labels.fi.model.hr_leave_request.action.approve.assert.days_given]
+message = "Anna poissaolon työpäivien määrä"
+
+[labels.fi.model.hr_department.field.head_id]
+label = "Osastonjohtaja"
+description = "Työntekijä, joka johtaa osastoa"
+
+[labels.fi.model.hr_employee.field.user]
+label = "obop-käyttäjä"
+description = "Henkilön käyttäjätunnus obopissa, jos hänellä on sellainen: työntekijälle kirjatut poissaolot kuuluvat tälle käyttäjälle, ja käyttäjän uuden poissaolopyynnön työntekijäksi tulee tämä henkilö. Yksi käyttäjätunnus kuuluu enintään yhdelle työntekijälle"
+
+[labels.fi.model.hr_employee.filter.active]
+label = "Aktiiviset"
+
+[labels.fi.model.hr_employee.filter.onboarding]
+label = "Perehdytyksessä"
+
+[labels.fi.model.hr_leave_request.filter.to_approve]
+label = "Hyväksyttävät"
+
+[labels.fi.model.hr_leave_request.filter.away_today]
+label = "Poissa tänään"
+
+[labels.fi.model.hr_leave_request.filter.upcoming]
+label = "Tulevat"
+
+[labels.fi.model.hr_leave_request.filter.not_refused]
+label = "Ei hylätyt"
+
+[labels.fi.model.hr_employee.section.work]
+label = "Työ"
+
+[labels.fi.model.hr_employee.section.employment]
+label = "Työsuhde"
+
+[labels.fi.model.hr_employee.section.private]
+label = "Yksityiset tiedot"
+
+[labels.fi.model.hr_employee.section.pay]
+label = "Palkka"
+
+[labels.fi.model.hr_employee.section.sensitive]
+label = "Arkaluonteiset tiedot"
+
+[labels.fi.model.hr_leave_request.section.leave]
+label = "Poissaolo"
+
+[labels.fi.model.hr_leave_request.section.sick_leave]
+label = "Sairauspoissaolo"

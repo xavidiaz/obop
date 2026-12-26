@@ -1,0 +1,36 @@
+[labels.de.module]
+name = "Kontakte"
+summary = "Kontakte und Firmen: die Personen und Organisationen, mit denen das Unternehmen zu tun hat."
+
+[labels.de.model.party]
+name = "Kontakt"
+description = "Eine Person oder Organisation, mit der das Unternehmen zu tun hat"
+
+[labels.de.model.party.field.name]
+label = "Name"
+description = "Anzeigename"
+
+[labels.de.model.party.field.email]
+label = "E-Mail"
+description = "Geschäftliche E-Mail-Adresse"
+
+[labels.de.model.party.field.tax_id]
+label = "Steuer-ID"
+description = "Steuerliche Identifikationsnummer einer natürlichen Person"
+
+[labels.de.model.party.field.notes]
+label = "Notizen"
+description = "Interne Notizen als Freitext"
+
+[labels.de.model.party.action.erase]
+label = "Anonymisieren"
+description = "Den Kontakt anonymisieren (der Datensatz bleibt bestehen) und die Löschung protokollieren"
+confirm = "Die personenbezogenen Daten dieses Kontakts löschen? Das kann nicht rückgängig gemacht werden."
+done = "Personenbezogene Daten gelöscht"
+
+[labels.de.model.party.field.photo]
+label = "Foto"
+description = "Foto oder Logo des Kontakts (PNG, JPEG, WebP oder GIF, bis 2 MiB)"
+
+[labels.de.model.party.filter.not_erased]
+label = "Nicht anonymisiert"

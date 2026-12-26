@@ -1,0 +1,265 @@
+# Machine-drafted labels of the built-in AI assistant module (D110).
+
+[labels.sv.module]
+name = "AI-assistent"
+description = "Agenten i appen: chattar med historik och en nivå av självständighet som avgör hur mycket agenten får göra åt dig. Den använder samma kommandon som du, med samma behörigheter, maskering och godkännanden."
+summary = "En assistent som arbetar med dina egna behörigheter: den läser, skriver utkast och föreslår, och en person godkänner."
+
+[labels.sv.model.ai_session]
+name = "Chatt"
+plural = "Chattar"
+description = "En persons chatt med agenten. Bara ägaren ser den: ingen annan läser, ändrar eller raderar den, inte heller en administratör. Raderas den försvinner meddelandena för gott. list och search tar q: ord som titeln eller ett meddelande innehåller"
+
+[labels.sv.model.ai_session.field.title]
+label = "Titel"
+description = "Chattens namn; det tas från det första meddelandet och ägaren kan byta det (högst 120 tecken)"
+
+[labels.sv.model.ai_session.field.owner]
+label = "Ägare"
+description = "Kontot som äger chatten"
+
+[labels.sv.model.ai_session.field.archived]
+label = "Arkiverad"
+description = "Dold i standardlistan när den är arkiverad"
+
+[labels.sv.model.ai_session.field.preview]
+label = "Förhandsvisning"
+description = "Början av det senaste meddelandet"
+
+[labels.sv.model.ai_session.field.message_count]
+label = "Antal meddelanden"
+description = "Hur många meddelanden chatten innehåller"
+
+[labels.sv.model.ai_session.field.recorded_at]
+label = "Skapad"
+description = "När chatten började"
+
+[labels.sv.model.ai_session.field.modified_at]
+label = "Ändrad"
+description = "När det senaste meddelandet kom"
+
+[labels.sv.model.ai_message]
+name = "Meddelande"
+plural = "Meddelanden"
+description = "Ett meddelande i en chatt: det personen skrev, det agenten svarade eller det ett verktyg returnerade. Personuppgifter sparas som platshållare och sätts tillbaka för ägaren från chattens eget valv. Bara ägaren läser det. Filtrera på session, sortera på seq; för de senaste meddelandena sortera på seq fallande med en gräns och bläddra bakåt med before"
+
+[labels.sv.model.ai_message.field.session]
+label = "Chatt"
+description = "Chatten den tillhör"
+
+[labels.sv.model.ai_message.field.owner]
+label = "Ägare"
+description = "Kontot som äger chatten"
+
+[labels.sv.model.ai_message.field.seq]
+label = "Nr"
+description = "Meddelandets plats i chatten, från 1"
+
+[labels.sv.model.ai_message.field.role]
+label = "Roll"
+description = "Vem som skrev det: användare, assistent eller verktyg"
+
+[labels.sv.model.ai_message.field.role.options]
+user = "Användare"
+assistant = "Assistent"
+tool = "Verktyg"
+
+[labels.sv.model.ai_message.field.content]
+label = "Innehåll"
+description = "Texten"
+
+[labels.sv.model.ai_message.field.tool_calls]
+label = "Verktygsanrop"
+description = "Verktygsanropen i ett assistentmeddelande, eller anropet som ett verktygsmeddelande besvarar: namn, indata, status (ok, error, proposed, refused) och plan_id"
+
+[labels.sv.model.ai_message.field.plan_ids]
+label = "Plan-id:n"
+description = "Förslagen i detta meddelande: id:n för planer som väntar i godkännandeinkorgen"
+
+[labels.sv.model.ai_message.field.usage]
+label = "Förbrukning"
+description = "Tokens som modellen använde för detta meddelande"
+
+[labels.sv.model.ai_message.field.recorded_at]
+label = "Skrivet"
+description = "När det skrevs"
+
+[labels.sv.model.ai]
+name = "Agent"
+description = "Instansens agent: prata med den, fråga om den är på och se eller ställ in hur mycket den får göra (nivån av självständighet, 0 till 3). Den använder samma kommandon som personen, inget mer"
+
+[labels.sv.model.ai.field.session]
+label = "Chatt"
+description = "send: chatten som ska fortsätta; utelämna för att starta en ny. Svaret anger chatten. stop: chatten vars omgång ska stoppas"
+
+[labels.sv.model.ai.field.text]
+label = "Text"
+description = "send: vad personen säger (1 till 8000 tecken)"
+
+[labels.sv.model.ai.field.status]
+label = "Status"
+description = "send: ok, allowance_used (AI-kvoten förbrukad), unavailable, rejected, not_configured, disabled, capped (gräns för steg, token, tid eller ändringar), failed, busy (en omgång pågår eller många använder assistenten), rate_limited (för många sändningar), read_only (gammal eller full chatt), gone (chatten raderad) eller stopped (stoppad med ai.stop). De flesta lämnar ett assistentmeddelande"
+
+[labels.sv.model.ai.field.notice]
+label = "Notis"
+description = "send: en mening att visa personen när status inte är ok"
+
+[labels.sv.model.ai.field.display]
+label = "Visning"
+description = "send: agentens sista text med de riktiga värdena i stället för platshållare, för personens egen skärm (sparas inte)"
+
+[labels.sv.model.ai.field.messages]
+label = "Meddelanden"
+description = "send: meddelandena som omgången lade till i chatten, i ordning (personens, sedan agentens steg och verktygens resultat)"
+
+[labels.sv.model.ai.field.plan_ids]
+label = "Plan-id:n"
+description = "send: id:n för de gjorda förslagen; varje väntar på en person i godkännandeinkorgen"
+
+[labels.sv.model.ai.field.tool_calls]
+label = "Verktygsanrop"
+description = "send: omgångens verktygsanrop med deras status"
+
+[labels.sv.model.ai.field.usage]
+label = "Förbrukning"
+description = "send: omgångens tokens och steg"
+
+[labels.sv.model.ai.field.title]
+label = "Titel"
+description = "send: chattens titel"
+
+[labels.sv.model.ai.field.enabled]
+label = "Aktiverad"
+description = "configure: true slår på agenten för hela instansen, false stänger av den; status: agenten är på (OBOP_AI är inte off och ai.enabled är inte false)"
+
+[labels.sv.model.ai.field.switched_on]
+label = "Påslagen"
+description = "status: instansens egen strömbrytare (ai.configure). enabled är false även när serverns miljö stänger av agenten, och då kan den här strömbrytaren inte slå på den"
+
+[labels.sv.model.ai.field.configured]
+label = "Konfigurerad"
+description = "status: en slutpunkt och en nyckel är angivna"
+
+[labels.sv.model.ai.field.reason]
+label = "Orsak"
+description = "status: varför agenten inte kan användas, när den inte kan det"
+
+[labels.sv.model.ai.field.model]
+label = "Modell"
+description = "configure: modellen som ska användas, en av models, eller en tom text för standard; status: modellen som efterfrågas: den instansen valde bland de tillåtna, annars standard"
+
+[labels.sv.model.ai.field.plan]
+label = "Plan"
+description = "status: värdtjänstens plan, när det finns en"
+
+[labels.sv.model.ai.field.autonomy]
+label = "Självständighet"
+description = "status: nuvarande nivå (samma som level)"
+
+[labels.sv.model.ai.field.level]
+label = "Nivå"
+description = "autonomy_get: nivån från 0 till 3; autonomy_set: nivån som ska ställas in; status: nuvarande nivå"
+
+[labels.sv.model.ai.field.label]
+label = "Benämning"
+description = "Nivåns namn: Endast läsning, Läsning och utkast, Assistent eller Fullständig"
+
+[labels.sv.model.ai.field.description]
+label = "Beskrivning"
+description = "Vad nivån låter agenten göra"
+
+[labels.sv.model.ai.field.stored]
+label = "Sparad"
+description = "Om en person har ställt in nivån (false: det är standard)"
+
+[labels.sv.model.ai.field.disabled_modules]
+label = "Avstängda moduler"
+description = "configure: id för de moduler som ingen agent når, som lista eller text med kommatecken, tomt för inga; status: de avstängda modulerna"
+
+[labels.sv.model.ai.field.levels]
+label = "Nivåer"
+description = "autonomy_get: de fyra nivåerna med benämningar och beskrivningar"
+
+[labels.sv.model.ai.action.send]
+label = "Skicka"
+description = "Säg något till agenten och få dess svar: ange text och, för att fortsätta en chatt, dess session. Agenten läser och föreslår eller gör, så långt nivån av självständighet tillåter, ändringar med samma kommandon som du kan använda; varje förslag väntar på en person i godkännandeinkorgen. Returnerar session, status, notice, display, messages, plan_ids, tool_calls och usage. Endast personer"
+
+[labels.sv.model.ai.action.status]
+label = "Status"
+description = "Om agenten är på och konfigurerad, dess modell och nuvarande nivå av självständighet. Endast personer"
+
+[labels.sv.model.ai.action.autonomy_get]
+label = "Hämta självständighet"
+description = "Nivån av självständighet (0 Endast läsning, 1 Läsning och utkast, 2 Assistent, 3 Fullständig) och de fyra nivåerna med vad var och en tillåter. Endast personer"
+
+[labels.sv.model.ai.action.autonomy_set]
+label = "Ställ in självständighet"
+description = "Ställ in nivån av självständighet: ange level, 0 till 3. Kräver platform.admin, endast personer; agenten kan inte höja sin egen nivå"
+
+[labels.sv.model.ai.action.configure]
+label = "Ställ in agenten"
+description = "Ställ in AI för instansen: enabled, model, disabled_modules, allowed_groups, module_levels och external_level. Det som utelämnas förblir som det är; nivån har ett eget kommando, autonomy_set. Svarar som status. Kräver platform.admin, endast för en person"
+
+[labels.sv.model.ai_session.field.deleted_messages]
+label = "Raderade meddelanden"
+description = "delete: hur många meddelanden raderingen tog bort"
+
+[labels.sv.model.ai_session.field.turn_stopped]
+label = "Svaret avbröts"
+description = "delete: sant om agenten höll på att svara i chatten; den skriver inte mer och svaret säger att chatten är raderad"
+
+[labels.sv.model.ai_message.field.note]
+label = "Anteckning"
+description = "Sätts på en rad som servern skriver för att säga hur en omgång slutade (status: failed, capped, unavailable, rejected, allowance_used, disabled eller stopped); texten säger vad som ändrades. Skrivs aldrig av modellen"
+
+[labels.sv.model.ai.field.changed]
+label = "Ändrat"
+description = "send: omgångens anrop som ändrade data: name, status (ok: genomfört, proposed: väntar på en person) och plan_id"
+
+[labels.sv.model.ai.field.models]
+label = "Modeller"
+description = "status: de modeller som den här instansen får använda (den första är standard)"
+
+[labels.sv.model.ai.field.model_note]
+label = "Modellanteckning"
+description = "status: varför modellen som används inte är den som valdes, när så är fallet"
+
+[labels.sv.model.ai.field.allowance]
+label = "Kvot"
+description = "status: vad AI-tjänsten säger om den här instansens kvot: spent_usd, limit_usd och resets_at, var och en null när okänd; null när tjänsten inte säger något"
+
+[labels.sv.model.ai.field.stopping]
+label = "Stoppas"
+description = "stop: sant om en omgång i chatten pågick och ska stoppas; falskt om ingen pågick"
+
+[labels.sv.model.ai.action.stop]
+label = "Stoppa"
+description = "Stoppa omgången som pågår i en av dina chattar: ange session. Agenten börjar inget nytt, ett pågående anrop till modellen väntas inte in, och chatten säger att du stoppade den och vad som hade ändrats då; det som ändrats förblir ändrat. Returnerar session och stopping (falskt om ingen omgång pågick). Endast personer"
+
+[labels.sv.model.ai.field.allowed_groups]
+label = "Tillåtna grupper"
+description = "configure: vem som får använda AI: null eller en tom text för alla, annars de behörighetsgrupper vars medlemmar får, som lista eller text med kommatecken (administratörer får alltid; en tom lista: endast administratörer). Det gäller även deras agenttoken och anslutna AI-appar; status, för en administratör: detsamma"
+
+[labels.sv.model.ai.field.module_levels]
+label = "Nivåer per app"
+description = "configure: appar som hålls hårdare än nivån, ett objekt med modul-id och 0 till 3, null för inga. En app kan bara begränsa; status, för en administratör: detsamma"
+
+[labels.sv.model.ai.field.external_level]
+label = "Externa agenter"
+description = "configure: vad agenter utanför appen (token och anslutna AI-appar) får göra: null eller \"token\" för det varje token tillåter, \"off\" eller en nivå från 0 till 3; status, för en administratör: detsamma"
+
+[labels.sv.model.ai.field.apps]
+label = "Appar"
+description = "reach: för varje app, vad assistenten och agenttoken överhuvudtaget skulle kunna göra där (läsa, redigera, agera)"
+
+[labels.sv.model.ai.field.never]
+label = "Aldrig"
+description = "reach: de modeller och appar som assistenten aldrig får, vad som än är inställt"
+
+[labels.sv.model.ai.action.reach]
+label = "Visa räckvidd"
+description = "Vad agenter skulle kunna göra i varje app och vad assistenten aldrig får. Kräver platform.admin, endast för en person"
+
+[labels.sv.model.ai.field.settings_error]
+label = "Fel i inställningarna"
+description = "status, för en administratör: en sparad inställning om vem som får använda AI eller vad agenter får göra kan inte läsas; ingen agent gör något förrän den ställs in på nytt"

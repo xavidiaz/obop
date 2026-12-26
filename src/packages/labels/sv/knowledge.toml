@@ -1,0 +1,83 @@
+[labels.sv.module]
+name = "Kunskapsbas"
+description = "En wiki: artiklar ordnade i ett träd under överordnade artiklar, med flödet utkast, publicerad och arkiverad, en synlighetsinställning och taggar. Synligheten är en märkning för gränssnittet och för människor att rätta sig efter; plattformen har ännu inga behörigheter per post, så alla i kunskapsbasens grupper kan läsa alla artiklar."
+summary = "En wiki: artiklar i ett träd med flödet utkast, publicerad, arkiverad samt synlighet och taggar."
+
+[labels.sv.model.knowledge_article]
+name = "Artikel"
+plural = "Artiklar"
+description = "En artikel i kunskapsbasen"
+
+[labels.sv.model.knowledge_article.field.title]
+label = "Titel"
+description = "Artikelns titel"
+
+[labels.sv.model.knowledge_article.field.parent_id]
+label = "Överordnad artikel"
+description = "Artikeln som den här ligger under; tomt för en artikel på översta nivån"
+
+[labels.sv.model.knowledge_article.field.body]
+label = "Brödtext"
+description = "Artikelns innehåll (Markdown)"
+
+[labels.sv.model.knowledge_article.field.visibility]
+label = "Synlighet"
+description = "Vem artikeln är avsedd för: privat, arbetsyta, offentlig"
+
+[labels.sv.model.knowledge_article.field.visibility.options]
+private = "Privat"
+workspace = "Arbetsyta"
+public = "Offentlig"
+
+[labels.sv.model.knowledge_article.field.tags]
+label = "Taggar"
+description = "Kommaseparerade taggar, till exempel introduktion,hr"
+
+[labels.sv.model.knowledge_article.field.author_name]
+label = "Författare"
+description = "Författarens namn"
+
+[labels.sv.model.knowledge_article.field.sequence]
+label = "Ordningsföljd"
+description = "Ordning bland artiklar på samma nivå, lägst först"
+
+[labels.sv.model.knowledge_article.field.published_on]
+label = "Publicerad den"
+description = "Dagen då artikeln publicerades (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.knowledge_article.field.state]
+label = "Status"
+description = "Artikelns status: utkast, publicerad, arkiverad"
+
+[labels.sv.model.knowledge_article.field.state.options]
+draft = "Utkast"
+published = "Publicerad"
+archived = "Arkiverad"
+
+[labels.sv.model.knowledge_article.action.publish]
+label = "Publicera"
+description = "Publicera artikeln (endast ansvarig)"
+done = "Artikeln är publicerad"
+
+[labels.sv.model.knowledge_article.action.unpublish]
+label = "Avpublicera"
+description = "Gör artikeln till ett utkast igen"
+done = "Artikeln är ett utkast igen"
+
+[labels.sv.model.knowledge_article.action.archive]
+label = "Arkivera"
+description = "Arkivera en artikel som är inaktuell"
+confirm = "Arkivera den här artikeln? Det går inte att ångra."
+done = "Artikeln är arkiverad"
+
+[labels.sv.model.knowledge_article.section.article]
+label = "Artikel"
+
+[labels.sv.model.knowledge_article.section.details]
+label = "Detaljer"
+
+[labels.sv.model.knowledge_article.filter.published]
+label = "Publicerade"
+
+[labels.sv.model.knowledge_article.filter.drafts]
+label = "Utkast"

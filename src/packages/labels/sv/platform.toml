@@ -1,0 +1,1277 @@
+[labels.sv.module]
+name = "Anpassa"
+summary = "Anpassa instansen: tema, appar, moduler och marknadsplatsen."
+
+[labels.sv.model.module]
+name = "Modul"
+plural = "Moduler"
+description = "En installerad modul: inbyggd, uppladdad eller från marknadsplatsen"
+
+[labels.sv.model.module.field.name]
+label = "Namn"
+description = "Visningsnamn"
+
+[labels.sv.model.module.field.version]
+label = "Version"
+description = "Installerad version"
+
+[labels.sv.model.module.field.description]
+label = "Beskrivning"
+description = "Vad modulen gör"
+
+[labels.sv.model.module.field.source]
+label = "Källa"
+description = "builtin (inbyggd), upload (uppladdad) eller marketplace (marknadsplats)"
+
+[labels.sv.model.module.field.models]
+label = "Modeller"
+description = "Modeller som modulen lägger till"
+
+[labels.sv.model.module.field.groups]
+label = "Grupper"
+description = "Behörighetsgrupper som modulen använder"
+
+[labels.sv.model.module.action.install]
+label = "Installera"
+description = "Installera eller uppgradera en modul från texten i dess obop.toml, med de beroenden den behöver"
+
+[labels.sv.model.module.action.uninstall]
+label = "Avinstallera"
+description = "Ta bort en modul; dess data finns kvar i databasen. Nekas så länge en annan modul behöver den"
+
+[labels.sv.model.marketplace_listing]
+name = "Modul på marknadsplatsen"
+plural = "Moduler på marknadsplatsen"
+description = "En modul som erbjuds på marknadsplatsen"
+
+[labels.sv.model.marketplace_listing.field.name]
+label = "Namn"
+description = "Visningsnamn"
+
+[labels.sv.model.marketplace_listing.field.version]
+label = "Version"
+description = "Senaste version"
+
+[labels.sv.model.marketplace_listing.field.description]
+label = "Beskrivning"
+description = "Vad modulen gör"
+
+[labels.sv.model.marketplace_listing.field.author]
+label = "Utgivare"
+description = "Vem som publicerar den"
+
+[labels.sv.model.marketplace_listing.field.source]
+label = "Källa"
+description = "Varifrån installationen kom"
+
+[labels.sv.model.marketplace_listing.field.models]
+label = "Modeller"
+description = "Modeller som modulen lägger till"
+
+[labels.sv.model.marketplace_listing.field.groups]
+label = "Grupper"
+description = "Behörighetsgrupper som modulen använder"
+
+[labels.sv.model.marketplace_listing.action.install]
+label = "Installera"
+description = "Installera en modul från marknadsplatsen med id, med de beroenden den behöver, i en enda åtgärd"
+
+[labels.sv.model.setting]
+name = "Inställning"
+plural = "Inställningar"
+description = "Inställningar för hela instansen som ett JSON-objekt: tema, appstartarens layout, säkerhetspolicyn och annat. Varje person läser dem, administratörer skriver dem; en mobilapps token kan inte läsa dem"
+
+[labels.sv.model.setting.field.value]
+label = "Värde"
+description = "Inställningarna som ett JSON-objekt"
+
+[labels.sv.model.security_event]
+name = "Säkerhetshändelse"
+plural = "Säkerhetshändelser"
+description = "En säkerhetshändelse vid inloggning: aktivering av tvåfaktorsautentisering, passkeys, användning av en återställningskod, återställning eller spärr. Poster kan bara läggas till."
+
+[labels.sv.model.security_event.field.user]
+label = "Användare"
+description = "Kontot som händelsen gäller"
+
+[labels.sv.model.security_event.field.kind]
+label = "Händelse"
+description = "Vad som hände: enrol_begin, enrol_confirm, disable, reset, recovery_regenerate, recovery_used, code_failed, lockout, limited_session"
+
+[labels.sv.model.security_event.field.actor]
+label = "Utförd av"
+description = "Vem som gjorde det: användaren, en administratör eller den som driver servern"
+
+[labels.sv.model.security_event.field.detail]
+label = "Detalj"
+description = "En kort anteckning utan kod eller hemlighet"
+
+[labels.sv.model.security_event.field.at]
+label = "Tid"
+description = "När det hände, i UTC (RFC 3339)"
+
+[labels.sv.model.module.field.summary]
+label = "Sammanfattning"
+description = "En rad om modulen, visas på dess kort"
+
+[labels.sv.model.module.field.author]
+label = "Utgivare"
+description = "Vem som publicerar den"
+
+[labels.sv.model.module.field.authors]
+label = "Författare"
+description = "Alla författare (en lista)"
+
+[labels.sv.model.module.field.license]
+label = "Licens"
+description = "SPDX-licensuttryck, LicenseRef-... eller proprietary"
+
+[labels.sv.model.module.field.license_kind]
+label = "Licenstyp"
+description = "spdx, custom, proprietary eller none"
+
+[labels.sv.model.module.field.license_url]
+label = "Licenslänk"
+description = "Länk till SPDX-sidan för en enskild licensidentifierare"
+
+[labels.sv.model.module.field.homepage]
+label = "Hemsida"
+description = "Länk till modulens hemsida"
+
+[labels.sv.model.module.field.repository]
+label = "Kodarkiv"
+description = "Länk till kodarkivet"
+
+[labels.sv.model.module.field.documentation]
+label = "Dokumentation"
+description = "Länk till dokumentationen"
+
+[labels.sv.model.module.field.support]
+label = "Support"
+description = "Länk till support"
+
+[labels.sv.model.module.field.keywords]
+label = "Nyckelord"
+description = "Sökord (en lista)"
+
+[labels.sv.model.module.field.categories]
+label = "Kategorier"
+description = "Kategorier: finance, sales, supply-chain, people, services, marketing, productivity, platform, other"
+
+[labels.sv.model.module.field.icon]
+label = "Ikon"
+description = "Namnet på en inbyggd ikon"
+
+[labels.sv.model.module.field.maturity]
+label = "Mognad"
+description = "stable, beta eller experimental"
+
+[labels.sv.model.module.field.requires_core]
+label = "Kräver kärna"
+description = "De kärnversioner modulen fungerar med, ett semver-krav"
+
+[labels.sv.model.module.field.compatible]
+label = "Kompatibel"
+description = "Om den körande kärnan uppfyller kärnkravet"
+
+[labels.sv.model.module.field.dependencies]
+label = "Beroenden"
+description = "Beroenden med sina krav och hur var och ett står sig (en lista)"
+
+[labels.sv.model.module.field.dependents]
+label = "Krävs av"
+description = "Id för de installerade moduler som behöver den här (en lista)"
+
+[labels.sv.model.module.field.update_available]
+label = "Uppdatering finns"
+description = "Den nyare version som marknadsplatsen erbjuder, om någon"
+
+[labels.sv.model.module.field.installed_at]
+label = "Installerad den"
+description = "När den installerades (Unix-sekunder); tom för inbyggda moduler"
+
+[labels.sv.model.module.field.installed_by]
+label = "Installerad av"
+description = "Vem som installerade den"
+
+[labels.sv.model.module.field.contents]
+label = "Innehåll"
+description = "Modeller, fält, åtgärder, godkännandesteg och dataklasser som modulen deklarerar"
+
+[labels.sv.model.module.field.uninstallable]
+label = "Kan tas bort"
+description = "Om den kan tas bort nu"
+
+[labels.sv.model.module.field.uninstall_blockers]
+label = "Borttagning blockeras av"
+description = "Vad som hindrar att den tas bort (en lista)"
+
+[labels.sv.model.module.field.warnings]
+label = "Varningar"
+description = "Anmärkningar som inte hindrar något, till exempel en proprietär licens (en lista)"
+
+[labels.sv.model.marketplace_listing.field.summary]
+label = "Sammanfattning"
+description = "En rad om modulen, visas på dess kort"
+
+[labels.sv.model.marketplace_listing.field.authors]
+label = "Författare"
+description = "Alla författare (en lista)"
+
+[labels.sv.model.marketplace_listing.field.license]
+label = "Licens"
+description = "SPDX-licensuttryck, LicenseRef-... eller proprietary"
+
+[labels.sv.model.marketplace_listing.field.license_kind]
+label = "Licenstyp"
+description = "spdx, custom, proprietary eller none"
+
+[labels.sv.model.marketplace_listing.field.license_url]
+label = "Licenslänk"
+description = "Länk till SPDX-sidan för en enskild licensidentifierare"
+
+[labels.sv.model.marketplace_listing.field.homepage]
+label = "Hemsida"
+description = "Länk till modulens hemsida"
+
+[labels.sv.model.marketplace_listing.field.repository]
+label = "Kodarkiv"
+description = "Länk till kodarkivet"
+
+[labels.sv.model.marketplace_listing.field.documentation]
+label = "Dokumentation"
+description = "Länk till dokumentationen"
+
+[labels.sv.model.marketplace_listing.field.support]
+label = "Support"
+description = "Länk till support"
+
+[labels.sv.model.marketplace_listing.field.keywords]
+label = "Nyckelord"
+description = "Sökord (en lista)"
+
+[labels.sv.model.marketplace_listing.field.categories]
+label = "Kategorier"
+description = "Kategorier: finance, sales, supply-chain, people, services, marketing, productivity, platform, other"
+
+[labels.sv.model.marketplace_listing.field.icon]
+label = "Ikon"
+description = "Namnet på en inbyggd ikon"
+
+[labels.sv.model.marketplace_listing.field.maturity]
+label = "Mognad"
+description = "stable, beta eller experimental"
+
+[labels.sv.model.marketplace_listing.field.requires_core]
+label = "Kräver kärna"
+description = "De kärnversioner modulen fungerar med, ett semver-krav"
+
+[labels.sv.model.marketplace_listing.field.compatible]
+label = "Kompatibel"
+description = "Om den körande kärnan uppfyller kärnkravet"
+
+[labels.sv.model.marketplace_listing.field.dependencies]
+label = "Beroenden"
+description = "Beroenden med sina krav och hur var och ett står sig (en lista)"
+
+[labels.sv.model.marketplace_listing.field.dependents]
+label = "Krävs av"
+description = "Id för de installerade moduler som behöver den här (en lista)"
+
+[labels.sv.model.marketplace_listing.field.update_available]
+label = "Uppdatering finns"
+description = "Den nyare version som marknadsplatsen erbjuder, om någon"
+
+[labels.sv.model.marketplace_listing.field.without_dependencies]
+label = "Utan beroenden"
+description = "Måste vara false eller utelämnas: nödvändiga beroenden kan inte hoppas över"
+
+[labels.sv.model.marketplace_listing.field.installed]
+label = "Installerad"
+description = "Om en version är installerad"
+
+[labels.sv.model.marketplace_listing.field.installed_version]
+label = "Installerad version"
+description = "Den installerade versionen, om någon"
+
+[labels.sv.model.marketplace_listing.field.installable]
+label = "Installerbar"
+description = "Om den kan installeras här nu"
+
+[labels.sv.model.marketplace_listing.field.blockers]
+label = "Hinder"
+description = "Vad som hindrar installationen (en lista)"
+
+[labels.sv.model.module_plan]
+name = "Installationsplan"
+plural = "Installationsplaner"
+description = "Vad installationen av en modul skulle göra här: stegen i ordning, hinder och varningar"
+
+[labels.sv.model.module_plan.action.preview]
+label = "Förhandsvisa"
+description = "Planera en installation utan att utföra den: stegen i ordning med versioner och licenser, hinder och varningar. Ange id (marknadsplatsen) eller manifest (obop.toml-text)"
+
+[labels.sv.model.module_plan.field.manifest]
+label = "Manifest"
+description = "Indata: texten i en obop.toml att planera (eller id för ett paket på marknadsplatsen)"
+
+[labels.sv.model.module_plan.field.ok]
+label = "Genomförbar"
+description = "Om planen saknar hinder"
+
+[labels.sv.model.module_plan.field.root]
+label = "Modul"
+description = "Modulen som planen gäller"
+
+[labels.sv.model.module_plan.field.core_version]
+label = "Kärnversion"
+description = "Den körande kärnans version"
+
+[labels.sv.model.module_plan.field.steps]
+label = "Steg"
+description = "Modulerna att installera eller uppgradera, beroenden först (en lista)"
+
+[labels.sv.model.module_plan.field.blockers]
+label = "Hinder"
+description = "Vad som hindrar installationen (en lista)"
+
+[labels.sv.model.module_plan.field.warnings]
+label = "Varningar"
+description = "Anmärkningar som inte hindrar något, till exempel en proprietär licens (en lista)"
+
+[labels.sv.model.module.field.steps]
+label = "Steg"
+description = "Modulerna att installera eller uppgradera, beroenden först (en lista)"
+
+[labels.sv.model.marketplace_listing.field.steps]
+label = "Steg"
+description = "Modulerna att installera eller uppgradera, beroenden först (en lista)"
+
+[labels.sv.model.marketplace_listing.field.warnings]
+label = "Varningar"
+description = "Anmärkningar som inte hindrar något, till exempel en proprietär licens (en lista)"
+
+[labels.sv.model.module.field.changelog]
+label = "Ändringslogg"
+description = "Versionsanteckningar för den här versionen"
+
+[labels.sv.model.module.field.upgraded_at]
+label = "Uppdaterad den"
+description = "När den senast uppdaterades (Unix-sekunder); tom om aldrig"
+
+[labels.sv.model.module.field.rollback_version]
+label = "Version att återställa"
+description = "Versionen före den senaste uppdateringen, om den sparas"
+
+[labels.sv.model.module.field.rollback_available]
+label = "Kan återställas"
+description = "Om den senaste uppdateringen kan ångras nu"
+
+[labels.sv.model.module.field.rollback_blocker]
+label = "Hinder för återställning"
+description = "Varför den senaste uppdateringen inte kan ångras, om den inte kan det"
+
+[labels.sv.model.module.field.update_changelog]
+label = "Ändringslogg för uppdateringen"
+description = "Versionsanteckningar för den erbjudna versionen"
+
+[labels.sv.model.module.field.update_compatible]
+label = "Uppdateringen är kompatibel"
+description = "Om den erbjudna versionen kan installeras här nu"
+
+[labels.sv.model.module.field.update_blockers]
+label = "Hinder för uppdateringen"
+description = "Vad som stoppar uppdateringen till den erbjudna versionen (en lista)"
+
+[labels.sv.model.module.field.update_changes]
+label = "Ändringar i uppdateringen"
+description = "Vad den erbjudna versionen ändrar i modellerna: tillagda, borttagna och omtypade fält (en lista)"
+
+[labels.sv.model.module.field.update_migrations]
+label = "Migreringar i uppdateringen"
+description = "De datasteg som uppdateringen skulle köra, i ord (en lista)"
+
+[labels.sv.model.module.field.updated]
+label = "Uppdaterade"
+description = "Resultat av upgrade_all: de moduler som uppdaterades (en lista)"
+
+[labels.sv.model.module.field.skipped]
+label = "Hoppades över"
+description = "Resultat av upgrade_all: de moduler vars uppdatering var blockerad, med skäl (en lista)"
+
+[labels.sv.model.module.field.stored_limits]
+label = "Lagrade värden utanför gränser"
+description = "Resultat av stored_limits: för varje fält med en gräns posterna, hur många som har ett värde utanför gränserna och den längsta texten (en lista)"
+
+[labels.sv.model.module.field.not_loaded]
+label = "Inte inlästa"
+description = "Resultat av not_loaded: de installerade paket som den svarande processen inte har läst in, vart och ett med id, namn, version och orsak (en lista)"
+
+[labels.sv.model.module.action.upgrade]
+label = "Uppdatera"
+description = "Uppdatera en installerad modul till den nyare version som marknadsplatsen erbjuder, med de beroenden planen behöver, i en enda atomär åtgärd. Ange id"
+
+[labels.sv.model.module.action.upgrade_all]
+label = "Uppdatera alla"
+description = "Uppdatera varje modul som har en nyare version som den här instansen kan ta emot; en modul vars uppdatering är blockerad lämnas orörd och rapporteras"
+
+[labels.sv.model.module.action.stored_limits]
+label = "Kontrollera lagrade värden"
+description = "Endast läsning: för varje fält med en längd, en gräns eller ett format antalet poster, hur många som har ett värde utanför de gränser som gäller nu (satta eller skärpta efter att de skrevs) och den längsta lagrade texten. Ange id för att titta på en modul; den läser varje post i varje modell den tittar på"
+
+[labels.sv.model.module.action.not_loaded]
+label = "Paket som inte lästs in"
+description = "Endast läsning: de installerade paket som den svarande processen inte har läst in, vart och ett med orsaken, till exempel en modul som behövs och är avstängd. En tom lista betyder att inget saknas. De öppna hälsoadresserna säger aldrig detta"
+
+[labels.sv.model.module.action.rollback]
+label = "Återställ version"
+description = "Sätt tillbaka en modul till versionen före dess senaste uppdatering, när modulens data tillåter det. Ange id"
+
+[labels.sv.model.marketplace_listing.field.changelog]
+label = "Ändringslogg"
+description = "Versionsanteckningar för den här versionen"
+
+[labels.sv.model.instance_update]
+name = "Instansuppdatering"
+plural = "Instansuppdateringar"
+description = "Uppdateringen av själva instansen: den körande och den senaste kärnversionen, om de installerade modulerna passar den, och begäran till kontrollplanet som kör uppgraderingen"
+
+[labels.sv.model.instance_update.field.version]
+label = "Version"
+description = "Indata för start: den publicerade version som ska uppdateras till"
+
+[labels.sv.model.instance_update.field.skip_backup]
+label = "Hoppa över säkerhetskopia"
+description = "Indata för start: ange när du har en egen säkerhetskopia och ingen kan tas här"
+
+[labels.sv.model.instance_update.field.mode]
+label = "Läge"
+description = "managed (ett kontrollplan kör uppgraderingen) eller self_hosted (kommandon att köra själv)"
+
+[labels.sv.model.instance_update.field.current_version]
+label = "Nuvarande version"
+description = "Den kärnversion som den här instansen kör"
+
+[labels.sv.model.instance_update.field.latest_version]
+label = "Senaste version"
+description = "Den senast publicerade kärnversionen"
+
+[labels.sv.model.instance_update.field.update_available]
+label = "Uppdatering finns"
+description = "Om en nyare kärnversion är publicerad"
+
+[labels.sv.model.instance_update.field.feed]
+label = "Flöde"
+description = "Varifrån utgåvorna lästes"
+
+[labels.sv.model.instance_update.field.feed_error]
+label = "Flödesfel"
+description = "Varför flödet inte kunde läsas, om det inte kunde"
+
+[labels.sv.model.instance_update.field.checked_at]
+label = "Kontrollerad den"
+description = "När flödet lästes (Unix-sekunder)"
+
+[labels.sv.model.instance_update.field.releases]
+label = "Utgåvor"
+description = "Publicerade utgåvor, nyaste först, var och en med sina anteckningar, om de installerade modulerna passar den och vad som blockerar den (en lista)"
+
+[labels.sv.model.instance_update.field.dropped]
+label = "Utelämnade"
+description = "Flödesposter som utelämnades eftersom de föll på sin integritetskontroll (en lista)"
+
+[labels.sv.model.instance_update.field.instructions]
+label = "Anvisningar"
+description = "Kommandona för att uppdatera manuellt (en lista)"
+
+[labels.sv.model.instance_update.field.backup_dir]
+label = "Katalog för säkerhetskopior"
+description = "Var säkerhetskopian före en uppdatering skrivs, om den är konfigurerad"
+
+[labels.sv.model.instance_update.field.state]
+label = "Status"
+description = "idle, requested, running, succeeded, failed eller rolled_back"
+
+[labels.sv.model.instance_update.field.kind]
+label = "Typ"
+description = "update eller rollback"
+
+[labels.sv.model.instance_update.field.target_version]
+label = "Målversion"
+description = "Versionen som begäran flyttar till"
+
+[labels.sv.model.instance_update.field.from_version]
+label = "Ursprungsversion"
+description = "Versionen som begäran flyttar från"
+
+[labels.sv.model.instance_update.field.phase]
+label = "Fas"
+description = "Vad uppgraderingen gör just nu"
+
+[labels.sv.model.instance_update.field.error]
+label = "Fel"
+description = "Varför begäran misslyckades eller återställdes"
+
+[labels.sv.model.instance_update.field.backup]
+label = "Säkerhetskopia"
+description = "Sökväg till säkerhetskopian som togs före uppdateringen"
+
+[labels.sv.model.instance_update.field.started_at]
+label = "Startad den"
+description = "När begäran gjordes (Unix-sekunder)"
+
+[labels.sv.model.instance_update.field.started_by]
+label = "Startad av"
+description = "Vem som gjorde begäran"
+
+[labels.sv.model.instance_update.field.finished_at]
+label = "Slutförd den"
+description = "När den var klar (Unix-sekunder)"
+
+[labels.sv.model.instance_update.field.can_rollback]
+label = "Kan återställas"
+description = "Om den senaste uppdateringen kan ångras via kontrollplanet"
+
+[labels.sv.model.instance_update.action.check]
+label = "Kontrollera"
+description = "Läs utgåveflödet och bedöm varje nyare utgåva mot de installerade modulerna; inkluderar tillståndet för den senaste begäran"
+
+[labels.sv.model.instance_update.action.status]
+label = "Status"
+description = "Tillståndet för den senaste uppdateringsbegäran, uppdaterat från kontrollplanet medan den körs"
+
+[labels.sv.model.instance_update.action.start]
+label = "Starta"
+description = "Uppdatera instansen till en publicerad kärnversion: tar en säkerhetskopia och ber sedan kontrollplanet köra uppgraderingen. Ange version"
+
+[labels.sv.model.instance_update.action.rollback]
+label = "Återställ version"
+description = "Be kontrollplanet sätta tillbaka instansen på versionen före den senaste uppdateringen"
+
+
+[labels.sv.model.user_account]
+name = "Användarkonto"
+plural = "Användarkonton"
+description = "En person som kan logga in på den här instansen, med kontots behörighetsgrupper. Ändras bara av administratörer; en agent kan bara föreslå en ändring"
+
+[labels.sv.model.user_account.field.groups]
+label = "Grupper"
+description = "Kontots behörighetsgrupper, åtskilda med kommatecken. Indata till add och set_groups: hela listan som kontot ska ha efteråt"
+
+[labels.sv.model.user_account.field.previous_groups]
+label = "Tidigare grupper"
+description = "Resultat av set_groups: grupperna som kontot hade tidigare"
+
+[labels.sv.model.user_account.field.password]
+label = "Lösenord"
+description = "Indata till add: det första lösenordet (minst 12 tecken); personen måste välja ett eget vid första inloggningen. Visas aldrig"
+
+[labels.sv.model.user_account.field.must_change_password]
+label = "Måste byta lösenord"
+description = "Om personen måste välja ett nytt lösenord vid nästa inloggning"
+
+[labels.sv.model.user_account.field.note]
+label = "Anteckning"
+description = "Indata till offboard: en kort anledning som sparas i säkerhetsloggen (inga hemligheter; 200 tecken)"
+
+[labels.sv.model.user_account.field.revoked]
+label = "Återkallat"
+description = "Resultat av offboard: vad som avslutades för gott, i ord"
+
+[labels.sv.model.user_account.field.admin]
+label = "Administratör"
+description = "Om kontot tillhör administratörsgruppen"
+
+[labels.sv.model.user_account.field.disabled]
+label = "Inaktiverad"
+description = "Om kontot är inaktiverat: det kan inte logga in och dess tokens fungerar inte"
+
+[labels.sv.model.user_account.field.offboarded]
+label = "Avslutad"
+description = "Om kontot har avslutats: inaktiverat, med alla sessioner, agenttokens och anslutna appar återkallade för gott"
+
+[labels.sv.model.user_account.field.mfa_enabled]
+label = "Tvåfaktor"
+description = "Om kontot har en andra inloggningsfaktor (en autentiseringsapp eller en passkey)"
+
+[labels.sv.model.user_account.field.sessions]
+label = "Sessioner"
+description = "Inloggade sessioner som fortfarande är giltiga"
+
+[labels.sv.model.user_account.action.add]
+label = "Lägg till"
+description = "Skapa ett konto. Ange id (användarnamnet), password (minst 12 tecken) och groups. Personen väljer ett nytt lösenord vid första inloggningen"
+
+[labels.sv.model.user_account.action.set_groups]
+label = "Ange grupper"
+description = "Ersätt ett kontos behörighetsgrupper. Ange id och groups (hela listan efteråt). Gäller vid kontots nästa anrop. Nekas för okända grupper och om administratörsgruppen tas från en själv eller från den sista administratören"
+
+[labels.sv.model.user_account.action.offboard]
+label = "Avsluta"
+description = "Inaktivera ett konto och avsluta för gott alla sessioner, agenttokens och anslutna appar. Att aktivera det senare ger dem inte tillbaka. Ange id och eventuellt note"
+
+[labels.sv.model.user_account.action.disable]
+label = "Inaktivera"
+description = "Inaktivera ett konto: det kan inte logga in och dess tokens slutar fungera tills det aktiveras igen. Ange id"
+
+[labels.sv.model.user_account.action.enable]
+label = "Aktivera"
+description = "Aktivera ett inaktiverat konto igen. Åtkomster som återkallats vid avslut förblir återkallade. Ange id"
+
+[labels.sv.model.device]
+name = "Enhet"
+plural = "Enheter"
+description = "En telefon eller surfplatta som en mobilapp är inloggad på: skapas när appen loggar in och avslutas genom återkallelse. En person ser, byter namn på och återkallar sina egna enheter; enhetsadministratörerna ser och återkallar alla."
+
+[labels.sv.model.device.field.user]
+label = "Användare"
+description = "Kontot som enheten tillhör"
+
+[labels.sv.model.device.field.name]
+label = "Namn"
+description = "Vad enheten heter; personen kan byta namn"
+
+[labels.sv.model.device.field.client_name]
+label = "Appen"
+description = "Mobilappen som loggade in, så som den kallade sig själv"
+
+[labels.sv.model.device.field.platform]
+label = "Plattform"
+description = "Plattformen som appen angav, till exempel android eller ios"
+
+[labels.sv.model.device.field.app_version]
+label = "Appversion"
+description = "Appens version så som den angav den vid inloggning och vid varje förnyelse"
+
+[labels.sv.model.device.field.push_token]
+label = "Pushtoken"
+description = "Adressen till pushtjänsten för den här enheten. Visas för ingen och skrivs inte i den här versionen: push ingår inte i den första mobilleveransen"
+
+[labels.sv.model.device.field.registered_at]
+label = "Inloggad"
+description = "När appen loggade in på den här enheten"
+
+[labels.sv.model.device.field.last_seen]
+label = "Senast aktiv"
+description = "När enheten senast förnyade sin inloggning (tiden för den senaste förnyelsen, inte för varje anrop)"
+
+[labels.sv.model.device.field.expires_at]
+label = "Upphör"
+description = "När enhetens inloggning upphör om den inte förnyas"
+
+[labels.sv.model.device.field.state]
+label = "Status"
+description = "active så länge enheten får logga in; revoked när den har avslutats"
+
+[labels.sv.model.device.field.state.options]
+active = "Aktiv"
+revoked = "Återkallad"
+
+[labels.sv.model.device.field.revoked_at]
+label = "Återkallad"
+description = "När enheten avslutades"
+
+[labels.sv.model.device.field.grant]
+label = "Inloggningsfamilj"
+description = "Familjen av förnyelsetokens som enheten är bunden till (en identifierare, inte en token)"
+
+[labels.sv.model.device.action.revoke]
+label = "Återkalla"
+description = "Avsluta en enhet för gott: dess förnyelsetokens slutar fungera, dess åtkomsttoken upphör vid nästa anrop och appen måste logga in igen. En person återkallar sina egna enheter; en agent kan bara föreslå det. Ange id"
+
+[labels.sv.model.user_account.field.oid]
+label = "Objekt-ID"
+description = "Indata till bind_sso: personens objekt-ID i Microsofts katalog, ett GUID (inte en e-postadress eller ett huvudnamn)"
+
+[labels.sv.model.user_account.field.sso_oid]
+label = "Microsoft-objekt-ID"
+description = "Objekt-ID:t som kontot är knutet till för inloggning med Microsoft; tomt när kontot inte är knutet"
+
+[labels.sv.model.user_account.field.sso_only]
+label = "Bara Microsoft"
+description = "Om kontot bara loggar in med Microsoft: det har ingen egen inloggning med lösenord eller passkey. Indata till set_sso_only (true eller false)"
+
+[labels.sv.model.user_account.action.bind_sso]
+label = "Knyt till Microsoft"
+description = "Knyt ett befintligt konto till en persons Microsoft-identitet så att personen kan logga in med Microsoft. Ange id och oid (personens objekt-ID i katalogen, ett GUID). Skapar inget konto och ger ingen behörighet"
+
+[labels.sv.model.user_account.action.unbind_sso]
+label = "Lös från Microsoft"
+description = "Ta bort kontots koppling till en Microsoft-identitet. Nekas medan kontot bara loggar in med Microsoft. Ange id"
+
+[labels.sv.model.user_account.action.set_sso_only]
+label = "Bara Microsoft-inloggning"
+description = "Låt ett konto logga in bara med Microsoft (lösenord eller passkey räcker då inte) eller slå av det igen. Ange id och sso_only (true eller false). Kontot måste vara knutet och ha loggat in en gång med knappen efter det, och minst två andra administratörer måste fortfarande logga in lokalt med en andra faktor. Avslutar kontots sessioner"
+
+[labels.sv.model.user_account.field.sso_email]
+label = "Microsoft-inloggningsadress"
+description = "Inloggningsadressen Microsoft gav vid den senaste öppna inloggningen, som tilldelningslistan jämför med; tom när den öppna inloggningen inte styr kontot"
+
+[labels.sv.model.user_account.field.sso_name]
+label = "Microsoft-namn"
+description = "Namnet Microsoft gav vid den senaste öppna inloggningen; tomt när den öppna inloggningen inte styr kontot"
+
+[labels.sv.model.sso_provider]
+name = "Microsoft-inloggning"
+description = "Den Microsoft Entra-klientorganisation som personer loggar in med: en klientorganisation, låst med sitt ID. Ändras bara av administratörer, aldrig av en agent"
+
+[labels.sv.model.sso_provider.field.tenant]
+label = "Klientorganisation"
+description = "Klientorganisationens ID (ett GUID) som varje Microsoft-inloggning kontrolleras mot"
+
+[labels.sv.model.sso_provider.field.client_id]
+label = "Klient-ID"
+description = "Programmets (klientens) ID för appregistreringen i den klientorganisationen"
+
+[labels.sv.model.sso_provider.field.client_secret]
+label = "Klienthemlighet"
+description = "Indata till configure: appregistreringens klienthemlighet, lagrad förseglad under serverhemligheten. Visas aldrig"
+
+[labels.sv.model.sso_provider.field.enabled]
+label = "Aktiverad"
+description = "Om inloggningssidan erbjuder ”Logga in med Microsoft”"
+
+[labels.sv.model.sso_provider.field.secret_set]
+label = "Hemlighet lagrad"
+description = "Om en klienthemlighet är lagrad"
+
+[labels.sv.model.sso_provider.field.modified_at]
+label = "Ändrad"
+description = "När konfigurationen senast ändrades"
+
+[labels.sv.model.sso_provider.field.last_editor]
+label = "Senast ändrad av"
+description = "Vem som ändrade den senast"
+
+[labels.sv.model.sso_provider.field.break_glass]
+label = "Nödadministratörer"
+description = "De administratörer som loggar in lokalt med lösenord och en andra faktor (vägen in när Microsoft inte kan nås), åtskilda med kommatecken"
+
+[labels.sv.model.sso_provider.field.break_glass_enough]
+label = "Tillräckligt med nödadministratörer"
+description = "Om det finns tillräckligt många (minst två) för att ett konto ska få logga in bara med Microsoft"
+
+[labels.sv.model.sso_provider.action.configure]
+label = "Konfigurera"
+description = "Ställ in den Microsoft Entra-klientorganisation som personer loggar in med. Ange tenant (klientorganisationens ID, ett GUID; common, organizations och consumers nekas), client_id (programmets ID för appregistreringen) och första gången client_secret; enabled behåller sitt sparade värde (en första konfiguration slås på). Konton knyts med user_account.bind_sso. Nekas för agenter"
+
+[labels.sv.model.sso_provider.action.clear]
+label = "Ta bort"
+description = "Ta bort konfigurationen för Microsoft-inloggning. Kopplingarna finns kvar. Konton som bara loggar in med Microsoft kan då inte logga in alls förrän inloggningen konfigureras igen eller en administratör stänger av Bara Microsoft för dem. Nekas för agenter"
+
+[labels.sv.model.sso_provider.field.auto_create]
+label = "Skapa konton automatiskt"
+description = "Om en första Microsoft-inloggning i klientorganisationen som ingen är knuten till själv skapar ett konto som bara loggar in med Microsoft (den öppna inloggningen)"
+
+[labels.sv.model.sso_provider.field.allowed_domains]
+label = "Tillåtna domäner"
+description = "Domänerna för de inloggningsadresser som den öppna inloggningen släpper in, åtskilda med kommatecken; tom släpper inte in någon"
+
+[labels.sv.model.sso_provider.field.default_groups]
+label = "Standardgrupper"
+description = "Grupperna som varje konto som den öppna inloggningen styr har, åtskilda med kommatecken"
+
+[labels.sv.model.sso_provider.field.trust_idp_for_admins]
+label = "Lita på Microsoft för administratörer"
+description = "Om en Microsoft-inloggning räcker för en administratör som tilldelningslistan gav, utan någon andra faktor i obop"
+
+[labels.sv.model.sso_provider.action.set_open]
+label = "Ställ in öppen inloggning"
+description = "Ändra den öppna inloggningen: auto_create (kräver två administratörer som loggar in lokalt med en andra faktor), allowed_domains, default_groups och trust_idp_for_admins. Det som inte anges behåller sitt värde. Nekas för agenter"
+
+[labels.sv.model.sso_grant]
+name = "Tilldelningslista för Microsoft-inloggning"
+description = "Grupperna som varje inloggningsadress i den öppna Microsoft-inloggningen får. Den bestämmer över de grupper den gav, genast och vid varje inloggning; grupper givna för hand rörs aldrig. Ändras bara av administratörer; en agent kan bara föreslå en ändring"
+
+[labels.sv.model.sso_grant.field.email]
+label = "Inloggningsadress"
+description = "Postens inloggningsadress, jämförd utan hänsyn till skiftläge"
+
+[labels.sv.model.sso_grant.field.groups]
+label = "Grupper"
+description = "Adressens grupper, åtskilda med kommatecken. Indata till add: hela listan efteråt"
+
+[labels.sv.model.sso_grant.field.accounts]
+label = "Konton"
+description = "De konton som den öppna inloggningen styr under den här adressen, åtskilda med kommatecken"
+
+[labels.sv.model.sso_grant.field.csv]
+label = "CSV-text"
+description = "Indata till import: hela listan som CSV-text med kolumnerna email och groups; den ersätter listan. Resultat av export: listan i den formen"
+
+[labels.sv.model.sso_grant.field.dry_run]
+label = "Provkörning"
+description = "Indata till import: säg bara vad som skulle ändras"
+
+[labels.sv.model.sso_grant.field.result]
+label = "Resultat"
+description = "Resultat av remove, import och apply: vad som ändrades, i ord"
+
+[labels.sv.model.sso_grant.action.add]
+label = "Lägg till"
+description = "Ge en inloggningsadress dess grupper (hela listan; en befintlig post ersätts). Gäller genast för adressens styrda konto. platform.admin bara så länge två lokala administratörer med en andra faktor finns kvar. Ange email och groups"
+
+[labels.sv.model.sso_grant.action.remove]
+label = "Ta bort"
+description = "Ta bort posten för en inloggningsadress. Grupperna den gav tas genast från kontot; grupper givna för hand blir kvar. Ange email"
+
+[labels.sv.model.sso_grant.action.import]
+label = "Importera"
+description = "Ersätt hela listan med en CSV-text (kolumnerna email och groups) och tillämpa den genast. Varje rad kontrolleras först; en felaktig rad ändrar ingenting. Ange csv och valfritt dry_run"
+
+[labels.sv.model.sso_grant.action.export]
+label = "Exportera"
+description = "Hela listan som CSV-text (kolumnerna email och groups), i den form som import läser"
+
+[labels.sv.model.sso_grant.action.apply]
+label = "Tillämpa"
+description = "Tillämpa listan och standardgrupperna nu på varje styrt konto (efter en återställning, eller när det åter finns två lokala administratörer)"
+
+[labels.sv.model.instance_brand]
+name = "Instansens varumärke"
+description = "Instansens varumärke: namn, kortnamn, logotyp samt en titel och ett meddelande per språk. En enda post, offentlig med avsikt, som endast ändras av en person med platform.admin och aldrig av en agent"
+
+[labels.sv.model.instance_brand.field.name]
+label = "Namn"
+description = "Produktens namn, 1 till 40 tecken (bokstäver, siffror, mellanslag och - . , & ' + _ ( ) !). Obligatoriskt: ett varumärke utan namn sparas inte. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.slug]
+label = "Kortnamn"
+description = "En kort identifierare: a-z, 0-9 och -, börjar med en bokstav, slutar inte på -, högst 30 tecken. Tomt betyder härlett från namnet. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.title_en]
+label = "Titel (engelska)"
+description = "Titeln på engelska: raden bredvid logotypen, högst 60 tecken. Tomt betyder namnet. Det är också titeln för varje språk som saknar en egen. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.title_de]
+label = "Titel (tyska)"
+description = "Titeln på tyska: raden bredvid logotypen, högst 60 tecken. Tomt betyder den engelska titeln, därefter namnet. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.title_fr]
+label = "Titel (franska)"
+description = "Titeln på franska: raden bredvid logotypen, högst 60 tecken. Tomt betyder den engelska titeln, därefter namnet. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.title_pl]
+label = "Titel (polska)"
+description = "Titeln på polska: raden bredvid logotypen, högst 60 tecken. Tomt betyder den engelska titeln, därefter namnet. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.title_fi]
+label = "Titel (finska)"
+description = "Titeln på finska: raden bredvid logotypen, högst 60 tecken. Tomt betyder den engelska titeln, därefter namnet. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.title_sv]
+label = "Titel (svenska)"
+description = "Titeln på svenska: raden bredvid logotypen, högst 60 tecken. Tomt betyder den engelska titeln, därefter namnet. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.title_es]
+label = "Titel (spanska)"
+description = "Titeln på spanska: raden bredvid logotypen, högst 60 tecken. Tomt betyder den engelska titeln, därefter namnet. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.message_en]
+label = "Meddelande (engelska)"
+description = "Meddelandet på engelska: en enkel text på högst 240 tecken, utan länkar eller formatering. Tomt betyder inget. Det är också meddelandet för varje språk som saknar ett eget. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.message_de]
+label = "Meddelande (tyska)"
+description = "Meddelandet på tyska: en enkel text på högst 240 tecken, utan länkar eller formatering. Tomt betyder det engelska meddelandet, därefter inget. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.message_fr]
+label = "Meddelande (franska)"
+description = "Meddelandet på franska: en enkel text på högst 240 tecken, utan länkar eller formatering. Tomt betyder det engelska meddelandet, därefter inget. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.message_pl]
+label = "Meddelande (polska)"
+description = "Meddelandet på polska: en enkel text på högst 240 tecken, utan länkar eller formatering. Tomt betyder det engelska meddelandet, därefter inget. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.message_fi]
+label = "Meddelande (finska)"
+description = "Meddelandet på finska: en enkel text på högst 240 tecken, utan länkar eller formatering. Tomt betyder det engelska meddelandet, därefter inget. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.message_sv]
+label = "Meddelande (svenska)"
+description = "Meddelandet på svenska: en enkel text på högst 240 tecken, utan länkar eller formatering. Tomt betyder det engelska meddelandet, därefter inget. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.message_es]
+label = "Meddelande (spanska)"
+description = "Meddelandet på spanska: en enkel text på högst 240 tecken, utan länkar eller formatering. Tomt betyder det engelska meddelandet, därefter inget. Offentligt med avsikt, så det innehåller inga personuppgifter"
+
+[labels.sv.model.instance_brand.field.logo_svg]
+label = "Logotyp (SVG)"
+description = "Indata till configure: texten i en SVG-fil, högst 256 KiB, en strikt delmängd (former och banor i enfärgade nyanser; inget skript, ingen text, ingen bild, ingen länk). Det som sparas är den kanoniska text som servern skrev om, aldrig indata; get returnerar den inte. Tomt rensar den, och logotypen ritas då utifrån namnet"
+
+[labels.sv.model.instance_brand.field.hide_product_docs]
+label = "Dölj produktdokumentationen"
+description = "true eller false: dölj varumärkesmanualen och guiden i Anpassa, i kontomenyn och i kommandopaletten. Av tills ett booleskt true sparas. Visas inte före inloggningen; varje inloggad person kan läsa det"
+
+[labels.sv.model.instance_brand.field.dry_run]
+label = "Provkörning"
+description = "Indata till configure och clear: true eller false. Med true kontrolleras allt och inget skrivs eller loggas; svaret säger vad som skulle hända och returnerar dry_run"
+
+[labels.sv.model.instance_brand.field.set]
+label = "Angivet"
+description = "Svar från get: om ett varumärke är angivet, det vill säga om posten finns"
+
+[labels.sv.model.instance_brand.field.v]
+label = "Logotypversion"
+description = "Svar från get och configure: logotypens version (16 hexadecimala siffror), som ändras när logotypen ändras; tomt när inget varumärke är angivet"
+
+[labels.sv.model.instance_brand.field.effective]
+label = "Gällande"
+description = "Svar från get: ett JSON-objekt med värdet och den vinnande källan (record, env, site, theme, unreadable eller default) för varje gällande värde (name, slug, logo, tile_accent, accent, authenticator_issuer, site.title, site.logo_url, site.accent, favicon, title_XX och message_XX; XX är språkkoden: en, de, fr, pl, fi, sv, es)"
+
+[labels.sv.model.instance_brand.field.fallbacks]
+label = "Reservvärden"
+description = "Svar från get: en JSON-lista över de sparade fält som inte klarade läskontrollen och föll tillbaka på ett standardvärde, vart och ett med fält och orsak"
+
+[labels.sv.model.instance_brand.field.changes]
+label = "Ändringar"
+description = "Svar från configure: en JSON-lista över fälten som ändrades (med dry_run: som skulle ändras), vart och ett med field, old och new; logotypen som gammal och ny version"
+
+[labels.sv.model.instance_brand.field.refusals]
+label = "Avslag"
+description = "Svar från configure med dry_run: en JSON-lista över vad ett riktigt anrop skulle avslå, vart och ett med field och rule"
+
+[labels.sv.model.instance_brand.field.cleared]
+label = "Borttaget"
+description = "Svar från clear: om ett varumärke togs bort (med dry_run: om det skulle tas bort)"
+
+[labels.sv.model.instance_brand.action.configure]
+label = "Konfigurera"
+description = "Ställ in varumärket. Ange bara fälten som ska ändras (de andra behåller sitt värde); det första anropet kräver name. Fält: name, slug, title_XX, message_XX, logo_svg (SVG-text), hide_product_docs (true eller false). En tom text rensar ett fält, utom name. dry_run (true eller false) skriver inget. Svarar med changes och v (med dry_run även refusals). Bara en person med platform.admin får köra det"
+
+[labels.sv.model.instance_brand.action.clear]
+label = "Ta bort"
+description = "Ta bort instansens varumärke: den enda posten raderas, så inget varumärke är angivet. dry_run (true eller false) kontrollerar bara och tar inte bort något. Svarar med cleared: true när ett varumärke togs bort (med dry_run: skulle tas bort), annars false, och då skrivs inget. Bara en person med platform.admin får köra det"
+
+[labels.sv.model.import_map]
+name = "Importursprung"
+plural = "Importursprung"
+description = "Varifrån en importerad post kommer: nyckeln (källsystem, källtabell, käll-id) för raden den skapades av. Slå upp en nyckel med search, en post med get."
+
+[labels.sv.model.import_map.field.model]
+label = "Modell"
+description = "Modellen för den importerade posten"
+
+[labels.sv.model.import_map.field.record]
+label = "Post"
+description = "Id för den importerade posten"
+
+[labels.sv.model.import_map.field.source_system]
+label = "Källsystem"
+description = "Det externa system som raden kom från, så som importen namngav det"
+
+[labels.sv.model.import_map.field.source_table]
+label = "Källtabell"
+description = "Tabellen, bladet eller filen i det systemet som raden kom från"
+
+[labels.sv.model.import_map.field.source_id]
+label = "Käll-id"
+description = "Radens id i den tabellen"
+
+[labels.sv.model.import_map.field.imported_at]
+label = "Importerad"
+description = "När posten importerades"
+
+[labels.sv.model.import_map.field.imported_by]
+label = "Importerad av"
+description = "Vem som importerade den"
+
+[labels.sv.model.service_account]
+name = "Tjänstekonto"
+plural = "Tjänstekonton"
+description = "Ett konto för program som gör anrop, med behörighetsgrupper och nycklar som upphör, utan lösenord och inloggning. Bara administratörer ändrar det; en agent kan bara föreslå en ändring"
+
+[labels.sv.model.service_account.field.description]
+label = "Beskrivning"
+description = "Vad kontot är till för, på en rad"
+
+[labels.sv.model.service_account.field.groups]
+label = "Grupper"
+description = "Kontots behörighetsgrupper, avgränsade med kommatecken. Aldrig plattformens grupper eller grupper som heter admin"
+
+[labels.sv.model.service_account.field.per_minute]
+label = "Anrop per minut"
+description = "Hur många anrop per minut kontot får göra, 1 till 100 000"
+
+[labels.sv.model.service_account.field.bulk_per_minute]
+label = "Massanrop per minut"
+description = "Hur många massanrop per minut (bulk_create, bulk_upsert och bulk_delete räknas ihop); 0 tillåter inga"
+
+[labels.sv.model.service_account.field.uploads_per_10_minutes]
+label = "Uppladdningar på tio minuter"
+description = "Hur många uppladdningar på tio minuter; 0 tillåter inga"
+
+[labels.sv.model.service_account.field.disabled]
+label = "Inaktiverat"
+description = "Om dess nycklar är stoppade tills det aktiveras"
+
+[labels.sv.model.service_account.field.retired]
+label = "Avvecklat"
+description = "Om det avvecklades för gott, med alla nycklar återkallade"
+
+[labels.sv.model.service_account.field.live_keys]
+label = "Fungerande nycklar"
+description = "Hur många nycklar som fungerar nu, högst 2"
+
+[labels.sv.model.service_account.field.last_used_at]
+label = "Senast använt"
+description = "När en nyckel senast användes, i sekunder sedan 1970"
+
+[labels.sv.model.service_account.field.made_at]
+label = "Skapat"
+description = "När det skapades, i sekunder sedan 1970"
+
+[labels.sv.model.service_account.field.made_by]
+label = "Skapat av"
+description = "Vem som skapade det"
+
+[labels.sv.model.service_account.field.previous_groups]
+label = "Tidigare grupper"
+description = "Resultat av set_groups: grupperna det hade förut"
+
+[labels.sv.model.service_account.field.note]
+label = "Anteckning"
+description = "Indata till retire: en kort orsak till säkerhetsloggen, inga hemligheter"
+
+[labels.sv.model.service_account.field.revoked_keys]
+label = "Återkallade nycklar"
+description = "Resultat av retire: hur många nycklar som återkallades"
+
+[labels.sv.model.service_account.action.add]
+label = "Lägg till"
+description = "Skapa ett tjänstekonto. Ange: id, description, groups och eventuellt gränserna"
+
+[labels.sv.model.service_account.action.set_groups]
+label = "Ange grupper"
+description = "Ersätt grupperna. Ange: id och groups"
+
+[labels.sv.model.service_account.action.set_limits]
+label = "Ange gränser"
+description = "Ändra gränserna. Ange: id och någon av de tre"
+
+[labels.sv.model.service_account.action.disable]
+label = "Inaktivera"
+description = "Stoppa dess nycklar tills det aktiveras. Ange: id"
+
+[labels.sv.model.service_account.action.enable]
+label = "Aktivera"
+description = "Låt dess nycklar fungera igen. Ange: id"
+
+[labels.sv.model.service_account.action.retire]
+label = "Avveckla"
+description = "Inaktivera det för gott och återkalla varje nyckel. Ange: id och eventuellt note"
+
+[labels.sv.model.service_key]
+name = "Tjänstenyckel"
+plural = "Tjänstenycklar"
+description = "En nyckel till ett tjänstekonto: den upphör ett visst datum, högst två fungerar samtidigt och bara en hash sparas. Bara administratörer ändrar den; en agent kan bara föreslå en ändring"
+
+[labels.sv.model.service_key.field.account]
+label = "Konto"
+description = "Tjänstekontot som nyckeln tillhör"
+
+[labels.sv.model.service_key.field.label]
+label = "Etikett"
+description = "Vad nyckeln är till för, på en rad, inga hemligheter"
+
+[labels.sv.model.service_key.field.days]
+label = "Dagar"
+description = "Indata till issue och import: hur många dagar nyckeln gäller, 1 till 180"
+
+[labels.sv.model.service_key.field.contracts]
+label = "Kontrakt"
+description = "Kontrakten som nyckeln är begränsad till, avgränsade med kommatecken; tomt för en nyckel som anropar kommandon"
+
+[labels.sv.model.service_key.field.hash]
+label = "Nyckelns hash"
+description = "Indata till import: hashverktygets rad för den befintliga nyckeln, aldrig nyckeln själv"
+
+[labels.sv.model.service_key.field.unchecked]
+label = "Ej kontrollerad"
+description = "Indata till import: true för en ren hash som ingen har kontrollerat"
+
+[labels.sv.model.service_key.field.key]
+label = "Nyckel"
+description = "Resultat av issue: visas en gång för den som godkänner, sparas aldrig"
+
+[labels.sv.model.service_key.field.imported]
+label = "Importerad"
+description = "Om den importerades via sin hash"
+
+[labels.sv.model.service_key.field.status]
+label = "Status"
+description = "live (gäller), ended (utgången) eller revoked (återkallad)"
+
+[labels.sv.model.service_key.field.expires_at]
+label = "Upphör"
+description = "När den upphör, i sekunder sedan 1970"
+
+[labels.sv.model.service_key.field.days_left]
+label = "Dagar kvar"
+description = "Dagar tills den upphör"
+
+[labels.sv.model.service_key.field.expiring_soon]
+label = "Upphör snart"
+description = "Om den upphör inom 14 dagar"
+
+[labels.sv.model.service_key.field.last_used_at]
+label = "Senast använd"
+description = "När den senast användes, med fem minuters noggrannhet, i sekunder sedan 1970"
+
+[labels.sv.model.service_key.field.made_at]
+label = "Skapad"
+description = "När den skapades, i sekunder sedan 1970"
+
+[labels.sv.model.service_key.field.made_by]
+label = "Skapad av"
+description = "Vem som skapade den"
+
+[labels.sv.model.service_key.action.issue]
+label = "Utfärda"
+description = "Skapa en nyckel som upphör om days dagar, 1 till 180. Ange: account, days och eventuellt label och contracts. Svaret visar nyckeln en gång"
+
+[labels.sv.model.service_key.action.import]
+label = "Importera"
+description = "Ta över en befintlig nyckel via dess hash. Ange: account, hash, days och eventuellt label och contracts"
+
+[labels.sv.model.service_key.action.revoke]
+label = "Återkalla"
+description = "Avsluta en nyckel för gott. Ange: account och id"
+
+[labels.sv.model.plan]
+name = "Begäran om godkännande"
+plural = "Begäranden om godkännande"
+description = "En begäran från en agent som väntar på en person, eller som är avgjord: vem som föreslog vilket kommando på vilken post, när, och vad det blev av den. En person ser de begäranden som personen kan avgöra och de egna agenternas; en agent ser bara sina egna, med get"
+
+[labels.sv.model.plan.field.seen_version]
+label = "Visad version"
+description = "Indata till approve: versionen av posten som personen fick se (seen_version i svaret från get); om posten har ändrats sedan dess körs ingenting och begäran fortsätter att vänta"
+
+[labels.sv.model.plan.field.reason]
+label = "Skäl"
+description = "Indata till reject: varför, med högst 300 tecken, för agenten att läsa; hålls åtskilt från alla instruktioner"
+
+[labels.sv.model.plan.action.count]
+label = "Räkna"
+description = "Hur många begäranden som väntar på den som frågar (waiting), hur många av dem som kommer från de egna agenterna (mine_waiting) och om personen får avgöra några (can_decide). Endast en person"
+
+[labels.sv.model.plan.action.approve]
+label = "Godkänn"
+description = "Godkänn en väntande begäran: kommandot körs så som agenten föreslog det. Ange id och, från get, seen_version: om posten har ändrats sedan dess körs ingenting. Endast en person"
+
+[labels.sv.model.plan.action.reject]
+label = "Avvisa"
+description = "Avvisa en väntande begäran: ingenting körs och agenten får veta det. Ange id och gärna ett skäl (högst 300 tecken). Endast en person"
+
+[labels.sv.model.route_owner]
+name = "Ruttägare"
+plural = "Ruttägare"
+description = "Vem som svarar på en rutt som en uppströmstjänst kan svara på: instansen (local) eller uppströmstjänsten. Ett byte gäller från nästa anrop. Bara operatörer som själva har routes.operator får byta en rutt, och bara en person"
+
+[labels.sv.model.route_owner.field.owner]
+label = "Ägare"
+description = "local eller upstream. Indata till set: vem som svarar på rutten från nu"
+
+[labels.sv.model.route_owner.field.tree]
+label = "Rutträd"
+description = "Prefixet för rutträdet som rutten tillhör"
+
+[labels.sv.model.route_owner.field.kind]
+label = "Typ"
+description = "route, eller fallback för de sökvägar i trädet som ingen rutt äger"
+
+[labels.sv.model.route_owner.field.source]
+label = "Källa"
+description = "record när en operatör satte ägaren, start när det är ägaren som bygget deklarerade"
+
+[labels.sv.model.route_owner.field.start]
+label = "Startägare"
+description = "Ägaren som bygget deklarerade"
+
+[labels.sv.model.route_owner.field.relay_writes]
+label = "Vidarebefordrar skrivningar"
+description = "Om rutten vidarebefordrar en metod som inte är GET och HEAD när uppströmstjänsten äger den"
+
+[labels.sv.model.route_owner.field.writes]
+label = "Skriver"
+description = "Om rutten svarar på en metod som inte är GET och HEAD"
+
+[labels.sv.model.route_owner.field.breaker]
+label = "Brytare"
+description = "Brytaren för trädets uppströmstjänst så som servern senast rapporterade den: closed, open eller half_open, eller unknown före första anropet"
+
+[labels.sv.model.route_owner.field.breaker_since]
+label = "Brytare sedan"
+description = "När brytaren senast bytte tillstånd, i sekunder sedan 1970"
+
+[labels.sv.model.route_owner.field.changed_at]
+label = "Ändrad"
+description = "När en operatör senast satte ägaren, i sekunder sedan 1970"
+
+[labels.sv.model.route_owner.field.changed_by]
+label = "Ändrad av"
+description = "Vem som senast satte ägaren"
+
+[labels.sv.model.route_owner.field.previous]
+label = "Tidigare"
+description = "Resultat av set: ägaren före"
+
+[labels.sv.model.route_owner.action.set]
+label = "Sätt ägare"
+description = "Ange vem som svarar på en rutt från nästa anrop: ange id (ett rutt-id, eller TRÄD:fallback för de sökvägar i ett träd som ingen rutt äger) och owner (local eller upstream). Bara en person som har routes.operator får köra det"
+
+[labels.sv.model.route_owner.field.contract]
+label = "Kontrakt"
+description = "Resultat av status: ruttens kontrakt, name@major"
+
+[labels.sv.model.route_owner.field.path]
+label = "Sökväg"
+description = "Resultat av status: ruttens sökväg under prefixet för dess träd"
+
+[labels.sv.model.route_owner.field.methods]
+label = "Metoder"
+description = "Resultat av status: ruttens metoder, åtskilda med kommatecken"
+
+[labels.sv.model.route_owner.field.access]
+label = "Åtkomst"
+description = "Resultat av status: key när rutten kräver en tjänstenyckel, open när den inte kräver någon"
+
+[labels.sv.model.route_owner.field.group]
+label = "Grupp"
+description = "Resultat av status: gruppen ett konto behöver för rutten; tom för en öppen rutt"
+
+[labels.sv.model.route_owner.field.calls]
+label = "Anrop"
+description = "Resultat av status: anropen de senaste 28 dagarna (i dag och de 27 dagarna före), båda ägarna tillsammans"
+
+[labels.sv.model.route_owner.field.calls_local]
+label = "Anrop besvarade här"
+description = "Resultat av status: anropen de senaste 28 dagarna som instansen besvarade"
+
+[labels.sv.model.route_owner.field.calls_upstream]
+label = "Anrop besvarade av uppströmstjänsten"
+description = "Resultat av status: anropen de senaste 28 dagarna som uppströmstjänsten besvarade"
+
+[labels.sv.model.route_owner.field.idle]
+label = "Oanvänd"
+description = "Resultat av status: sant när rutten inte hade något anrop de senaste 28 dagarna"
+
+[labels.sv.model.route_owner.field.limit_per_day]
+label = "Gräns per dag"
+description = "Resultat av status: anropen en adress får göra till en öppen rutt per UTC-dag; tom när det inte finns någon gräns eller rutten inte är öppen"
+
+[labels.sv.model.route_owner.field.no_limit]
+label = "Ingen gräns"
+description = "Resultat av status: sant för en öppen rutt utan gräns per adress"
+
+[labels.sv.model.route_owner.field.caller]
+label = "Anropare"
+description = "Indata till status: en anropare att räkna (id för ett tjänstekonto, eller unknown:XXXXXXXX för en okänd nyckel så som loggen visar den). Resultat: samma"
+
+[labels.sv.model.route_owner.field.caller_calls]
+label = "Anroparens anrop"
+description = "Resultat av status när caller anges: den anroparens anrop de senaste 28 dagarna"
+
+[labels.sv.model.route_owner.action.status]
+label = "Status"
+description = "Bara läsning: varje rutt i modulernas rutträd med sin ägare, sina anrop de senaste 28 dagarna per ägare (instansen eller uppströmstjänsten) och om en öppen rutt saknar gräns per adress. Med id för en rutt, med caller för en anropares anrop. En rutt utan anrop på 28 dagar är idle"

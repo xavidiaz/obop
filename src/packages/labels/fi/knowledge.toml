@@ -1,0 +1,83 @@
+[labels.fi.module]
+name = "Tietopankki"
+description = "Wiki: artikkelit, jotka järjestyvät puuksi yläartikkelin mukaan, sekä tila (luonnos, julkaistu, arkistoitu), näkyvyys ja avainsanat. Näkyvyys on vain merkintä, jota käyttöliittymän ja ihmisten pitää noudattaa: alustalla ei ole vielä rivikohtaisia oikeuksia, joten kaikki Tietopankki-ryhmien jäsenet voivat lukea kaikki artikkelit."
+summary = "Wiki: puuksi järjestetyt artikkelit luonnoksesta julkaistuun ja arkistoituun sekä näkyvyys ja avainsanat."
+
+[labels.fi.model.knowledge_article]
+name = "Artikkeli"
+plural = "Artikkelit"
+description = "Tietopankin artikkeli"
+
+[labels.fi.model.knowledge_article.field.title]
+label = "Otsikko"
+description = "Artikkelin otsikko"
+
+[labels.fi.model.knowledge_article.field.parent_id]
+label = "Yläartikkeli"
+description = "Artikkeli, jonka alla tämä on; tyhjä, jos artikkeli on ylimmällä tasolla"
+
+[labels.fi.model.knowledge_article.field.body]
+label = "Sisältö"
+description = "Artikkelin sisältö (Markdown)"
+
+[labels.fi.model.knowledge_article.field.visibility]
+label = "Näkyvyys"
+description = "Kenelle artikkeli on tarkoitettu: yksityinen, työtila, julkinen"
+
+[labels.fi.model.knowledge_article.field.visibility.options]
+private = "Yksityinen"
+workspace = "Työtila"
+public = "Julkinen"
+
+[labels.fi.model.knowledge_article.field.tags]
+label = "Avainsanat"
+description = "Pilkuilla erotetut avainsanat, esimerkiksi perehdytys,henkilöstö"
+
+[labels.fi.model.knowledge_article.field.author_name]
+label = "Kirjoittaja"
+description = "Artikkelin kirjoittajan nimi"
+
+[labels.fi.model.knowledge_article.field.sequence]
+label = "Järjestys"
+description = "Järjestys saman tason artikkelien joukossa, pienin ensin"
+
+[labels.fi.model.knowledge_article.field.published_on]
+label = "Julkaistu"
+description = "Päivä, jona artikkeli julkaistiin (VVVV-KK-PP)"
+
+[labels.fi.model.knowledge_article.field.state]
+label = "Tila"
+description = "Artikkelin tila: luonnos, julkaistu, arkistoitu"
+
+[labels.fi.model.knowledge_article.field.state.options]
+draft = "Luonnos"
+published = "Julkaistu"
+archived = "Arkistoitu"
+
+[labels.fi.model.knowledge_article.action.publish]
+label = "Julkaise"
+description = "Julkaise artikkeli (vain pääkäyttäjä)"
+done = "Artikkeli on julkaistu"
+
+[labels.fi.model.knowledge_article.action.unpublish]
+label = "Peruuta julkaisu"
+description = "Palauta artikkeli luonnokseksi"
+done = "Artikkeli on taas luonnos"
+
+[labels.fi.model.knowledge_article.action.archive]
+label = "Arkistoi"
+description = "Arkistoi vanhentunut artikkeli"
+confirm = "Arkistoidaanko tämä artikkeli? Mikään toiminto ei palauta sitä."
+done = "Artikkeli on arkistoitu"
+
+[labels.fi.model.knowledge_article.section.article]
+label = "Artikkeli"
+
+[labels.fi.model.knowledge_article.section.details]
+label = "Tiedot"
+
+[labels.fi.model.knowledge_article.filter.published]
+label = "Julkaistut"
+
+[labels.fi.model.knowledge_article.filter.drafts]
+label = "Luonnokset"

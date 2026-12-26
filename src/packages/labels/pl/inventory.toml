@@ -1,0 +1,182 @@
+[labels.pl.module]
+name = "Magazyn"
+description = "Magazyny, lokalizacje, stany i ruchy magazynowe. Zrealizowanie ruchu zdejmuje ilość ze stanu w lokalizacji źródłowej i dodaje ją w docelowej, w jednym kroku; brakujący stan jest tworzony. Na produkt, lokalizację i partię przypada jeden stan; ilości ujemne są dozwolone. Ilość zmieniają tylko ruchy; zrealizowanych i anulowanych nie można zmienić. Produkt i lokalizacja stanu są stałe."
+summary = "Magazyny, lokalizacje, stany i ruchy magazynowe."
+
+[labels.pl.model.inventory_warehouse]
+name = "Magazyn"
+plural = "Magazyny"
+description = "Budynek lub miejsce, w którym przechowywane są towary"
+
+[labels.pl.model.inventory_warehouse.field.name]
+label = "Nazwa"
+description = "Nazwa magazynu"
+
+[labels.pl.model.inventory_warehouse.field.code]
+label = "Kod"
+description = "Krótki kod drukowany na dokumentach, na przykład WH1"
+
+[labels.pl.model.inventory_warehouse.field.address]
+label = "Adres"
+description = "Adres pocztowy obiektu"
+
+[labels.pl.model.inventory_warehouse.field.active]
+label = "Aktywny"
+description = "Czy magazyn jest używany"
+
+[labels.pl.model.inventory_location]
+name = "Lokalizacja"
+plural = "Lokalizacje"
+description = "Miejsce wewnątrz magazynu, w którym mogą znajdować się towary"
+
+[labels.pl.model.inventory_location.field.name]
+label = "Nazwa"
+description = "Nazwa lokalizacji, na przykład Regał A3"
+
+[labels.pl.model.inventory_location.field.warehouse_id]
+label = "Magazyn"
+description = "Magazyn, do którego należy lokalizacja"
+
+[labels.pl.model.inventory_location.field.kind]
+label = "Rodzaj"
+description = "Do czego służy lokalizacja: wewnętrzna, przyjęcia, wysyłka, tranzyt, straty"
+
+[labels.pl.model.inventory_location.field.kind.options]
+internal = "Wewnętrzna"
+receiving = "Przyjęcia"
+shipping = "Wysyłka"
+transit = "Tranzyt"
+scrap = "Straty"
+
+[labels.pl.model.inventory_location.field.active]
+label = "Aktywna"
+description = "Czy lokalizacja jest używana"
+
+[labels.pl.model.inventory_item]
+name = "Stan magazynowy"
+plural = "Stany magazynowe"
+description = "Ilość jednego produktu przechowywana w jednej lokalizacji"
+
+[labels.pl.model.inventory_item.guard]
+message = "Produkt, lokalizacja i partia stanu magazynowego są stałe. Przesuń towar, aby zmienić jego miejsce."
+
+[labels.pl.model.inventory_item.field.product_id]
+label = "Produkt"
+description = "Przechowywany produkt; na produkt, lokalizację i partię przypada jeden stan"
+
+[labels.pl.model.inventory_item.field.location_id]
+label = "Lokalizacja"
+description = "Gdzie jest przechowywany"
+
+[labels.pl.model.inventory_item.field.quantity]
+label = "Na stanie"
+description = "Liczba sztuk na stanie; zmieniają ją tylko zrealizowane ruchy magazynowe"
+
+[labels.pl.model.inventory_item.field.reorder_level]
+label = "Stan minimalny"
+description = "Ilość, przy której lub poniżej której należy uzupełnić zapas produktu"
+
+[labels.pl.model.inventory_item.field.lot]
+label = "Partia"
+description = "Numer partii, jeśli partie są śledzone"
+
+[labels.pl.model.inventory_move]
+name = "Ruch magazynowy"
+plural = "Ruchy magazynowe"
+description = "Przemieszczenie produktu między lokalizacjami albo do firmy lub z firmy"
+
+[labels.pl.model.inventory_move.guard]
+message = "Zrealizowanego lub anulowanego ruchu nie można zmienić. Utwórz nowy ruch, aby skorygować stan."
+
+[labels.pl.model.inventory_move.field.reference]
+label = "Numer"
+description = "Numer ruchu, np. MV-00042, nadawany przy utworzeniu ruchu"
+
+[labels.pl.model.inventory_move.field.product_id]
+label = "Produkt"
+description = "Przemieszczany produkt"
+
+[labels.pl.model.inventory_move.field.from_location_id]
+label = "Lokalizacja źródłowa"
+description = "Skąd towar wychodzi; puste przy przyjęciu od dostawcy"
+
+[labels.pl.model.inventory_move.field.to_location_id]
+label = "Lokalizacja docelowa"
+description = "Dokąd towar trafia; puste przy wydaniu do klienta lub spisaniu na straty"
+
+[labels.pl.model.inventory_move.field.quantity]
+label = "Ilość"
+description = "Liczba przemieszczonych sztuk"
+
+[labels.pl.model.inventory_move.field.scheduled_on]
+label = "Data planowana"
+description = "Data, na którą zaplanowano ruch (RRRR-MM-DD)"
+
+[labels.pl.model.inventory_move.field.state]
+label = "Status"
+description = "Status ruchu: wersja robocza, zrealizowany, anulowany"
+
+[labels.pl.model.inventory_move.field.state.options]
+draft = "Wersja robocza"
+done = "Zrealizowany"
+cancelled = "Anulowany"
+
+[labels.pl.model.inventory_move.action.validate]
+label = "Zrealizuj"
+description = "Potwierdza, że towar faktycznie został przemieszczony: ilość schodzi ze stanu źródłowego i trafia na docelowy (tylko kierownicy magazynu); zrealizowanego ruchu nie można cofnąć"
+confirm = "Zrealizować ten ruch? Stan zmieni się od razu, a zrealizowanego ruchu nie można cofnąć."
+done = "Stan zaktualizowany"
+
+[labels.pl.model.inventory_move.action.cancel]
+label = "Anuluj"
+description = "Anuluje roboczy ruch"
+confirm = "Anulować ten ruch?"
+done = "Ruch anulowany"
+
+[labels.pl.model.inventory_item.field.below_reorder]
+description = "Czy stan wymaga uwagi: ilość jest ujemna albo nie przekracza stanu minimalnego"
+label = "Niski stan"
+
+[labels.pl.model.inventory_move.field.kind]
+label = "Rodzaj"
+description = "Czym jest ruch: przyjęcie od dostawcy, wydanie do klienta, przesunięcie wewnętrzne, strata, korekta po inwentaryzacji lub produkcja (zużyte komponenty i wytworzone produkty)"
+
+[labels.pl.model.inventory_move.field.kind.options]
+receipt = "Przyjęcie"
+delivery = "Wydanie"
+internal = "Przesunięcie wewnętrzne"
+scrap = "Strata"
+adjustment = "Inwentaryzacja"
+production = "Produkcja"
+
+[labels.pl.model.inventory_move.field.origin]
+label = "Dokument źródłowy"
+description = "Dokument, z którego pochodzi ruch, na przykład numer zamówienia zakupu, taki jak PO-00042, lub zlecenie produkcyjne"
+
+[labels.pl.model.inventory_move.field.lot]
+label = "Partia"
+description = "Przemieszczana partia, gdy produkt jest śledzony partiami; zrealizowanie zmienia stan tej partii (tworzony, gdy go brak)"
+
+[labels.pl.model.inventory_item.filter.low_stock]
+label = "Niski stan"
+
+[labels.pl.model.inventory_item.filter.in_stock]
+label = "Na stanie"
+
+[labels.pl.model.inventory_move.filter.to_do]
+label = "Do zrealizowania"
+
+[labels.pl.model.inventory_move.filter.receipts]
+label = "Przyjęcia"
+
+[labels.pl.model.inventory_move.filter.deliveries]
+label = "Wydania"
+
+[labels.pl.model.inventory_move.filter.stock_counts]
+label = "Inwentaryzacje"
+
+[labels.pl.model.inventory_move.filter.scrap]
+label = "Straty"
+
+[labels.pl.model.inventory_move.filter.late]
+label = "Opóźnione"

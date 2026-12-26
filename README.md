@@ -1,16 +1,39 @@
-# obop: one business, one platform
+# obop: open-source ERP and business platform in Rust
 
-An open-source operating system for businesses: accounting, invoicing, sales, CRM, stock and, later, manufacturing, HR, projects, POS, e-commerce and more, as modules on one shared data model. Odoo is the functional reference; obop is a clean-room re-implementation of its concepts, built in Rust with a Vite+ frontend.
+[![CI](https://github.com/SpaceCorps/obop/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/obop/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+![Status: early code](https://img.shields.io/badge/status-early%20code-orange)
+
+[Website](https://obop.dev) · [Documentation](https://obop.dev/docs/) · [Status](#status) · [Build from source](#build-from-source) · [Operator guide](docs/DEPLOY.md) · [All documents](#all-documents)
+
+**One business, one platform.** obop is an open-source operating system for businesses: accounting, invoicing, sales, CRM, stock and, later, manufacturing, HR, projects, POS, e-commerce and more, as modules on one shared data model. Odoo is the functional reference; obop is a clean-room re-implementation of its concepts, built in Rust with a Vite+ frontend.
 
 - **Completely free software.** Apache-2.0, self-hostable, no paid tier, no enterprise layer, no per-user fee. The one planned paid thing is a hosting service run by SpaceCorps, which restricts nothing in the software (OR-22; planned, not offered or charged yet).
 - **Agentic first, CLI for everything.** Every capability is a typed command in the `obop` CLI, the REST API and MCP. The web UI is a client of the same commands.
 - **One binary plus PostgreSQL.** Rust backend, React on Vite+, no Node on your server.
 
+<img src="src/web/apps/site/public/pictures/assistant/chat.en.png" alt="The obop AI assistant answers a question about open leads and proposes a new lead that waits for approval" width="480">
+
 ## Status
 
-**Early code.** Research and product definition were completed on 2026-10-01 and are Draft 0.1 documents (most decisions are still Proposed). A first working core now exists in this repository: the `obop` binary (server, generated CLI, REST and MCP on one command catalogue), a registry-driven backoffice on Vite+, storage on SQLite locally and PostgreSQL for deployments, an installable package system, and a few modules (base, product, CRM, sales, invoicing). Accounting with tax, German e-invoicing, stock and most of the Odoo-class suite exist only as specifications and as small declarative sample packages (`packages/`), not as the finished modules. To run what exists, see [docs/DEPLOY.md](docs/DEPLOY.md) and [docs/HANDOFF.md](docs/HANDOFF.md).
+**Early code.** Research and product definition were completed on 2026-10-01 and are Draft 0.1 documents (most decisions are still Proposed). A first working core now exists in this repository: the `obop` binary (server, generated CLI, REST and MCP on one command catalogue), a registry-driven backoffice on Vite+, storage on SQLite locally and PostgreSQL for deployments, an installable package system, and a few modules (base, product, CRM, sales, invoicing). Accounting with tax, German e-invoicing, stock and most of the Odoo-class suite exist only as specifications and as small declarative sample packages ([src/packages/](src/packages/)), not as the finished modules. To run what exists, see [docs/DEPLOY.md](docs/DEPLOY.md) and [docs/HANDOFF.md](docs/HANDOFF.md).
 
 The repository `SpaceCorps/obop` is public (since 2026-10-26). "obop" is a working name pending trademark clearance. The project is self-funded; the team is the owner plus AI agents. Whether that is enough to deliver on schedule is a named risk, not an assumption.
+
+## Build from source
+
+The [source workspace](src/) contains the [Rust crates](src/crates/), [web and mobile apps](src/web/apps/), [shared UI and client packages](src/web/packages/) and [native build example](src/examples/native-build/).
+
+Run Cargo and Vite+ from `src/`. To check the linked modules and build the backoffice, start at the repository root.
+
+```sh
+cd src
+cargo run --locked -- modules check
+vp install --frozen-lockfile
+(cd web/apps/backoffice && vp build)
+```
+
+Run `docker build -t obop:local .` or `docker compose up` from the repository root. See the [operator guide](docs/DEPLOY.md) for deployment settings.
 
 ## What makes it different
 

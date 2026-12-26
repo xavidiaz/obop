@@ -1,0 +1,27 @@
+[labels.de.module]
+name = "Produkte"
+summary = "Produkte und Dienstleistungen mit Preisen und Kosten, gemeinsam genutzt von Verkauf, Rechnungsstellung und Lager."
+
+[labels.de.model.product]
+name = "Produkt"
+description = "Eine Ware oder Dienstleistung, die das Unternehmen verkauft"
+
+[labels.de.model.product.field.name]
+label = "Name"
+description = "Produktname"
+
+[labels.de.model.product.field.sku]
+label = "Artikelnummer"
+description = "Artikelnummer (SKU); keine zwei Produkte haben dieselbe"
+
+[labels.de.model.product.field.list_price_minor]
+label = "Verkaufspreis"
+description = "Verkaufspreis (Listenpreis) in der kleinsten Währungseinheit"
+
+[labels.de.model.product.field.cost_minor]
+label = "Stückkosten"
+description = "Stückkosten in der kleinsten Währungseinheit"
+
+[labels.de.model.product.field.image]
+label = "Bild"
+description = "Bild des Produkts (PNG, JPEG, WebP oder GIF, bis 5 MiB)"

@@ -1,0 +1,90 @@
+[labels.de.module]
+name = "Verkauf"
+summary = "Angebote und Verkaufsaufträge für Ihre Kunden."
+
+[labels.de.model.sale_order]
+name = "Angebot/Auftrag"
+description = "Ein Angebot oder bestätigter Auftrag für einen Kunden"
+
+[labels.de.model.sale_order.guard]
+message = "Ein bestätigter Auftrag kann nicht geändert werden. Stornieren Sie ihn, um ihn zu korrigieren."
+
+[labels.de.model.sale_order.field.party_id]
+label = "Kunde"
+description = "Der Kunde des Angebots oder Auftrags"
+
+[labels.de.model.sale_order.field.lead_id]
+label = "Lead"
+description = "Der CRM-Lead, für den das Angebot erstellt wurde; sein Kunde, wenn keiner angegeben ist"
+
+[labels.de.model.sale_order.field.state]
+label = "Status"
+description = "Lebenszyklus: Entwurf, bestätigt oder storniert"
+
+[labels.de.model.sale_order.field.state.options]
+draft = "Angebot"
+confirmed = "Auftrag"
+cancelled = "Storniert"
+
+[labels.de.model.sale_order.field.total_minor]
+label = "Gesamt"
+description = "Auftragssumme in der kleinsten Währungseinheit, die Summe der Positionen"
+
+[labels.de.model.sale_order.field.currency]
+label = "Währung"
+description = "Währungscode nach ISO 4217"
+
+[labels.de.model.sale_order.action.confirm]
+label = "Bestätigen"
+description = "Einen Auftragsentwurf bestätigen"
+done = "Auftrag bestätigt; ein Rechnungsentwurf liegt bereit"
+
+[labels.de.model.sale_order.action.cancel]
+label = "Stornieren"
+description = "Einen Auftrag stornieren"
+confirm = "Diesen Auftrag stornieren? Sein Rechnungsentwurf wird mit verworfen."
+done = "Auftrag storniert"
+
+[labels.de.model.sale_order.action.reset_to_draft]
+label = "Auf Entwurf zurücksetzen"
+description = "Einen stornierten Auftrag wieder auf Entwurf setzen"
+
+[labels.de.model.sale_order.field.number]
+label = "Nummer"
+description = "Auftragsnummer wie SO-00042, wird beim Anlegen des Auftrags vergeben"
+
+[labels.de.model.sale_order.field.quote_date]
+label = "Angebotsdatum"
+description = "Datum des Angebots (JJJJ-MM-TT), es wird darauf gedruckt; ohne Angabe heute"
+
+[labels.de.model.sale_order.field.confirmed_on]
+label = "Bestätigt am"
+description = "Datum, an dem der Auftrag bestätigt wurde (JJJJ-MM-TT), auf der Auftragsbestätigung gedruckt"
+
+[labels.de.model.sale_order_line]
+name = "Auftragsposition"
+description = "Ein Produkt oder eine Dienstleistung in einem Verkaufsauftrag"
+
+[labels.de.model.sale_order_line.field.order_id]
+label = "Auftrag"
+description = "Der Verkaufsauftrag, zu dem die Position gehört"
+
+[labels.de.model.sale_order_line.field.product_id]
+label = "Produkt"
+description = "Das verkaufte Produkt"
+
+[labels.de.model.sale_order_line.field.description]
+label = "Beschreibung"
+description = "Was verkauft wird, so wie es auf der Rechnung erscheint"
+
+[labels.de.model.sale_order_line.field.quantity]
+label = "Menge"
+description = "Verkaufte Menge"
+
+[labels.de.model.sale_order_line.field.unit_price_minor]
+label = "Einzelpreis"
+description = "Preis einer Einheit in der kleinsten Währungseinheit"
+
+[labels.de.model.sale_order_line.field.amount_minor]
+label = "Betrag"
+description = "Positionsbetrag in der kleinsten Währungseinheit: Menge mal Einzelpreis"

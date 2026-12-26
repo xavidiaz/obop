@@ -1,0 +1,69 @@
+[labels.pl.module]
+name = "CRM"
+summary = "Leady i szanse sprzedaży w lejku, od pierwszego kontaktu do wygranej lub przegranej."
+
+[labels.pl.model.lead]
+name = "Lead"
+plural = "Leady"
+description = "Potencjalna transakcja z kontrahentem"
+
+[labels.pl.model.lead.field.title]
+label = "Tytuł"
+description = "Krótki opis szansy sprzedaży"
+
+[labels.pl.model.lead.field.contact_name]
+label = "Osoba kontaktowa"
+description = "Imię i nazwisko osoby kontaktowej"
+
+[labels.pl.model.lead.field.contact_email]
+label = "E-mail kontaktowy"
+description = "Adres e-mail osoby kontaktowej"
+
+[labels.pl.model.lead.field.expected_revenue_minor]
+label = "Oczekiwany przychód"
+description = "Oczekiwany przychód w najmniejszych jednostkach waluty (np. groszach)"
+
+[labels.pl.model.lead.field.party_id]
+label = "Klient"
+description = "Klient: kontrahent, dla którego tworzy się ofertę z leada"
+
+[labels.pl.model.lead.field.expected_close]
+label = "Planowane zamknięcie"
+description = "Dzień, w którym transakcja ma zostać zamknięta (RRRR-MM-DD)"
+
+[labels.pl.model.lead.field.lost_reason]
+label = "Powód przegranej"
+description = "Dlaczego szansa sprzedaży została przegrana"
+
+[labels.pl.model.lead.field.stage]
+label = "Etap"
+description = "Etap lejka sprzedaży: nowy, zakwalifikowany, wygrany lub przegrany"
+
+[labels.pl.model.lead.field.stage.options]
+new = "Nowy"
+qualified = "Zakwalifikowany"
+won = "Wygrany"
+lost = "Przegrany"
+
+[labels.pl.model.lead.action.qualify]
+label = "Zakwalifikuj"
+description = "Przenosi nowy lead do etapu „Zakwalifikowany”"
+done = "Lead zakwalifikowany"
+
+[labels.pl.model.lead.action.mark_won]
+label = "Oznacz jako wygrany"
+description = "Przenosi lead do etapu „Wygrany”"
+done = "Oznaczono jako wygrany"
+
+[labels.pl.model.lead.action.mark_lost]
+label = "Oznacz jako przegrany"
+description = "Przenosi lead do etapu „Przegrany”"
+confirm = "Oznaczyć ten lead jako przegrany?"
+done = "Oznaczono jako przegrany"
+
+[labels.pl.model.lead.action.reopen]
+label = "Otwórz ponownie"
+description = "Przenosi lead z powrotem do etapu „Nowy”"
+
+[labels.pl.model.lead.section.why_it_was_lost]
+label = "Dlaczego przegrano"

@@ -1,0 +1,122 @@
+[labels.es.module]
+name = "Gastos"
+description = "Gastos de empleados con un flujo de borrador, presentado, aprobado y pagado. Pagar es un permiso aparte. Aprobar, rechazar y pagar requieren la aprobación de una persona; los agentes solo lo proponen. Admite foto o escaneo del justificante. Aprobado, pagado o rechazado, un gasto queda bloqueado. El número es de una serie anual; cada empleado ve solo sus gastos; responsables y finanzas, todos."
+summary = "Gastos de empleados con un flujo de borrador, presentado, aprobado y pagado."
+
+[labels.es.model.expenses_expense]
+name = "Gasto"
+plural = "Gastos"
+description = "Un importe que un empleado gastó por la empresa y quiere que se le reembolse"
+
+[labels.es.model.expenses_expense.guard]
+message = "Un gasto aprobado, pagado o rechazado no se puede modificar, salvo su justificante y los datos del pago."
+
+[labels.es.model.expenses_expense.field.description]
+label = "Descripción"
+description = "En qué se gastó el dinero"
+
+[labels.es.model.expenses_expense.field.employee]
+label = "Empleado"
+description = "Nombre de usuario de la persona que pide el reembolso; quien crea el gasto, salvo que se indique otra"
+
+[labels.es.model.expenses_expense.field.submitted_by]
+label = "Presentado por"
+description = "Nombre de usuario de quien presentó el gasto, registrado por la acción Presentar; esa persona tampoco puede aprobarlo, salvo que se permita la autoaprobación"
+
+[labels.es.model.expenses_expense.field.spent_on]
+label = "Fecha del gasto"
+description = "Fecha de la compra (AAAA-MM-DD)"
+
+[labels.es.model.expenses_expense.field.category]
+label = "Categoría"
+description = "Categoría del gasto: viajes, comidas, alojamiento, material, software, otro"
+
+[labels.es.model.expenses_expense.field.category.options]
+travel = "Viajes"
+meals = "Comidas"
+lodging = "Alojamiento"
+supplies = "Material"
+software = "Software"
+other = "Otro"
+
+[labels.es.model.expenses_expense.field.amount]
+label = "Importe"
+description = "Importe que se debe al empleado (en la unidad mínima de la moneda, por ejemplo céntimos)"
+
+[labels.es.model.expenses_expense.field.currency]
+label = "Moneda"
+description = "Código de moneda ISO 4217, por ejemplo EUR"
+
+[labels.es.model.expenses_expense.field.receipt_note]
+label = "Nota del justificante"
+description = "Dónde se guarda el justificante y qué muestra"
+
+[labels.es.model.expenses_expense.field.paid_on]
+label = "Fecha de pago"
+description = "Fecha en que se reembolsó al empleado (AAAA-MM-DD)"
+
+[labels.es.model.expenses_expense.field.payment_reference]
+label = "Referencia de pago"
+description = "Referencia de la transferencia bancaria del reembolso"
+
+[labels.es.model.expenses_expense.field.state]
+label = "Estado"
+description = "Estado del gasto: borrador, presentado, aprobado, pagado, rechazado"
+
+[labels.es.model.expenses_expense.field.state.options]
+draft = "Borrador"
+submitted = "Presentado"
+approved = "Aprobado"
+paid = "Pagado"
+refused = "Rechazado"
+
+[labels.es.model.expenses_expense.action.submit]
+label = "Presentar"
+description = "Presentar el gasto para su aprobación"
+done = "Presentado para su aprobación"
+
+[labels.es.model.expenses_expense.action.approve]
+label = "Aprobar"
+description = "Aprobar un gasto presentado (solo responsables)"
+done = "Gasto aprobado"
+
+[labels.es.model.expenses_expense.action.pay]
+label = "Pagar"
+description = "Registrar el reembolso como pagado (solo finanzas); la fecha de pago es hoy si no se indica otra"
+confirm = "¿Registrar este gasto como pagado?"
+done = "Gasto marcado como pagado"
+
+[labels.es.model.expenses_expense.action.refuse]
+label = "Rechazar"
+description = "Rechazar un gasto presentado (solo responsables)"
+confirm = "¿Rechazar este gasto? Un gasto rechazado ya no se puede modificar."
+done = "Gasto rechazado"
+
+[labels.es.model.expenses_expense.field.number]
+label = "Número"
+description = "Número de gasto, como EXP-2026-0042; se asigna al crear el gasto y la serie empieza de nuevo cada año"
+
+[labels.es.model.expenses_expense.field.receipt]
+description = "Foto o escaneo del justificante (PDF o imagen); solo lo descarga quien puede leer el gasto"
+label = "Justificante"
+
+[labels.es.model.expenses_expense.section.expense]
+label = "Gasto"
+
+[labels.es.model.expenses_expense.section.notes]
+label = "Notas"
+
+[labels.es.model.expenses_expense.section.claimed_by]
+label = "Solicitante"
+
+[labels.es.model.expenses_expense.section.payment]
+label = "Pago"
+
+[labels.es.model.expenses_expense.filter.my_claims]
+label = "Mis gastos"
+
+[labels.es.model.expenses_expense.filter.to_approve]
+label = "Por aprobar"
+
+[labels.es.model.expenses_expense.filter.to_pay]
+label = "Por pagar"

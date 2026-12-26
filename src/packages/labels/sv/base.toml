@@ -1,0 +1,37 @@
+[labels.sv.module]
+name = "Kontakter"
+summary = "Kontakter och företag: de personer och organisationer verksamheten har att göra med."
+
+[labels.sv.model.party]
+name = "Kontakt"
+plural = "Kontakter"
+description = "En person eller organisation som företaget har affärer med"
+
+[labels.sv.model.party.field.name]
+label = "Namn"
+description = "Visningsnamn"
+
+[labels.sv.model.party.field.email]
+label = "E-post"
+description = "E-postadress till arbetet"
+
+[labels.sv.model.party.field.tax_id]
+label = "Skatte-ID"
+description = "Skatteregistreringsnummer (TIN) för en fysisk person"
+
+[labels.sv.model.party.field.notes]
+label = "Anteckningar"
+description = "Interna anteckningar i fritext"
+
+[labels.sv.model.party.action.erase]
+label = "Radera"
+description = "Anonymisera kontakten (posten finns kvar) och registrera raderingen"
+confirm = "Radera kontaktens personuppgifter? Det går inte att ångra."
+done = "Personuppgifterna raderade"
+
+[labels.sv.model.party.field.photo]
+label = "Foto"
+description = "Foto eller logotyp för kontakten (PNG, JPEG, WebP eller GIF, upp till 2 MiB)"
+
+[labels.sv.model.party.filter.not_erased]
+label = "Ej anonymiserade"

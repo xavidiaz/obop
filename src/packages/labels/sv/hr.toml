@@ -1,0 +1,265 @@
+[labels.sv.module]
+name = "Personal"
+description = "Anställda, avdelningar och ledighetsansökningar. Personuppgifter klassas strikt: lön, bankkonto och personnummer syns bara för HR-ansvariga, och uppgifter om hälsa och facklig tillhörighet bara för den särskilda läsargruppen. En anställd ser och lämnar bara in sina egna ledighetsansökningar; hr.manager ser alla."
+summary = "Anställda, avdelningar och ledighetsansökningar, där lön- och hälsouppgifter är begränsade till rätt grupper."
+
+[labels.sv.model.hr_department]
+name = "Avdelning"
+plural = "Avdelningar"
+description = "Ett team eller en avdelning i företaget"
+
+[labels.sv.model.hr_department.field.name]
+label = "Namn"
+description = "Avdelningens namn"
+
+[labels.sv.model.hr_department.field.head]
+label = "Avdelningschef (namn som text)"
+description = "Avdelningschefens namn som fritext, från tiden innan chefen kunde väljas bland de anställda; lämna tomt när Avdelningschef är vald"
+
+[labels.sv.model.hr_department.field.cost_centre]
+label = "Kostnadsställe"
+description = "Kod för kostnadsstället som ekonomiavdelningen använder"
+
+[labels.sv.model.hr_employee]
+name = "Anställd"
+plural = "Anställda"
+description = "En person som är anställd av företaget"
+
+[labels.sv.model.hr_employee.field.name]
+label = "Namn"
+description = "Fullständigt namn"
+
+[labels.sv.model.hr_employee.field.job_title]
+label = "Befattning"
+description = "Befattning"
+
+[labels.sv.model.hr_employee.field.work_email]
+label = "E-post (arbete)"
+description = "E-postadress till arbetet"
+
+[labels.sv.model.hr_employee.field.work_phone]
+label = "Telefon (arbete)"
+description = "Telefonnummer till arbetet"
+
+[labels.sv.model.hr_employee.field.department_id]
+label = "Avdelning"
+description = "Avdelningen som personen tillhör"
+
+[labels.sv.model.hr_employee.field.reports_to_id]
+label = "Närmaste chef"
+description = "Personens närmaste chef"
+
+[labels.sv.model.hr_employee.field.hired_on]
+label = "Anställningsdatum"
+description = "Första anställningsdagen (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.hr_employee.field.contract_type]
+label = "Anställningsform"
+description = "Typ av anställningsavtal: tillsvidare, visstid, konsult, praktikant"
+
+[labels.sv.model.hr_employee.field.contract_type.options]
+permanent = "Tillsvidareanställning"
+fixed_term = "Visstidsanställning"
+contractor = "Konsult"
+intern = "Praktikant"
+
+[labels.sv.model.hr_employee.field.private_email]
+label = "Privat e-post"
+description = "Privat e-postadress"
+
+[labels.sv.model.hr_employee.field.private_phone]
+label = "Privat telefon"
+description = "Privat telefonnummer"
+
+[labels.sv.model.hr_employee.field.home_address]
+label = "Hemadress"
+description = "Privat hemadress"
+
+[labels.sv.model.hr_employee.field.birth_date]
+label = "Födelsedatum"
+description = "Födelsedatum (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.hr_employee.field.national_id]
+label = "Personnummer"
+description = "Personnummer eller annat nationellt id-nummer"
+
+[labels.sv.model.hr_employee.field.emergency_contact]
+label = "Kontakt vid nödfall"
+description = "Namn och telefonnummer till den person som ska kontaktas i en nödsituation"
+
+[labels.sv.model.hr_employee.field.salary]
+label = "Lön"
+description = "Årslön före skatt (valutans minsta enhet, till exempel öre)"
+
+[labels.sv.model.hr_employee.field.bank_iban]
+label = "Bankkonto (IBAN)"
+description = "Bankkontot som lönen betalas ut till"
+
+[labels.sv.model.hr_employee.field.union_member]
+label = "Fackmedlem"
+description = "Om personen är medlem i ett fackförbund"
+
+[labels.sv.model.hr_employee.field.work_permit_expiry]
+label = "Arbetstillstånd giltigt till"
+description = "Datum då arbetstillståndet går ut, för utländska medborgare (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.hr_employee.field.health_note]
+label = "Hälsoanteckning"
+description = "Hälsotillstånd eller funktionsnedsättning som är relevant på arbetsplatsen"
+
+[labels.sv.model.hr_employee.field.state]
+label = "Status"
+description = "Anställningsstatus: introduktion, aktiv, avslutad"
+
+[labels.sv.model.hr_employee.field.state.options]
+onboarding = "Introduktion"
+active = "Aktiv"
+offboarded = "Avslutad"
+
+[labels.sv.model.hr_employee.action.activate]
+label = "Aktivera"
+description = "Slutför introduktionen och markera den anställda som aktiv"
+done = "Den anställda är nu aktiv"
+
+[labels.sv.model.hr_employee.action.offboard]
+label = "Avsluta anställning"
+description = "Avsluta anställningen; ändra det bara efter beslut av HR"
+confirm = "Avsluta den här anställningen? Posten och dess uppgifter finns kvar, och det går inte att ångra."
+done = "Anställningen avslutad"
+
+[labels.sv.model.hr_leave_request]
+name = "Ledighetsansökan"
+plural = "Ledighet"
+description = "En ansökan om ledighet"
+
+[labels.sv.model.hr_leave_request.field.employee_id]
+label = "Anställd"
+description = "Den anställda som ansöker om ledighet"
+
+[labels.sv.model.hr_leave_request.field.leave_kind]
+label = "Ledighetstyp"
+description = "Typ av ledighet: betald, obetald, föräldraledighet, studieledighet, övrigt"
+
+[labels.sv.model.hr_leave_request.field.leave_kind.options]
+paid = "Betald"
+unpaid = "Obetald"
+parental = "Föräldraledighet"
+study = "Studieledighet"
+other = "Övrigt"
+
+[labels.sv.model.hr_leave_request.field.start_on]
+label = "Första dag"
+description = "Första frånvarodagen (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.hr_leave_request.field.end_on]
+label = "Sista dag"
+description = "Sista frånvarodagen (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.hr_leave_request.field.days]
+label = "Arbetsdagar"
+description = "Antal arbetsdagar som ansökan gäller"
+
+[labels.sv.model.hr_leave_request.field.reason]
+label = "Orsak"
+description = "Varför den anställda ansöker om ledighet"
+
+[labels.sv.model.hr_leave_request.field.is_sick_leave]
+label = "Sjukfrånvaro"
+description = "Om frånvaron beror på sjukdom"
+
+[labels.sv.model.hr_leave_request.field.medical_note]
+label = "Läkarintyg"
+description = "Hänvisning till läkarintyget, om det finns"
+
+[labels.sv.model.hr_leave_request.field.state]
+label = "Status"
+description = "Ansökans status: utkast, inskickad, godkänd, avslagen"
+
+[labels.sv.model.hr_leave_request.field.state.options]
+draft = "Utkast"
+requested = "Inskickad"
+approved = "Godkänd"
+refused = "Avslagen"
+
+[labels.sv.model.hr_leave_request.action.request]
+label = "Skicka in"
+description = "Skicka ansökan till chefen"
+done = "Inskickad för godkännande"
+
+[labels.sv.model.hr_leave_request.action.approve]
+label = "Godkänn"
+description = "Godkänn en ledighetsansökan (endast HR-ansvarig)"
+done = "Ledigheten godkänd"
+
+[labels.sv.model.hr_leave_request.action.refuse]
+label = "Avslå"
+description = "Avslå en ledighetsansökan (endast HR-ansvarig)"
+confirm = "Avslå den här ledighetsansökan?"
+done = "Ledigheten avslagen"
+
+[labels.sv.model.hr_employee.field.photo]
+label = "Foto"
+description = "Foto av personen (PNG, JPEG, WebP eller GIF; metadata som plats tas bort vid uppladdning). Personuppgift: visas aldrig offentligt"
+
+[labels.sv.model.hr_leave_request.field.requested_by]
+label = "Sökande"
+description = "Användarnamnet som ansökan tillhör, satt endast av servern (ett skickat värde avvisas): den anställdas obop-användare om det finns en, annars personen som lämnar in ansökan, och på nytt när en ändring flyttar ansökan till en annan anställd. Bara den personen och hr.manager ser ansökan"
+
+[labels.sv.model.hr_leave_request.action.request.assert.dates_in_order]
+message = "Ledighetens sista dag ligger före dess första dag"
+
+[labels.sv.model.hr_leave_request.action.request.assert.days_given]
+message = "Ange hur många arbetsdagar ledigheten omfattar"
+
+[labels.sv.model.hr_leave_request.action.approve.assert.dates_in_order]
+message = "Ledighetens sista dag ligger före dess första dag"
+
+[labels.sv.model.hr_leave_request.action.approve.assert.days_given]
+message = "Ange hur många arbetsdagar ledigheten omfattar"
+
+[labels.sv.model.hr_department.field.head_id]
+label = "Avdelningschef"
+description = "Den anställda som leder avdelningen"
+
+[labels.sv.model.hr_employee.field.user]
+label = "obop-användare"
+description = "Personens användarnamn (inloggning) i obop, om det finns ett: ledighet som lämnas in för den anställda tillhör den användaren, och en ny ledighetsansökan från användaren utgår från den här anställda. En inloggning hör till högst en anställd"
+
+[labels.sv.model.hr_employee.filter.active]
+label = "Aktiva"
+
+[labels.sv.model.hr_employee.filter.onboarding]
+label = "Under introduktion"
+
+[labels.sv.model.hr_leave_request.filter.to_approve]
+label = "Att godkänna"
+
+[labels.sv.model.hr_leave_request.filter.away_today]
+label = "Borta i dag"
+
+[labels.sv.model.hr_leave_request.filter.upcoming]
+label = "Kommande"
+
+[labels.sv.model.hr_leave_request.filter.not_refused]
+label = "Inte avslagna"
+
+[labels.sv.model.hr_employee.section.work]
+label = "Arbete"
+
+[labels.sv.model.hr_employee.section.employment]
+label = "Anställning"
+
+[labels.sv.model.hr_employee.section.private]
+label = "Privat"
+
+[labels.sv.model.hr_employee.section.pay]
+label = "Lön"
+
+[labels.sv.model.hr_employee.section.sensitive]
+label = "Känsligt"
+
+[labels.sv.model.hr_leave_request.section.leave]
+label = "Ledighet"
+
+[labels.sv.model.hr_leave_request.section.sick_leave]
+label = "Sjukfrånvaro"

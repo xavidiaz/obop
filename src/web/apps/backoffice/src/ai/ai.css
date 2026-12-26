@@ -1,0 +1,899 @@
+/* The AI assistant (D110): the top-bar button, the sheet, the page, the history, the conversation, the
+   composer, the allowance meter and the autonomy slider. Tokens only (docs/UI-GUIDELINES.md). */
+
+/* ---------- Top bar ---------- */
+.ai-entry[aria-expanded="true"] {
+  background: var(--surface-2);
+}
+/* On the narrowest phones the bar has no room for it: the app's name needs it. The account menu
+   has an item that opens the page, the same way in as the approvals button has. */
+@media (max-width: 21rem) {
+  .ai-entry {
+    display: none;
+  }
+}
+
+/* ---------- The sheet ---------- */
+.dialog.sheet.ai-sheet {
+  inline-size: min(40rem, 100%);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.ai-sheet .dialog-body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+}
+@media (max-width: 40rem) {
+  .dialog.sheet.ai-sheet {
+    block-size: 92dvh;
+  }
+}
+
+/* ---------- The panel ---------- */
+.ai-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+  background: var(--surface);
+}
+/* Up to 60rem the document scrolls, not the page's panel (style.css). A conversation scrolls in its own
+   box there too, so that the message field stays in reach under a long one: the panel is as tall as
+   what the bar (3.5rem), and on a tablet the page's margin and frame, leave of the screen. */
+@media (max-width: 60rem) {
+  .ai-page .ai-panel {
+    flex: none;
+    block-size: calc(100dvh - 4.25rem - 2px);
+  }
+}
+@media (max-width: 40rem) {
+  .ai-page .ai-panel {
+    block-size: calc(100dvh - 3.5rem);
+  }
+}
+.ai-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--border);
+}
+.ai-head h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  min-inline-size: 0;
+  white-space: nowrap;
+}
+.ai-head h2 span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ai-head h2 .ico {
+  flex-shrink: 0;
+}
+.ai-head-gap {
+  flex: 1;
+  min-inline-size: 0;
+}
+.ai-head .btn {
+  flex-shrink: 0;
+}
+.ai-head .tip {
+  flex-shrink: 0;
+}
+/* The model in use, when the instance offers several: it gives way before the name does. */
+.ai-model {
+  min-inline-size: 0;
+  max-inline-size: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* On a narrow screen "New chat" is its plus sign alone (it keeps its name for a screen reader). */
+@media (max-width: 30rem) {
+  .ai-new {
+    inline-size: 2.75rem;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  /* The sheet is as wide as the screen here, so the full page would show nothing more. */
+  .ai-new-label,
+  .ai-model,
+  .ai-head .tip:has(> .ai-full) {
+    display: none;
+  }
+  .ai-head {
+    padding-inline: var(--space-3);
+    gap: var(--space-1);
+  }
+}
+.ai-body {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+.ai-side,
+.ai-chat {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.ai-chat {
+  flex: 1;
+}
+/* The sheet shows the history or the chat, one at a time. */
+.ai-sheet [data-view="chat"] .ai-side,
+.ai-sheet [data-view="history"] .ai-chat {
+  display: none;
+}
+.ai-sheet .ai-side {
+  flex: 1;
+}
+/* The page has both, the history beside the chat; on a narrow page it falls back to one at a time,
+   and the history button of the header (hidden while both are there) switches between them. */
+.ai-page .ai-side {
+  inline-size: 20rem;
+  border-inline-end: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.ai-page .tip:has(> .ai-history-btn) {
+  display: none;
+}
+@media (max-width: 50rem) {
+  .ai-page .tip:has(> .ai-history-btn) {
+    display: inline-flex;
+  }
+  .ai-page .ai-side {
+    inline-size: 100%;
+    border-inline-end: 0;
+  }
+  .ai-page [data-view="chat"] .ai-side,
+  .ai-page [data-view="history"] .ai-chat {
+    display: none;
+  }
+}
+
+/* ---------- History ---------- */
+.ai-sessions {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  flex: 1;
+}
+.ai-search {
+  margin: var(--space-3) var(--space-4);
+}
+.ai-session-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-block-end: var(--space-4);
+}
+.ai-day {
+  margin: var(--space-3) 0 var(--space-1);
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+}
+.ai-sessions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ai-sessions li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-2) var(--space-3);
+}
+.ai-sessions li.on {
+  background: var(--surface-2);
+}
+.ai-session {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0;
+  padding: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.ai-session:hover {
+  background: var(--surface-2);
+}
+.ai-session:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.ai-session-title {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-session small {
+  color: var(--text-muted);
+}
+.ai-empty {
+  padding: var(--space-4);
+}
+.ai-archived-switch {
+  padding-inline: var(--space-4);
+  padding-block-end: var(--space-1);
+}
+@media (pointer: coarse) {
+  .ai-session,
+  .ai-archived-switch .linkbtn {
+    min-block-size: 2.75rem;
+  }
+  .ai-session {
+    justify-content: center;
+  }
+}
+.ai-more,
+.ai-older {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* ---------- Conversation ---------- */
+/* Positioned, so that what is only read aloud in it ("You said:") scrolls and is cut with it: placed in
+   the page instead, it made the page itself as long as the conversation. */
+.ai-thread {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+.ai-thread:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.ai-welcome {
+  margin: auto;
+  inline-size: min(28rem, 100%);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  color: var(--text-muted);
+}
+.ai-welcome h3 {
+  margin: 0;
+  color: var(--text);
+}
+.ai-starters {
+  list-style: none;
+  inline-size: 100%;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.ai-starters button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ai-starters button:hover {
+  border-color: var(--accent-line);
+  background: var(--surface-2);
+}
+.ai-starters button:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.ai-starters .ico {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+}
+.ai-msg.mine {
+  align-items: flex-end;
+}
+.ai-msg.theirs {
+  align-items: flex-start;
+}
+.ai-bubble {
+  max-inline-size: min(100%, 34rem);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ai-msg.mine .ai-bubble {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+/* An answer is read, not glanced at: it takes the width of the chat, and its line breaks and tables
+   are drawn by the Markdown view. */
+.ai-msg.theirs .ai-bubble {
+  max-inline-size: 100%;
+  background: var(--surface-2);
+  color: var(--text);
+  white-space: normal;
+}
+.ai-md > :first-child {
+  margin-block-start: 0;
+}
+.ai-md > :last-child {
+  margin-block-end: 0;
+}
+/* A cell keeps its words whole and the table scrolls in its own box: a number cut in two lines, or a
+   name broken inside a word, cannot be read. */
+.ai-md .md-table {
+  max-inline-size: 100%;
+  overflow-wrap: normal;
+}
+.ai-md .md-table :is(th, td) {
+  max-inline-size: 18rem;
+  background: var(--surface);
+}
+.ai-md .md-table th {
+  text-align: start;
+}
+/* A column set to the right holds amounts: the currency stays beside its number. */
+.ai-md .md-table :is(th, td)[style*="right"] {
+  white-space: nowrap;
+}
+/* On a phone four columns do not fit, however their words are cut. They take the width they want and
+   the table scrolls, so that a row is two lines high and not six. */
+@media (max-width: 40rem) {
+  .ai-md .md-table table:has(th:nth-child(4)) {
+    inline-size: max-content;
+  }
+  .ai-md .md-table :is(th, td) {
+    max-inline-size: 12rem;
+  }
+}
+.ai-md pre {
+  background: var(--surface);
+}
+/* What can be done with an answer: the records behind it, then the copy button, on one line while
+   there is room. */
+.ai-msg-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  max-inline-size: 100%;
+}
+.ai-records {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+.ai-records li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.ai-records a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-inline-size: 100%;
+  min-block-size: 1.75rem;
+  padding: 0.1rem var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.ai-records a:hover {
+  background: var(--surface-2);
+}
+.ai-records a:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.ai-records a .ico {
+  flex-shrink: 0;
+}
+.ai-records a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .ai-records a {
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-3);
+  }
+}
+/* What the server wrote for a turn that ended without an answer. */
+.ai-note {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  inline-size: min(100%, 34rem);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.ai-note > .ico {
+  flex-shrink: 0;
+  margin-block-start: 0.1rem;
+  color: var(--warning-ink);
+}
+.ai-note[data-status="stopped"] > .ico {
+  color: var(--text-muted);
+}
+.ai-note-text {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.ai-note-text strong {
+  font-weight: var(--weight-medium);
+}
+.ai-note-text span {
+  color: var(--text-muted);
+}
+.ai-working {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.ai-elapsed {
+  font-variant-numeric: tabular-nums;
+}
+.ai-working small {
+  flex-basis: 100%;
+}
+/* On the wide page the conversation is a column that can be read, not lines across the screen. What
+   stands under it has the gutter of the panel inside its own box. */
+.ai-page .ai-thread > *,
+.ai-page .ai-chat > :not(.ai-thread) {
+  inline-size: 100%;
+  max-inline-size: 52rem;
+  margin-inline: auto;
+}
+.ai-page .ai-chat > :not(.ai-thread) {
+  max-inline-size: calc(52rem + 2 * var(--space-4));
+}
+
+/* Steps: the tool calls of a turn, folded. */
+.ai-steps {
+  max-inline-size: min(100%, 34rem);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.ai-steps summary {
+  cursor: pointer;
+}
+.ai-steps summary:focus-visible {
+  outline: 2px solid var(--focus);
+}
+@media (pointer: coarse) {
+  .ai-steps summary {
+    padding-block: 0.8rem;
+  }
+}
+.ai-steps ol {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: var(--space-4);
+}
+.ai-steps li summary {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+.ai-steps pre {
+  margin: var(--space-1) 0;
+  padding: var(--space-2);
+  max-block-size: 12rem;
+  overflow: auto;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ai-step-bad {
+  color: var(--danger-ink);
+}
+.ai-step-note {
+  color: var(--text-muted);
+}
+.ai-silent {
+  font-style: italic;
+}
+
+/* Proposal card: a change that waits in the approvals inbox. */
+.ai-proposal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: min(100%, 34rem);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent-fill);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.ai-proposal:hover {
+  background: var(--surface-2);
+}
+.ai-proposal:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.ai-proposal-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+}
+.ai-proposal-text small {
+  color: var(--text-muted);
+}
+.ai-proposal-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--accent-ink);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+/* ---------- Problems, allowance, composer ---------- */
+.ai-problem {
+  padding-inline: var(--space-4);
+  padding-block-end: var(--space-2);
+}
+.ai-allowance {
+  display: grid;
+  gap: var(--space-1);
+  padding-inline: var(--space-4);
+  padding-block-end: var(--space-2);
+  color: var(--text-muted);
+}
+.ai-meter {
+  block-size: 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.ai-meter span {
+  display: block;
+  block-size: 100%;
+  background: var(--accent-fill);
+}
+.ai-meter.high span {
+  background: var(--warning);
+}
+.ai-meter.full span {
+  background: var(--danger-ink);
+}
+.ai-composer {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-block-start: 1px solid var(--border);
+}
+.ai-composer textarea {
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  max-block-size: 10rem;
+  field-sizing: content;
+  resize: vertical;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.ai-composer textarea:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.ai-composer textarea:disabled {
+  cursor: not-allowed;
+}
+/* It grows with its text; the handle is for a mouse. */
+@media (pointer: coarse) {
+  .ai-composer textarea {
+    resize: none;
+  }
+}
+.ai-composer-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.ai-composer-hint {
+  flex: 1;
+  min-inline-size: 0;
+}
+@media (max-width: 40rem) {
+  .ai-composer-hint {
+    display: none;
+  }
+  .ai-composer-bar {
+    justify-content: space-between;
+  }
+}
+.btn.ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+}
+.ai-chip-panel {
+  display: grid;
+  gap: var(--space-3);
+  inline-size: min(26rem, calc(100vw - 2.5rem));
+  padding: var(--space-3);
+}
+.ai-chip-panel p {
+  margin: 0;
+}
+.dropdown .dd-panel .ai-chip-panel {
+  inset-block-end: auto;
+}
+.ai-composer-bar .dropdown {
+  position: relative;
+}
+.ai-composer-bar .dd-panel {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + var(--space-1));
+}
+
+/* ---------- Autonomy slider ---------- */
+.ai-slider {
+  display: grid;
+  gap: var(--space-2);
+}
+.ai-slider-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-wrap: balance;
+}
+/* The track runs from the middle of the first name to the middle of the last, so each stop sits above
+   its own name (the names are four equal columns). */
+.ai-slider-track {
+  position: relative;
+  block-size: 2rem;
+  margin-inline: 12.5%;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.ai-slider-track:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.ai-slider[data-disabled] .ai-slider-track {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.ai-slider-rail,
+.ai-slider-fill {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  block-size: 0.35rem;
+  transform: translateY(-50%);
+  border-radius: 999px;
+}
+.ai-slider-rail {
+  inline-size: 100%;
+  background: var(--surface-3);
+}
+.ai-slider-fill {
+  background: var(--accent-fill);
+}
+.ai-slider-stop {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--surface-3);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: inherit;
+}
+.ai-slider-stop.passed {
+  border-color: var(--accent-fill);
+}
+:dir(rtl) .ai-slider-stop {
+  transform: translate(50%, -50%);
+}
+.ai-slider-thumb {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent-fill);
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+}
+:dir(rtl) .ai-slider-thumb {
+  transform: translate(50%, -50%);
+}
+.ai-slider-names {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+/* A name wraps inside its column, and breaks inside a word when the column is narrower than the
+   word, so two names never run into each other on a phone. */
+.ai-slider-names li {
+  min-inline-size: 0;
+  text-align: center;
+}
+.ai-slider-names button {
+  max-inline-size: 100%;
+  border: 0;
+  background: none;
+  padding: var(--space-1) 0;
+  color: var(--text-muted);
+  font: inherit;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  cursor: pointer;
+}
+.ai-slider-names .on button {
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+}
+.ai-slider-meaning {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  min-block-size: 4.5rem;
+}
+.ai-slider-meaning strong {
+  display: block;
+}
+
+/* ---------- First-run step, Customize ---------- */
+.ai-step {
+  display: grid;
+  gap: var(--space-4);
+}
+.ai-step-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.ai-settings {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 40rem;
+}
+.ai-settings h2,
+.ai-settings h3,
+.ai-settings h4 {
+  margin: 0;
+}
+.ai-settings p {
+  margin: 0;
+}
+.ai-section {
+  display: grid;
+  gap: var(--space-3);
+}
+/* The groups of an app together, as many apps side by side as fit. */
+.ai-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+.ai-groups fieldset {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ai-groups legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+.ai-groups code {
+  overflow-wrap: anywhere;
+}
+.ai-apps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--border);
+}
+/* The name and what it holds on the left, its level on the right; under each other on a phone. */
+.ai-apps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--border);
+}
+/* The row names its app already: the field's own label is for a screen reader. */
+.ai-apps .flabel {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ai-apps li > div:first-child {
+  display: grid;
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+.ai-never {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}
+.signin.setup .ai-step-intro {
+  margin: 0;
+}

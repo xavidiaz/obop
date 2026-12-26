@@ -1,0 +1,202 @@
+[labels.es.module]
+name = "Flota"
+description = "Vehículos, conductores e historial de mantenimiento de una flota pequeña. Registra el estado y los servicios; no calcula costes de uso ni consumo de combustible. El estado de un conductor y la caducidad de su permiso solo se registran: nada los comprueba, tampoco al asignar un conductor a un vehículo."
+summary = "Vehículos, conductores e historial de mantenimiento de una flota pequeña."
+
+[labels.es.model.fleet_vehicle]
+name = "Vehículo"
+plural = "Vehículos"
+description = "Un vehículo que utiliza la empresa"
+
+[labels.es.model.fleet_vehicle.field.plate]
+label = "Matrícula"
+description = "Matrícula"
+
+[labels.es.model.fleet_vehicle.field.model]
+label = "Modelo"
+description = "Marca y modelo, por ejemplo Renault Master"
+
+[labels.es.model.fleet_vehicle.field.vin]
+label = "Número de bastidor (VIN)"
+description = "Número de identificación del vehículo (número de bastidor)"
+
+[labels.es.model.fleet_vehicle.field.fuel]
+label = "Combustible"
+description = "Combustible o tipo de propulsión: gasolina, diésel, híbrido, eléctrico, otro"
+
+[labels.es.model.fleet_vehicle.field.fuel.options]
+petrol = "Gasolina"
+diesel = "Diésel"
+hybrid = "Híbrido"
+electric = "Eléctrico"
+other = "Otro"
+
+[labels.es.model.fleet_vehicle.field.odometer_km]
+label = "Cuentakilómetros (km)"
+description = "Última lectura conocida del cuentakilómetros, en kilómetros"
+
+[labels.es.model.fleet_vehicle.field.acquired_on]
+label = "Fecha de adquisición"
+description = "Fecha en que el vehículo entró en la flota (AAAA-MM-DD)"
+
+[labels.es.model.fleet_vehicle.field.driver]
+label = "Conductor"
+description = "Nombre del conductor que usa el vehículo actualmente, en texto libre"
+
+[labels.es.model.fleet_vehicle.field.driver_id]
+label = "Conductor"
+description = "Ficha del conductor asignado actualmente al vehículo"
+
+[labels.es.model.fleet_vehicle.field.state]
+label = "Estado"
+description = "Disponibilidad: disponible, en servicio, en mantenimiento, retirado"
+
+[labels.es.model.fleet_vehicle.field.state.options]
+available = "Disponible"
+in_service = "En servicio"
+maintenance = "En mantenimiento"
+retired = "Retirado"
+
+[labels.es.model.fleet_vehicle.action.dispatch]
+label = "Poner en servicio"
+description = "Poner en servicio un vehículo disponible"
+done = "El vehículo está en servicio"
+
+[labels.es.model.fleet_vehicle.action.return_to_pool]
+label = "Devolver a la flota"
+description = "Devolver un vehículo en servicio a los disponibles"
+done = "El vehículo vuelve a estar disponible"
+
+[labels.es.model.fleet_vehicle.action.retire]
+label = "Retirar"
+description = "Retirar definitivamente de la flota un vehículo disponible (solo aprobadores)"
+confirm = "¿Retirar este vehículo definitivamente? No se puede deshacer."
+done = "El vehículo está retirado"
+
+[labels.es.model.fleet_vehicle_driver]
+name = "Conductor"
+plural = "Conductores"
+description = "Un conductor registrado, con los datos de su permiso y un estado activo o suspendido"
+
+[labels.es.model.fleet_vehicle_driver.field.name]
+label = "Nombre"
+description = "Nombre completo del conductor"
+
+[labels.es.model.fleet_vehicle_driver.field.phone]
+label = "Teléfono"
+description = "Teléfono de trabajo del conductor"
+
+[labels.es.model.fleet_vehicle_driver.field.licence_number]
+label = "Número del permiso de conducir"
+description = "Número del permiso de conducir"
+
+[labels.es.model.fleet_vehicle_driver.field.licence_expiry]
+label = "Caducidad del permiso de conducir"
+description = "Fecha de caducidad del permiso de conducir (AAAA-MM-DD)"
+
+[labels.es.model.fleet_vehicle_driver.field.state]
+label = "Estado"
+description = "Estado del conductor: activo, suspendido"
+
+[labels.es.model.fleet_vehicle_driver.field.state.options]
+active = "Activo"
+suspended = "Suspendido"
+
+[labels.es.model.fleet_vehicle_driver.action.suspend]
+label = "Suspender"
+description = "Marcar a un conductor como suspendido, por ejemplo por un permiso caducado"
+confirm = "¿Suspender a este conductor?"
+done = "El conductor está suspendido"
+
+[labels.es.model.fleet_vehicle_driver.action.reactivate]
+label = "Reactivar"
+description = "Reactivar a un conductor suspendido"
+done = "El conductor vuelve a estar activo"
+
+[labels.es.model.fleet_vehicle_service]
+name = "Mantenimiento"
+plural = "Mantenimientos"
+description = "Un trabajo de mantenimiento, reparación o inspección de un vehículo"
+
+[labels.es.model.fleet_vehicle_service.field.vehicle_id]
+label = "Vehículo"
+description = "El vehículo en el que se hace el trabajo"
+
+[labels.es.model.fleet_vehicle_service.field.kind]
+label = "Tipo"
+description = "Tipo de trabajo: mantenimiento, reparación, inspección, neumáticos, otro"
+
+[labels.es.model.fleet_vehicle_service.field.kind.options]
+maintenance = "Mantenimiento"
+repair = "Reparación"
+inspection = "Inspección"
+tyres = "Neumáticos"
+other = "Otro"
+
+[labels.es.model.fleet_vehicle_service.field.service_on]
+label = "Fecha del trabajo"
+description = "Fecha del trabajo (AAAA-MM-DD)"
+
+[labels.es.model.fleet_vehicle_service.field.odometer_km]
+label = "Cuentakilómetros (km)"
+description = "Lectura del cuentakilómetros, en kilómetros, en el momento del trabajo"
+
+[labels.es.model.fleet_vehicle_service.field.cost]
+label = "Coste"
+description = "Total facturado por el taller (en la unidad mínima de la moneda, por ejemplo céntimos)"
+
+[labels.es.model.fleet_vehicle_service.field.workshop]
+label = "Taller"
+description = "Nombre del taller"
+
+[labels.es.model.fleet_vehicle_service.field.notes]
+label = "Notas"
+description = "Qué se hizo o qué se encontró"
+
+[labels.es.model.fleet_vehicle_service.field.state]
+label = "Estado"
+description = "Estado del trabajo: planificado, hecho, cancelado"
+
+[labels.es.model.fleet_vehicle_service.field.state.options]
+planned = "Planificado"
+done = "Hecho"
+cancelled = "Cancelado"
+
+[labels.es.model.fleet_vehicle_service.action.complete]
+label = "Marcar como hecho"
+description = "Marcar un trabajo planificado como hecho"
+done = "Mantenimiento hecho"
+
+[labels.es.model.fleet_vehicle_service.action.cancel]
+label = "Cancelar"
+description = "Cancelar un trabajo planificado"
+confirm = "¿Cancelar este mantenimiento?"
+done = "Mantenimiento cancelado"
+
+[labels.es.model.fleet_vehicle.action.send_to_workshop]
+label = "Enviar al taller"
+description = "Enviar un vehículo disponible al taller para mantenimiento o reparación"
+done = "El vehículo está en el taller"
+
+[labels.es.model.fleet_vehicle.action.back_in_service]
+label = "Marcar como disponible"
+description = "Devolver un vehículo del taller a los vehículos disponibles"
+done = "El vehículo vuelve a estar disponible"
+
+[labels.es.model.fleet_vehicle.filter.available]
+label = "Disponibles"
+
+[labels.es.model.fleet_vehicle.filter.in_the_workshop]
+label = "En el taller"
+
+[labels.es.model.fleet_vehicle_driver.filter.licence_expiring]
+label = "Permiso a punto de caducar"
+
+[labels.es.model.fleet_vehicle_driver.filter.suspended]
+label = "Suspendidos"
+
+[labels.es.model.fleet_vehicle_service.filter.planned]
+label = "Planificados"
+
+[labels.es.model.fleet_vehicle_service.filter.done]
+label = "Hechos"

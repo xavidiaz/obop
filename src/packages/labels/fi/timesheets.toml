@@ -1,0 +1,71 @@
+[labels.fi.module]
+name = "Tuntiseuranta"
+description = "Projektien tehtäviin käytetty aika minuutteina, laskutettavuus ja hyväksyntä. Kirjauksen hyväksyminen ja hylkääminen vaativat ihmisen hyväksynnän; agentit voivat vain ehdottaa niitä. Vaatii Projektit-paketin. Tekijä näkee ja muokkaa vain omia kirjauksiaan; timesheets.manager näkee kaikki."
+summary = "Projektien tehtäviin käytetty aika, laskutettavuus ja hyväksyntä."
+
+[labels.fi.model.timesheets_entry]
+name = "Tuntikirjaus"
+plural = "Tuntikirjaukset"
+description = "Aika, jonka yksi henkilö käytti yhteen tehtävään yhtenä päivänä"
+
+[labels.fi.model.timesheets_entry.guard]
+message = "Hyväksyttyä tuntikirjausta ei voi muuttaa. Pyydä pääkäyttäjää tekemään korjaava kirjaus."
+
+[labels.fi.model.timesheets_entry.field.task_id]
+label = "Tehtävä"
+description = "Tehtävä, johon aika käytettiin"
+
+[labels.fi.model.timesheets_entry.field.worker]
+label = "Tekijä"
+description = "Työn tehneen henkilön käyttäjätunnus; kirjauksen luonut henkilö, ellei toisin määritetä"
+
+[labels.fi.model.timesheets_entry.field.worked_on]
+label = "Päivä"
+description = "Päivä, jona työ tehtiin (VVVV-KK-PP)"
+
+[labels.fi.model.timesheets_entry.field.minutes]
+label = "Aika"
+description = "Käytetty aika minuutteina"
+
+[labels.fi.model.timesheets_entry.field.billable]
+label = "Laskutettava"
+description = "Voiko ajan laskuttaa asiakkaalta"
+
+[labels.fi.model.timesheets_entry.field.description]
+label = "Kuvaus"
+description = "Mitä tehtiin"
+
+[labels.fi.model.timesheets_entry.field.cost_rate]
+label = "Tuntikustannus"
+description = "Tekijän sisäinen tuntikustannus kirjaushetkellä (valuutan pienimmässä yksikössä, esimerkiksi sentteinä)"
+
+[labels.fi.model.timesheets_entry.field.state]
+label = "Tila"
+description = "Kirjauksen tila: luonnos, hyväksyttävänä, hyväksytty"
+
+[labels.fi.model.timesheets_entry.field.state.options]
+draft = "Luonnos"
+submitted = "Hyväksyttävänä"
+approved = "Hyväksytty"
+
+[labels.fi.model.timesheets_entry.action.submit]
+label = "Lähetä hyväksyttäväksi"
+description = "Lähetä tuntikirjaus hyväksyttäväksi"
+done = "Lähetetty hyväksyttäväksi"
+
+[labels.fi.model.timesheets_entry.action.approve]
+label = "Hyväksy"
+description = "Hyväksy hyväksyttäväksi lähetetty tuntikirjaus (vain pääkäyttäjä)"
+confirm = "Hyväksytäänkö tämä tuntikirjaus? Sitä ei voi sen jälkeen muuttaa."
+done = "Hyväksytty"
+
+[labels.fi.model.timesheets_entry.action.reject]
+label = "Hylkää"
+description = "Palauta hyväksyttäväksi lähetetty tuntikirjaus luonnokseksi (vain pääkäyttäjä)"
+done = "Palautettu luonnokseksi"
+
+[labels.fi.model.timesheets_entry.filter.mine]
+label = "Omat"
+
+[labels.fi.model.timesheets_entry.filter.to_approve]
+label = "Hyväksyttävät"

@@ -7,18 +7,20 @@ Written 2026-10-24. Nothing here contains secrets; secrets are listed by name an
 
 obop is an open-source, Odoo-class business platform (Rust backend, Vite+ and pnpm frontend). Product: sign up, get your own instance, install modules (marketplace, upload, builder), everything reachable by UI, REST, MCP and CLI with permissions, masking and approvals. Live: `https://obop.dev` (site + sign-up) served by the control plane `obop-platform.sliplane.app`.
 
-Repo: `https://github.com/SpaceCorps/obop`. Branches: `main` (work) and `deploy` (what Sliplane builds; always push the same commit to both).
+Repo: `https://github.com/SpaceCorps/obop`. Branch: `main`. (`deploy` is what Sliplane built until the autumn of 2026; obop.dev no longer reads it.)
 
 ## 2. New laptop setup
 
 1. Install: git, Docker (for the Postgres tests), Rust (latest stable, via rustup), Node tooling through **Vite+**: install the `vp` CLI and let it manage Node and pnpm. **Never use npm, npx, yarn or bun.** Only `pnpm-lock.yaml` may exist (CI fails on other lockfiles).
-2. `git clone https://github.com/SpaceCorps/obop.git && cd obop && vp install --frozen-lockfile`.
+2. `git clone https://github.com/SpaceCorps/obop.git && cd obop/src && vp install --frozen-lockfile`.
 3. Sliplane CLI: `cargo install sliplane` (or the install method on sliplane.io), then put the API key in your shell profile as `SLIPLANE_API_KEY` (the key is **not** in the repo; create a new one in the Sliplane dashboard for account `spacecorps` if the old one is gone, and rotate the old one). Account `spacecorps`, project `obop` = `project_2x9d8q51m9lt`, platform service = `service_tvbw6ovb644e`, server `server_hr0tktsq1jve`. Keep `chmod 600` on the profile file.
 4. GitHub: sign in with `gh auth login` as a member of the SpaceCorps org.
 5. Domain `obop.dev` is at Namecheap (Advanced DNS). Apex has an A record to Sliplane (`88.198.106.10`) and is attached to the platform service as a custom domain. Per-instance subdomains and `www` are NOT set up (see section 8).
 6. Secrets that exist only on the live services (never in git): `OBOP_SECRET_KEY` per instance, platform env on `service_tvbw6ovb644e` (list with `sliplane services list-env --project-id project_2x9d8q51m9lt --service-id service_tvbw6ovb644e -a spacecorps`). Per-instance keys were also kept in `~/.config/obop/secret-keys.env` on the old laptop; copy it over if you still have it.
 
 ## 3. Daily commands
+
+Run these from `src/`. Source paths in this guide are relative to that directory.
 
 ```bash
 cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings
@@ -45,15 +47,11 @@ Known flakes (rerun alone before assuming a regression): `obop-community` multi-
 
 ## 5. Deploying the platform (control plane, site, sign-up)
 
-```bash
-git push origin main main:deploy
-source ~/.zshrc     # for SLIPLANE_API_KEY
-sliplane services deploy --project-id project_2x9d8q51m9lt --service-id service_tvbw6ovb644e -a spacecorps
-```
-
-Sliplane builds the `deploy` branch with the root `Dockerfile` (about 20 minutes). Check `sliplane services get ...` for `status: live`, then `curl -s -o /dev/null -w '%{http_code}' https://obop-platform.sliplane.app/openapi.json` and a page that only exists in the new build. The control plane has no `/api/health`; use `/`, `/status` or `/openapi.json`.
+See [DEPLOY.md](DEPLOY.md), "Putting it on obop.dev (Sliplane)" and "The daily posts go live by themselves". The control plane has no `/api/health`; use `/readyz`.
 
 Customer instances are separate Sliplane services (`obop-<slug>`) created by the control plane, each with its own Postgres database in the shared cell (`obop-postgres.internal`). They do **not** update when the platform is redeployed: recreate them or use `obop platform upgrade-instances --image TAG [--only SLUG] [--dry-run]` (never run against live Sliplane yet; try one instance first). Whether Sliplane can switch a repository-built service to an image is unverified.
+
+With D114 to D119 (PROPOSED, tried against stand-ins only): the control plane's Sliplane key needs `secrets:read`; nothing pages anyone until the operator loads `src/deploy/control-plane.rules.yml` into a monitoring system (a scraper from outside needs `OBOP_METRICS_TOKEN`) or sets `OBOP_PLATFORM_ALERT_URL` (no replacement for the rules: it cannot say that the control plane is down); after the first start, look in the log for a service named like an instance that belongs to none; an `eu_only` instance needs `OBOP_AI_EU=1` for its assistant; and after a rollback to an image from before D118, check the assistant's autonomy level, which the old image reads from its old place.
 
 ## 6. Releases
 

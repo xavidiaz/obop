@@ -1,0 +1,321 @@
+[labels.es.module]
+name = "Sitio web"
+description = "Contenido de un sitio web público: páginas con un flujo de borrador, publicada y archivada, menú, entradas de blog, traducciones y formularios recibidos. Con el sitio público activado, sirve lo publicado sin inicio de sesión y con SEO; solo se ven los campos públicos. Publicar requiere la aprobación de una persona; los agentes solo lo proponen. Los remitentes son datos personales nunca públicos."
+summary = "Páginas, menús, entradas de blog y formularios, servidos como sitio web público cuando el sitio está activado."
+
+[labels.es.model.website_page]
+name = "Página"
+plural = "Páginas"
+description = "Una página del sitio web"
+
+[labels.es.model.website_page.guard]
+message = "Una página archivada queda retirada para siempre. Crea una página nueva para sustituirla."
+
+[labels.es.model.website_page.field.title]
+label = "Título"
+description = "Título de la página"
+
+[labels.es.model.website_page.field.slug]
+label = "Slug"
+description = "Ruta URL de la página sin barras en los extremos, en minúsculas y con guiones, por ejemplo sobre-nosotros. La página con slug home es la portada"
+
+[labels.es.model.website_page.field.body]
+label = "Cuerpo"
+description = "Contenido de la página en Markdown (un subconjunto seguro: títulos, listas, enlaces, énfasis, código, citas, tablas)"
+
+[labels.es.model.website_page.field.seo_title]
+label = "Título SEO"
+description = "Título que se muestra en los resultados de búsqueda; si está vacío, el título de la página"
+
+[labels.es.model.website_page.field.seo_description]
+label = "Descripción SEO"
+description = "Descripción que se muestra en los resultados de búsqueda"
+
+[labels.es.model.website_page.field.published_on]
+label = "Fecha de publicación"
+description = "Día en que la página se hizo pública (AAAA-MM-DD); si está vacío, al publicar se pone el de hoy"
+
+[labels.es.model.website_page.field.state]
+label = "Estado"
+description = "Estado de la página: borrador, publicada, archivada"
+
+[labels.es.model.website_page.field.state.options]
+draft = "Borrador"
+published = "Publicada"
+archived = "Archivada"
+
+[labels.es.model.website_page.action.publish]
+label = "Publicar"
+description = "Hacer pública la página (solo responsables)"
+done = "Página publicada"
+
+[labels.es.model.website_page.action.unpublish]
+label = "Despublicar"
+description = "Retirar la página de la web y devolverla a borrador"
+
+[labels.es.model.website_page.action.archive]
+label = "Archivar"
+description = "Retirar definitivamente una página publicada"
+confirm = "¿Archivar esta página? Deja de estar en línea para siempre, su dirección indica que ya no existe y ya no se podrá modificar."
+
+[labels.es.model.website_menu_item]
+name = "Elemento de menú"
+plural = "Menú"
+description = "Un elemento de la navegación del sitio"
+
+[labels.es.model.website_menu_item.field.label]
+label = "Etiqueta"
+description = "Texto que se muestra en el menú"
+
+[labels.es.model.website_menu_item.field.url]
+label = "URL"
+description = "Adónde lleva el elemento: un slug de página que empieza por una barra o una dirección completa"
+
+[labels.es.model.website_menu_item.field.parent_id]
+label = "Elemento superior"
+description = "El elemento bajo el que está anidado este; vacío para un elemento de primer nivel"
+
+[labels.es.model.website_menu_item.field.sequence]
+label = "Orden"
+description = "Orden entre los elementos del mismo nivel, de menor a mayor"
+
+[labels.es.model.website_menu_item.field.visible]
+label = "Visible"
+description = "Indica si el elemento se muestra"
+
+[labels.es.model.website_menu_item.field.new_window]
+label = "Nueva ventana"
+description = "Indica si el enlace se abre en una ventana nueva"
+
+[labels.es.model.website_blog_post]
+name = "Entrada de blog"
+plural = "Entradas de blog"
+description = "Una entrada de blog"
+
+[labels.es.model.website_blog_post.guard]
+message = "Una entrada archivada queda retirada para siempre. Escribe una entrada nueva para sustituirla."
+
+[labels.es.model.website_blog_post.field.title]
+label = "Título"
+description = "Título de la entrada"
+
+[labels.es.model.website_blog_post.field.slug]
+label = "Slug"
+description = "Parte de la URL de la entrada, en minúsculas y con guiones"
+
+[labels.es.model.website_blog_post.field.author_name]
+label = "Nombre del autor"
+description = "Nombre del autor, para los registros propios del equipo; nunca se muestra en el sitio (la firma, sí)"
+
+[labels.es.model.website_blog_post.field.byline]
+label = "Firma"
+description = "Línea de autoría que se muestra públicamente, por ejemplo el nombre del equipo o de la marca; pon el nombre de una persona solo si ha dado su acuerdo"
+
+[labels.es.model.website_blog_post.field.summary]
+label = "Resumen"
+description = "Avance que se muestra en los listados"
+
+[labels.es.model.website_blog_post.field.body]
+label = "Cuerpo"
+description = "Contenido de la entrada en Markdown (un subconjunto seguro: títulos, listas, enlaces, énfasis, código, citas, tablas)"
+
+[labels.es.model.website_blog_post.field.tags]
+label = "Etiquetas"
+description = "Etiquetas separadas por comas, por ejemplo novedades,producto"
+
+[labels.es.model.website_blog_post.field.published_on]
+label = "Fecha de publicación"
+description = "Fecha de la entrada (AAAA-MM-DD); si está vacía, al publicar se pone la de hoy"
+
+[labels.es.model.website_blog_post.field.state]
+label = "Estado"
+description = "Estado de la entrada: borrador, publicada, archivada"
+
+[labels.es.model.website_blog_post.field.state.options]
+draft = "Borrador"
+published = "Publicada"
+archived = "Archivada"
+
+[labels.es.model.website_blog_post.action.publish]
+label = "Publicar"
+description = "Hacer pública la entrada (solo responsables)"
+done = "Entrada publicada"
+
+[labels.es.model.website_blog_post.action.unpublish]
+label = "Despublicar"
+description = "Retirar la entrada de la web y devolverla a borrador"
+
+[labels.es.model.website_blog_post.action.archive]
+label = "Archivar"
+description = "Retirar definitivamente una entrada publicada"
+confirm = "¿Archivar esta entrada? Deja de estar en línea para siempre y ya no se podrá modificar."
+
+[labels.es.model.website_form_submission]
+name = "Formulario recibido"
+plural = "Formularios recibidos"
+description = "Un mensaje que un visitante envió mediante un formulario del sitio"
+
+[labels.es.model.website_form_submission.field.form_name]
+label = "Nombre del formulario"
+description = "De qué formulario procede, por ejemplo contacto"
+
+[labels.es.model.website_form_submission.field.sender_name]
+label = "Nombre del remitente"
+description = "Nombre que indicó el visitante"
+
+[labels.es.model.website_form_submission.field.sender_email]
+label = "Correo electrónico del remitente"
+description = "Correo electrónico que indicó el visitante"
+
+[labels.es.model.website_form_submission.field.sender_phone]
+label = "Teléfono del remitente"
+description = "Teléfono que indicó el visitante"
+
+[labels.es.model.website_form_submission.field.message]
+label = "Mensaje"
+description = "Lo que escribió el visitante"
+
+[labels.es.model.website_form_submission.field.source_page]
+label = "Página de origen"
+description = "Slug de la página en la que estaba el formulario"
+
+[labels.es.model.website_form_submission.field.submitted_on]
+label = "Fecha de envío"
+description = "Día del envío (AAAA-MM-DD)"
+
+[labels.es.model.website_form_submission.field.consent_given]
+label = "Consentimiento otorgado"
+description = "Indica si el visitante marcó la casilla de consentimiento para ser contactado"
+
+[labels.es.model.website_form_submission.field.state]
+label = "Estado"
+description = "Estado de gestión: nuevo, atendido, spam"
+
+[labels.es.model.website_form_submission.field.state.options]
+new = "Nuevo"
+handled = "Atendido"
+spam = "Spam"
+
+[labels.es.model.website_form_submission.action.handle]
+label = "Atender"
+description = "Marcar el mensaje como respondido o resuelto"
+done = "Marcado como atendido"
+
+[labels.es.model.website_form_submission.action.mark_spam]
+label = "Marcar como spam"
+description = "Marcar el mensaje como spam"
+done = "Marcado como spam"
+
+[labels.es.model.website_page_translation]
+name = "Traducción de la página"
+plural = "Traducciones de páginas"
+description = "Una página traducida a otro idioma; el sitio público la muestra a los visitantes que leen ese idioma"
+
+[labels.es.model.website_page_translation.field.page_id]
+label = "Página"
+description = "La página a la que corresponde esta traducción"
+
+[labels.es.model.website_page_translation.field.lang]
+label = "Idioma"
+description = "Idioma de la traducción: en, de, fr, pl, fi, sv o es"
+
+[labels.es.model.website_page_translation.field.lang.options]
+en = "Inglés"
+de = "Alemán"
+fr = "Francés"
+pl = "Polaco"
+fi = "Finés"
+sv = "Sueco"
+es = "Español"
+
+[labels.es.model.website_page_translation.field.title]
+label = "Título"
+description = "Título de la página traducido"
+
+[labels.es.model.website_page_translation.field.body]
+label = "Cuerpo"
+description = "Contenido de la página traducido en Markdown"
+
+[labels.es.model.website_page_translation.field.seo_title]
+label = "Título SEO"
+description = "Título traducido que se muestra en los resultados de búsqueda"
+
+[labels.es.model.website_page_translation.field.seo_description]
+label = "Descripción SEO"
+description = "Descripción traducida que se muestra en los resultados de búsqueda"
+
+[labels.es.model.website_page_translation.field.published]
+label = "Publicada"
+description = "Indica si la traducción se muestra; solo es accesible mientras su página esté publicada"
+
+[labels.es.model.website_blog_post_translation]
+name = "Traducción de la entrada"
+plural = "Traducciones de entradas"
+description = "Una entrada de blog traducida a otro idioma"
+
+[labels.es.model.website_blog_post_translation.field.post_id]
+label = "Entrada"
+description = "La entrada a la que corresponde esta traducción"
+
+[labels.es.model.website_blog_post_translation.field.lang]
+label = "Idioma"
+description = "Idioma de la traducción: en, de, fr, pl, fi, sv o es"
+
+[labels.es.model.website_blog_post_translation.field.lang.options]
+en = "Inglés"
+de = "Alemán"
+fr = "Francés"
+pl = "Polaco"
+fi = "Finés"
+sv = "Sueco"
+es = "Español"
+
+[labels.es.model.website_blog_post_translation.field.title]
+label = "Título"
+description = "Título de la entrada traducido"
+
+[labels.es.model.website_blog_post_translation.field.summary]
+label = "Resumen"
+description = "Avance traducido"
+
+[labels.es.model.website_blog_post_translation.field.body]
+label = "Cuerpo"
+description = "Contenido de la entrada traducido en Markdown"
+
+[labels.es.model.website_blog_post_translation.field.published]
+label = "Publicada"
+description = "Indica si la traducción se muestra; solo es accesible mientras su entrada esté publicada"
+
+[labels.es.model.website_page.field.cover_image]
+label = "Imagen de portada"
+description = "Imagen en la parte superior de la página y en las vistas previas de enlaces (PNG, JPEG, WebP o GIF, se recodifica al subirla)"
+
+[labels.es.model.website_page.field.cover_alt]
+label = "Descripción de la portada"
+description = "Texto que describe la imagen de portada para quienes no pueden verla"
+
+[labels.es.model.website_blog_post.field.cover_image]
+label = "Imagen de portada"
+description = "Imagen en la parte superior de la entrada y en las vistas previas de enlaces (PNG, JPEG, WebP o GIF, se recodifica al subirla)"
+
+[labels.es.model.website_blog_post.field.cover_alt]
+label = "Descripción de la portada"
+description = "Texto que describe la imagen de portada para quienes no pueden verla"
+
+[labels.es.model.website_page.section.content]
+label = "Contenido"
+
+[labels.es.model.website_page.section.cover_picture]
+label = "Imagen de portada"
+
+[labels.es.model.website_page.section.search_engines]
+label = "Buscadores"
+
+[labels.es.model.website_blog_post.section.content]
+label = "Contenido"
+
+[labels.es.model.website_blog_post.section.cover_picture]
+label = "Imagen de portada"
+
+[labels.es.model.website_form_submission.filter.new]
+label = "Nuevos"

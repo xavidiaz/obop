@@ -1,0 +1,321 @@
+[labels.pl.module]
+name = "Strona internetowa"
+description = "Treści publicznej strony internetowej: strony, menu, wpisy na blogu, ich tłumaczenia i zgłoszenia z formularzy. Po włączeniu strony publicznej opublikowane treści widać bez logowania i w wyszukiwarkach; odwiedzający widzą tylko pola publiczne. Publikację zatwierdza człowiek, agenci mogą ją tylko zaproponować. Dane nadawców to dane osobowe i nigdy nie są publiczne."
+summary = "Strony, menu, wpisy na blogu i zgłoszenia z formularzy, udostępniane jako publiczna strona internetowa, gdy jest włączona."
+
+[labels.pl.model.website_page]
+name = "Strona"
+plural = "Strony"
+description = "Jedna strona witryny internetowej"
+
+[labels.pl.model.website_page.guard]
+message = "Zarchiwizowana strona jest wycofana na stałe. Utwórz nową stronę w jej miejsce."
+
+[labels.pl.model.website_page.field.title]
+label = "Tytuł"
+description = "Tytuł strony"
+
+[labels.pl.model.website_page.field.slug]
+label = "Przyjazny adres URL"
+description = "Ścieżka strony w adresie, bez ukośników na początku i na końcu: małe litery i myślniki, na przykład o-nas. Strona z adresem home jest stroną główną"
+
+[labels.pl.model.website_page.field.body]
+label = "Treść"
+description = "Treść strony w Markdown (bezpieczny podzbiór: nagłówki, listy, linki, wyróżnienia, kod, cytaty, tabele)"
+
+[labels.pl.model.website_page.field.seo_title]
+label = "Tytuł SEO"
+description = "Tytuł wyświetlany w wynikach wyszukiwania; puste oznacza tytuł strony"
+
+[labels.pl.model.website_page.field.seo_description]
+label = "Opis SEO"
+description = "Opis wyświetlany w wynikach wyszukiwania"
+
+[labels.pl.model.website_page.field.published_on]
+label = "Data publikacji"
+description = "Dzień, w którym strona stała się publiczna (RRRR-MM-DD); gdy pole jest puste, opublikowanie wpisuje dzisiejszą datę"
+
+[labels.pl.model.website_page.field.state]
+label = "Status"
+description = "Status strony: wersja robocza, opublikowana, zarchiwizowana"
+
+[labels.pl.model.website_page.field.state.options]
+draft = "Wersja robocza"
+published = "Opublikowana"
+archived = "Zarchiwizowana"
+
+[labels.pl.model.website_page.action.publish]
+label = "Opublikuj"
+description = "Udostępnia stronę publicznie (tylko kierownik)"
+done = "Opublikowano"
+
+[labels.pl.model.website_page.action.unpublish]
+label = "Cofnij publikację"
+description = "Zdejmuje stronę z witryny i przywraca jej status wersji roboczej"
+
+[labels.pl.model.website_page.action.archive]
+label = "Archiwizuj"
+description = "Wycofuje opublikowaną stronę na stałe"
+confirm = "Zarchiwizować tę stronę? Zniknie na stałe, pod jej adresem pojawi się informacja, że już jej nie ma, i nie będzie można jej zmienić."
+
+[labels.pl.model.website_menu_item]
+name = "Pozycja menu"
+plural = "Menu"
+description = "Pozycja w nawigacji witryny"
+
+[labels.pl.model.website_menu_item.field.label]
+label = "Etykieta"
+description = "Tekst wyświetlany w menu"
+
+[labels.pl.model.website_menu_item.field.url]
+label = "Adres linku"
+description = "Dokąd prowadzi pozycja: przyjazny adres strony poprzedzony ukośnikiem lub pełny adres"
+
+[labels.pl.model.website_menu_item.field.parent_id]
+label = "Pozycja nadrzędna"
+description = "Pozycja, pod którą znajduje się ta pozycja; puste dla pozycji na najwyższym poziomie"
+
+[labels.pl.model.website_menu_item.field.sequence]
+label = "Kolejność"
+description = "Kolejność wśród pozycji tego samego poziomu, od najmniejszej liczby"
+
+[labels.pl.model.website_menu_item.field.visible]
+label = "Widoczna"
+description = "Czy pozycja jest wyświetlana"
+
+[labels.pl.model.website_menu_item.field.new_window]
+label = "Nowe okno"
+description = "Czy link otwiera się w nowym oknie"
+
+[labels.pl.model.website_blog_post]
+name = "Wpis na blogu"
+plural = "Wpisy na blogu"
+description = "Wpis na blogu"
+
+[labels.pl.model.website_blog_post.guard]
+message = "Zarchiwizowany wpis jest wycofany na stałe. Napisz nowy wpis w jego miejsce."
+
+[labels.pl.model.website_blog_post.field.title]
+label = "Tytuł"
+description = "Tytuł wpisu"
+
+[labels.pl.model.website_blog_post.field.slug]
+label = "Przyjazny adres URL"
+description = "Część adresu wpisu: małe litery i myślniki"
+
+[labels.pl.model.website_blog_post.field.author_name]
+label = "Autor (tylko wewnętrznie)"
+description = "Imię i nazwisko autora, na użytek zespołu; nigdy nie jest pokazywane na stronie (widać tam pole „Autor widoczny na stronie”)"
+
+[labels.pl.model.website_blog_post.field.byline]
+label = "Autor widoczny na stronie"
+description = "Autor podawany publicznie, na przykład nazwa zespołu lub marki; imię i nazwisko wpisz tylko za zgodą tej osoby"
+
+[labels.pl.model.website_blog_post.field.summary]
+label = "Zajawka"
+description = "Krótki tekst widoczny na listach wpisów"
+
+[labels.pl.model.website_blog_post.field.body]
+label = "Treść"
+description = "Treść wpisu w Markdown (bezpieczny podzbiór: nagłówki, listy, linki, wyróżnienia, kod, cytaty, tabele)"
+
+[labels.pl.model.website_blog_post.field.tags]
+label = "Tagi"
+description = "Tagi oddzielone przecinkami, na przykład nowości,produkt"
+
+[labels.pl.model.website_blog_post.field.published_on]
+label = "Data publikacji"
+description = "Data wpisu (RRRR-MM-DD); gdy pole jest puste, opublikowanie wpisuje dzisiejszą datę"
+
+[labels.pl.model.website_blog_post.field.state]
+label = "Status"
+description = "Status wpisu: wersja robocza, opublikowany, zarchiwizowany"
+
+[labels.pl.model.website_blog_post.field.state.options]
+draft = "Wersja robocza"
+published = "Opublikowany"
+archived = "Zarchiwizowany"
+
+[labels.pl.model.website_blog_post.action.publish]
+label = "Opublikuj"
+description = "Udostępnia wpis publicznie (tylko kierownik)"
+done = "Opublikowano"
+
+[labels.pl.model.website_blog_post.action.unpublish]
+label = "Cofnij publikację"
+description = "Zdejmuje wpis z witryny i przywraca jego status wersji roboczej"
+
+[labels.pl.model.website_blog_post.action.archive]
+label = "Archiwizuj"
+description = "Wycofuje opublikowany wpis"
+confirm = "Zarchiwizować ten wpis? Zniknie na stałe i nie będzie można go zmienić."
+
+[labels.pl.model.website_form_submission]
+name = "Zgłoszenie z formularza"
+plural = "Zgłoszenia z formularzy"
+description = "Wiadomość, którą odwiedzający wysłał przez formularz na stronie"
+
+[labels.pl.model.website_form_submission.field.form_name]
+label = "Formularz"
+description = "Z którego formularza pochodzi zgłoszenie, na przykład kontakt"
+
+[labels.pl.model.website_form_submission.field.sender_name]
+label = "Imię i nazwisko nadawcy"
+description = "Imię i nazwisko podane przez odwiedzającego"
+
+[labels.pl.model.website_form_submission.field.sender_email]
+label = "E-mail"
+description = "Adres e-mail podany przez odwiedzającego"
+
+[labels.pl.model.website_form_submission.field.sender_phone]
+label = "Telefon"
+description = "Numer telefonu podany przez odwiedzającego"
+
+[labels.pl.model.website_form_submission.field.message]
+label = "Wiadomość"
+description = "Co napisał odwiedzający"
+
+[labels.pl.model.website_form_submission.field.source_page]
+label = "Wysłane ze strony"
+description = "Przyjazny adres strony, na której był formularz"
+
+[labels.pl.model.website_form_submission.field.submitted_on]
+label = "Data przesłania"
+description = "Dzień przesłania zgłoszenia (RRRR-MM-DD)"
+
+[labels.pl.model.website_form_submission.field.consent_given]
+label = "Wyrażono zgodę"
+description = "Czy odwiedzający zaznaczył zgodę na kontakt"
+
+[labels.pl.model.website_form_submission.field.state]
+label = "Status"
+description = "Status obsługi: nowe, obsłużone, spam"
+
+[labels.pl.model.website_form_submission.field.state.options]
+new = "Nowe"
+handled = "Obsłużone"
+spam = "Spam"
+
+[labels.pl.model.website_form_submission.action.handle]
+label = "Oznacz jako obsłużone"
+description = "Oznacza, że na wiadomość odpowiedziano lub sprawę załatwiono"
+done = "Oznaczono jako obsłużone"
+
+[labels.pl.model.website_form_submission.action.mark_spam]
+label = "Oznacz jako spam"
+description = "Oznacza wiadomość jako spam"
+done = "Oznaczono jako spam"
+
+[labels.pl.model.website_page_translation]
+name = "Tłumaczenie strony"
+plural = "Tłumaczenia stron"
+description = "Strona przetłumaczona na inny język; widzą ją odwiedzający, którzy czytają w tym języku"
+
+[labels.pl.model.website_page_translation.field.page_id]
+label = "Strona"
+description = "Strona, której dotyczy to tłumaczenie"
+
+[labels.pl.model.website_page_translation.field.lang]
+label = "Język"
+description = "Język tłumaczenia: angielski, niemiecki, francuski, polski, fiński, szwedzki lub hiszpański"
+
+[labels.pl.model.website_page_translation.field.lang.options]
+en = "Angielski"
+de = "Niemiecki"
+fr = "Francuski"
+pl = "Polski"
+fi = "Fiński"
+sv = "Szwedzki"
+es = "Hiszpański"
+
+[labels.pl.model.website_page_translation.field.title]
+label = "Tytuł"
+description = "Przetłumaczony tytuł strony"
+
+[labels.pl.model.website_page_translation.field.body]
+label = "Treść"
+description = "Przetłumaczona treść strony w Markdown"
+
+[labels.pl.model.website_page_translation.field.seo_title]
+label = "Tytuł SEO"
+description = "Przetłumaczony tytuł wyświetlany w wynikach wyszukiwania"
+
+[labels.pl.model.website_page_translation.field.seo_description]
+label = "Opis SEO"
+description = "Przetłumaczony opis wyświetlany w wynikach wyszukiwania"
+
+[labels.pl.model.website_page_translation.field.published]
+label = "Opublikowane"
+description = "Czy tłumaczenie jest pokazywane; można je otworzyć tylko wtedy, gdy strona jest opublikowana"
+
+[labels.pl.model.website_blog_post_translation]
+name = "Tłumaczenie wpisu na blogu"
+plural = "Tłumaczenia wpisów na blogu"
+description = "Wpis na blogu przetłumaczony na inny język"
+
+[labels.pl.model.website_blog_post_translation.field.post_id]
+label = "Wpis"
+description = "Wpis, którego dotyczy to tłumaczenie"
+
+[labels.pl.model.website_blog_post_translation.field.lang]
+label = "Język"
+description = "Język tłumaczenia: angielski, niemiecki, francuski, polski, fiński, szwedzki lub hiszpański"
+
+[labels.pl.model.website_blog_post_translation.field.lang.options]
+en = "Angielski"
+de = "Niemiecki"
+fr = "Francuski"
+pl = "Polski"
+fi = "Fiński"
+sv = "Szwedzki"
+es = "Hiszpański"
+
+[labels.pl.model.website_blog_post_translation.field.title]
+label = "Tytuł"
+description = "Przetłumaczony tytuł wpisu"
+
+[labels.pl.model.website_blog_post_translation.field.summary]
+label = "Zajawka"
+description = "Przetłumaczona zajawka"
+
+[labels.pl.model.website_blog_post_translation.field.body]
+label = "Treść"
+description = "Przetłumaczona treść wpisu w Markdown"
+
+[labels.pl.model.website_blog_post_translation.field.published]
+label = "Opublikowane"
+description = "Czy tłumaczenie jest pokazywane; można je otworzyć tylko wtedy, gdy wpis jest opublikowany"
+
+[labels.pl.model.website_page.field.cover_image]
+label = "Obraz tytułowy"
+description = "Obraz na górze strony i w podglądach linków (PNG, JPEG, WebP lub GIF, przy przesyłaniu kodowany ponownie)"
+
+[labels.pl.model.website_page.field.cover_alt]
+label = "Opis obrazu tytułowego"
+description = "Tekst opisujący obraz tytułowy dla osób, które go nie widzą"
+
+[labels.pl.model.website_blog_post.field.cover_image]
+label = "Obraz tytułowy"
+description = "Obraz na górze wpisu i w podglądach linków (PNG, JPEG, WebP lub GIF, przy przesyłaniu kodowany ponownie)"
+
+[labels.pl.model.website_blog_post.field.cover_alt]
+label = "Opis obrazu tytułowego"
+description = "Tekst opisujący obraz tytułowy dla osób, które go nie widzą"
+
+[labels.pl.model.website_page.section.content]
+label = "Treść"
+
+[labels.pl.model.website_page.section.cover_picture]
+label = "Obraz tytułowy"
+
+[labels.pl.model.website_page.section.search_engines]
+label = "Wyszukiwarki"
+
+[labels.pl.model.website_blog_post.section.content]
+label = "Treść"
+
+[labels.pl.model.website_blog_post.section.cover_picture]
+label = "Obraz tytułowy"
+
+[labels.pl.model.website_form_submission.filter.new]
+label = "Nowe"

@@ -1,0 +1,1277 @@
+[labels.pl.module]
+name = "Dostosowanie"
+summary = "Dostosuj instancję: motyw, aplikacje, moduły i marketplace."
+
+[labels.pl.model.module]
+name = "Moduł"
+plural = "Moduły"
+description = "Zainstalowany moduł: wbudowany, przesłany lub z marketplace"
+
+[labels.pl.model.module.field.name]
+label = "Nazwa"
+description = "Nazwa wyświetlana"
+
+[labels.pl.model.module.field.version]
+label = "Wersja"
+description = "Zainstalowana wersja"
+
+[labels.pl.model.module.field.description]
+label = "Opis"
+description = "Do czego służy moduł"
+
+[labels.pl.model.module.field.source]
+label = "Źródło"
+description = "builtin (wbudowany), upload (przesłany) lub marketplace"
+
+[labels.pl.model.module.field.models]
+label = "Modele"
+description = "Modele dodawane przez moduł"
+
+[labels.pl.model.module.field.groups]
+label = "Grupy"
+description = "Grupy uprawnień używane przez moduł"
+
+[labels.pl.model.module.action.install]
+label = "Zainstaluj"
+description = "Instaluje lub aktualizuje moduł na podstawie tekstu jego pliku obop.toml, razem z potrzebnymi zależnościami"
+
+[labels.pl.model.module.action.uninstall]
+label = "Odinstaluj"
+description = "Usuwa moduł; jego dane zostają w bazie danych. Niemożliwe, dopóki potrzebuje go inny moduł"
+
+[labels.pl.model.marketplace_listing]
+name = "Pozycja w marketplace"
+plural = "Pozycje w marketplace"
+description = "Moduł oferowany w marketplace"
+
+[labels.pl.model.marketplace_listing.field.name]
+label = "Nazwa"
+description = "Nazwa wyświetlana"
+
+[labels.pl.model.marketplace_listing.field.version]
+label = "Wersja"
+description = "Najnowsza wersja"
+
+[labels.pl.model.marketplace_listing.field.description]
+label = "Opis"
+description = "Do czego służy moduł"
+
+[labels.pl.model.marketplace_listing.field.author]
+label = "Autor"
+description = "Kto publikuje moduł"
+
+[labels.pl.model.marketplace_listing.field.source]
+label = "Źródło"
+description = "Skąd pochodzi instalacja"
+
+[labels.pl.model.marketplace_listing.field.models]
+label = "Modele"
+description = "Modele dodawane przez moduł"
+
+[labels.pl.model.marketplace_listing.field.groups]
+label = "Grupy"
+description = "Grupy uprawnień używane przez moduł"
+
+[labels.pl.model.marketplace_listing.action.install]
+label = "Zainstaluj"
+description = "Instaluje z marketplace moduł o podanym id razem z potrzebnymi zależnościami, w jednej operacji"
+
+[labels.pl.model.setting]
+name = "Ustawienie"
+plural = "Ustawienia"
+description = "Ustawienia całej instancji jako jeden obiekt JSON: motyw, układ menu aplikacji, zasady bezpieczeństwa i inne. Odczytać je może każda osoba, a zapisać tylko administrator; token aplikacji mobilnej nie może ich odczytać"
+
+[labels.pl.model.setting.field.value]
+label = "Wartość"
+description = "Ustawienia w postaci obiektu JSON"
+
+[labels.pl.model.security_event]
+name = "Zdarzenie bezpieczeństwa"
+plural = "Zdarzenia bezpieczeństwa"
+description = "Zdarzenie bezpieczeństwa związane z logowaniem: włączenie uwierzytelniania dwuskładnikowego, klucze dostępu, użycie kodu odzyskiwania, reset lub blokada. Zdarzenia można tylko dopisywać"
+
+[labels.pl.model.security_event.field.user]
+label = "Użytkownik"
+description = "Konto, którego dotyczy zdarzenie"
+
+[labels.pl.model.security_event.field.kind]
+label = "Zdarzenie"
+description = "Co się stało, na przykład enrol_confirm, reset, recovery_used, lockout, login_refused, password_change, user_create, agent_token_issued lub plan_approved"
+
+[labels.pl.model.security_event.field.actor]
+label = "Wykonane przez"
+description = "Kto to zrobił: użytkownik, administrator lub operator"
+
+[labels.pl.model.security_event.field.detail]
+label = "Szczegóły"
+description = "Krótka notatka, bez kodów i tajnych danych"
+
+[labels.pl.model.security_event.field.at]
+label = "Czas"
+description = "Kiedy to nastąpiło, w UTC (RFC 3339)"
+
+[labels.pl.model.module.field.summary]
+label = "Krótki opis"
+description = "Jedno zdanie o module, widoczne na jego karcie"
+
+[labels.pl.model.module.field.author]
+label = "Autor"
+description = "Kto publikuje moduł"
+
+[labels.pl.model.module.field.authors]
+label = "Autorzy"
+description = "Wszyscy autorzy (lista)"
+
+[labels.pl.model.module.field.license]
+label = "Licencja"
+description = "Wyrażenie licencji SPDX, LicenseRef-... lub proprietary (licencja zastrzeżona)"
+
+[labels.pl.model.module.field.license_kind]
+label = "Rodzaj licencji"
+description = "spdx, custom (własna), proprietary (zastrzeżona) lub none (brak)"
+
+[labels.pl.model.module.field.license_url]
+label = "Link do licencji"
+description = "Link do strony SPDX, gdy licencja to jeden identyfikator"
+
+[labels.pl.model.module.field.homepage]
+label = "Strona internetowa"
+description = "Link do strony internetowej modułu"
+
+[labels.pl.model.module.field.repository]
+label = "Repozytorium"
+description = "Link do repozytorium z kodem źródłowym"
+
+[labels.pl.model.module.field.documentation]
+label = "Dokumentacja"
+description = "Link do dokumentacji"
+
+[labels.pl.model.module.field.support]
+label = "Wsparcie"
+description = "Link do miejsca, w którym można uzyskać wsparcie"
+
+[labels.pl.model.module.field.keywords]
+label = "Słowa kluczowe"
+description = "Słowa kluczowe do wyszukiwania (lista)"
+
+[labels.pl.model.module.field.categories]
+label = "Kategorie"
+description = "Kategorie: finance, sales, supply-chain, people, services, marketing, productivity, platform, other"
+
+[labels.pl.model.module.field.icon]
+label = "Ikona"
+description = "Nazwa wbudowanej ikony"
+
+[labels.pl.model.module.field.maturity]
+label = "Stopień dojrzałości"
+description = "stable (stabilny), beta lub experimental (eksperymentalny)"
+
+[labels.pl.model.module.field.requires_core]
+label = "Wymagana wersja rdzenia"
+description = "Wersje rdzenia, na których działa moduł (wymaganie semver)"
+
+[labels.pl.model.module.field.compatible]
+label = "Zgodny"
+description = "Czy działający rdzeń ma wersję, której wymaga moduł"
+
+[labels.pl.model.module.field.dependencies]
+label = "Zależności"
+description = "Zależności: wymagana wersja i stan każdej z nich (lista)"
+
+[labels.pl.model.module.field.dependents]
+label = "Wymagany przez"
+description = "Identyfikatory zainstalowanych modułów, które potrzebują tego modułu (lista)"
+
+[labels.pl.model.module.field.update_available]
+label = "Dostępna aktualizacja"
+description = "Nowsza wersja oferowana przez marketplace, jeśli jest"
+
+[labels.pl.model.module.field.installed_at]
+label = "Zainstalowano"
+description = "Kiedy moduł zainstalowano (w sekundach od 1970 roku); puste dla modułów wbudowanych"
+
+[labels.pl.model.module.field.installed_by]
+label = "Zainstalowany przez"
+description = "Kto zainstalował moduł"
+
+[labels.pl.model.module.field.contents]
+label = "Zawartość"
+description = "Modele, pola, akcje, kroki zatwierdzania i klasy danych deklarowane przez moduł"
+
+[labels.pl.model.module.field.uninstallable]
+label = "Można odinstalować"
+description = "Czy można go teraz odinstalować"
+
+[labels.pl.model.module.field.uninstall_blockers]
+label = "Co blokuje odinstalowanie"
+description = "Co uniemożliwia odinstalowanie (lista)"
+
+[labels.pl.model.module.field.warnings]
+label = "Ostrzeżenia"
+description = "Uwagi, które niczego nie blokują, na przykład o zastrzeżonej licencji (lista)"
+
+[labels.pl.model.marketplace_listing.field.summary]
+label = "Krótki opis"
+description = "Jedno zdanie o module, widoczne na jego karcie"
+
+[labels.pl.model.marketplace_listing.field.authors]
+label = "Autorzy"
+description = "Wszyscy autorzy (lista)"
+
+[labels.pl.model.marketplace_listing.field.license]
+label = "Licencja"
+description = "Wyrażenie licencji SPDX, LicenseRef-... lub proprietary (licencja zastrzeżona)"
+
+[labels.pl.model.marketplace_listing.field.license_kind]
+label = "Rodzaj licencji"
+description = "spdx, custom (własna), proprietary (zastrzeżona) lub none (brak)"
+
+[labels.pl.model.marketplace_listing.field.license_url]
+label = "Link do licencji"
+description = "Link do strony SPDX, gdy licencja to jeden identyfikator"
+
+[labels.pl.model.marketplace_listing.field.homepage]
+label = "Strona internetowa"
+description = "Link do strony internetowej modułu"
+
+[labels.pl.model.marketplace_listing.field.repository]
+label = "Repozytorium"
+description = "Link do repozytorium z kodem źródłowym"
+
+[labels.pl.model.marketplace_listing.field.documentation]
+label = "Dokumentacja"
+description = "Link do dokumentacji"
+
+[labels.pl.model.marketplace_listing.field.support]
+label = "Wsparcie"
+description = "Link do miejsca, w którym można uzyskać wsparcie"
+
+[labels.pl.model.marketplace_listing.field.keywords]
+label = "Słowa kluczowe"
+description = "Słowa kluczowe do wyszukiwania (lista)"
+
+[labels.pl.model.marketplace_listing.field.categories]
+label = "Kategorie"
+description = "Kategorie: finance, sales, supply-chain, people, services, marketing, productivity, platform, other"
+
+[labels.pl.model.marketplace_listing.field.icon]
+label = "Ikona"
+description = "Nazwa wbudowanej ikony"
+
+[labels.pl.model.marketplace_listing.field.maturity]
+label = "Stopień dojrzałości"
+description = "stable (stabilny), beta lub experimental (eksperymentalny)"
+
+[labels.pl.model.marketplace_listing.field.requires_core]
+label = "Wymagana wersja rdzenia"
+description = "Wersje rdzenia, na których działa moduł (wymaganie semver)"
+
+[labels.pl.model.marketplace_listing.field.compatible]
+label = "Zgodny"
+description = "Czy działający rdzeń ma wersję, której wymaga moduł"
+
+[labels.pl.model.marketplace_listing.field.dependencies]
+label = "Zależności"
+description = "Zależności: wymagana wersja i stan każdej z nich (lista)"
+
+[labels.pl.model.marketplace_listing.field.dependents]
+label = "Wymagany przez"
+description = "Identyfikatory zainstalowanych modułów, które potrzebują tego modułu (lista)"
+
+[labels.pl.model.marketplace_listing.field.update_available]
+label = "Dostępna aktualizacja"
+description = "Nowsza wersja oferowana przez marketplace, jeśli jest"
+
+[labels.pl.model.marketplace_listing.field.without_dependencies]
+label = "Bez zależności"
+description = "Musi mieć wartość false albo nie być podane: wymaganych zależności nie można pominąć"
+
+[labels.pl.model.marketplace_listing.field.installed]
+label = "Zainstalowany"
+description = "Czy moduł jest zainstalowany (w dowolnej wersji)"
+
+[labels.pl.model.marketplace_listing.field.installed_version]
+label = "Zainstalowana wersja"
+description = "Zainstalowana wersja, jeśli jest"
+
+[labels.pl.model.marketplace_listing.field.installable]
+label = "Można zainstalować"
+description = "Czy można go teraz tutaj zainstalować"
+
+[labels.pl.model.marketplace_listing.field.blockers]
+label = "Przeszkody"
+description = "Co uniemożliwia instalację (lista)"
+
+[labels.pl.model.module_plan]
+name = "Plan instalacji"
+plural = "Plany instalacji"
+description = "Co zrobiłaby tutaj instalacja modułu: kolejne kroki, przeszkody i ostrzeżenia"
+
+[labels.pl.model.module_plan.action.preview]
+label = "Podgląd"
+description = "Planuje instalację bez jej wykonywania: kolejne kroki z wersjami i licencjami, przeszkody i ostrzeżenia. Podaj id (z marketplace) lub manifest (tekst pliku obop.toml)"
+
+[labels.pl.model.module_plan.field.manifest]
+label = "Manifest"
+description = "Dane wejściowe: tekst pliku obop.toml, dla którego powstaje plan (albo podaj id pakietu z marketplace)"
+
+[labels.pl.model.module_plan.field.ok]
+label = "Wykonalny"
+description = "Czy plan nie ma przeszkód"
+
+[labels.pl.model.module_plan.field.root]
+label = "Moduł"
+description = "Moduł, którego dotyczy plan"
+
+[labels.pl.model.module_plan.field.core_version]
+label = "Wersja rdzenia"
+description = "Wersja działającego rdzenia"
+
+[labels.pl.model.module_plan.field.steps]
+label = "Kroki"
+description = "Moduły do zainstalowania lub zaktualizowania, najpierw zależności (lista)"
+
+[labels.pl.model.module_plan.field.blockers]
+label = "Przeszkody"
+description = "Co uniemożliwia instalację (lista)"
+
+[labels.pl.model.module_plan.field.warnings]
+label = "Ostrzeżenia"
+description = "Uwagi, które niczego nie blokują, na przykład o zastrzeżonej licencji (lista)"
+
+[labels.pl.model.module.field.steps]
+label = "Kroki"
+description = "Moduły do zainstalowania lub zaktualizowania, najpierw zależności (lista)"
+
+[labels.pl.model.marketplace_listing.field.steps]
+label = "Kroki"
+description = "Moduły do zainstalowania lub zaktualizowania, najpierw zależności (lista)"
+
+[labels.pl.model.marketplace_listing.field.warnings]
+label = "Ostrzeżenia"
+description = "Uwagi, które niczego nie blokują, na przykład o zastrzeżonej licencji (lista)"
+
+[labels.pl.model.module.field.changelog]
+label = "Dziennik zmian"
+description = "Informacje o tym wydaniu"
+
+[labels.pl.model.module.field.upgraded_at]
+label = "Zaktualizowano"
+description = "Kiedy moduł ostatnio zaktualizowano (w sekundach od 1970 roku); puste, jeśli nigdy"
+
+[labels.pl.model.module.field.rollback_version]
+label = "Poprzednia wersja"
+description = "Wersja sprzed ostatniej aktualizacji, jeśli ją zachowano"
+
+[labels.pl.model.module.field.rollback_available]
+label = "Można cofnąć aktualizację"
+description = "Czy ostatnią aktualizację można teraz cofnąć"
+
+[labels.pl.model.module.field.rollback_blocker]
+label = "Co blokuje cofnięcie"
+description = "Dlaczego ostatniej aktualizacji nie można cofnąć (jeśli nie można)"
+
+[labels.pl.model.module.field.update_changelog]
+label = "Dziennik zmian aktualizacji"
+description = "Informacje o wydaniu oferowanej wersji"
+
+[labels.pl.model.module.field.update_compatible]
+label = "Aktualizacja zgodna"
+description = "Czy oferowaną wersję można teraz tutaj zainstalować"
+
+[labels.pl.model.module.field.update_blockers]
+label = "Co blokuje aktualizację"
+description = "Co uniemożliwia aktualizację do oferowanej wersji (lista)"
+
+[labels.pl.model.module.field.update_changes]
+label = "Zmiany w aktualizacji"
+description = "Co oferowana wersja zmienia w modelach: pola dodane, usunięte i o zmienionym typie (lista)"
+
+[labels.pl.model.module.field.update_migrations]
+label = "Migracja danych przy aktualizacji"
+description = "Kroki migracji danych, które wykonałaby aktualizacja, opisane słowami (lista)"
+
+[labels.pl.model.module.field.updated]
+label = "Zaktualizowane"
+description = "Wynik upgrade_all: moduły, które zaktualizowano (lista)"
+
+[labels.pl.model.module.field.skipped]
+label = "Pominięte"
+description = "Wynik upgrade_all: moduły, których aktualizacja była zablokowana, wraz z powodem (lista)"
+
+[labels.pl.model.module.field.stored_limits]
+label = "Zapisane wartości poza limitami"
+description = "Wynik stored_limits: dla każdego pola z limitem liczba rekordów, liczba wartości poza limitami i najdłuższy tekst (lista)"
+
+[labels.pl.model.module.field.not_loaded]
+label = "Niezaładowane"
+description = "Wynik not_loaded: zainstalowane pakiety, których nie załadował proces udzielający odpowiedzi, każdy z id, nazwą, wersją i powodem (lista)"
+
+[labels.pl.model.module.action.upgrade]
+label = "Zaktualizuj"
+description = "Aktualizuje zainstalowany moduł do nowszej wersji z marketplace, razem z zależnościami, których wymaga plan, w jednej niepodzielnej operacji. Podaj id"
+
+[labels.pl.model.module.action.upgrade_all]
+label = "Zaktualizuj wszystkie"
+description = "Aktualizuje każdy moduł, który ma nowszą wersję odpowiednią dla tej instancji; moduł, którego aktualizacja jest zablokowana, pozostaje bez zmian i jest wymieniony w wyniku"
+
+[labels.pl.model.module.action.stored_limits]
+label = "Sprawdź zapisane wartości"
+description = "Tylko odczyt: dla każdego pola z limitem długości, granicą lub formatem podaje liczbę rekordów, liczbę wartości spoza obecnych limitów (ustawionych lub zaostrzonych po zapisaniu) i najdłuższy zapisany tekst. Podaj id, aby sprawdzić jeden moduł; odczytywane są wszystkie rekordy każdego modelu"
+
+[labels.pl.model.module.action.not_loaded]
+label = "Niezaładowane pakiety"
+description = "Tylko odczyt: zainstalowane pakiety, których nie załadował proces udzielający odpowiedzi, każdy z powodem, na przykład że potrzebny mu moduł jest wyłączony. Pusta lista oznacza, że niczego nie brakuje. Otwarte adresy kontroli stanu nigdy tego nie podają"
+
+[labels.pl.model.module.action.rollback]
+label = "Cofnij aktualizację"
+description = "Przywraca wersję modułu sprzed ostatniej aktualizacji, jeśli pozwalają na to dane. Podaj id"
+
+[labels.pl.model.marketplace_listing.field.changelog]
+label = "Dziennik zmian"
+description = "Informacje o tym wydaniu"
+
+[labels.pl.model.instance_update]
+name = "Aktualizacja instancji"
+plural = "Aktualizacje instancji"
+description = "Aktualizacja samej instancji: działająca i najnowsza wersja rdzenia, zgodność zainstalowanych modułów oraz żądanie do platformy zarządzającej, która wykonuje aktualizację"
+
+[labels.pl.model.instance_update.field.version]
+label = "Wersja"
+description = "Dane wejściowe start: opublikowana wersja, do której ma nastąpić aktualizacja"
+
+[labels.pl.model.instance_update.field.skip_backup]
+label = "Pomiń kopię zapasową"
+description = "Dane wejściowe start: zaznacz, gdy masz własną kopię zapasową, a tutaj nie można jej utworzyć"
+
+[labels.pl.model.instance_update.field.mode]
+label = "Tryb"
+description = "managed (aktualizację wykonuje platforma zarządzająca) lub self_hosted (polecenia do samodzielnego uruchomienia)"
+
+[labels.pl.model.instance_update.field.current_version]
+label = "Bieżąca wersja"
+description = "Wersja rdzenia, na której działa ta instancja"
+
+[labels.pl.model.instance_update.field.latest_version]
+label = "Najnowsza wersja"
+description = "Najnowsza opublikowana wersja rdzenia"
+
+[labels.pl.model.instance_update.field.update_available]
+label = "Dostępna aktualizacja"
+description = "Czy opublikowano nowszą wersję rdzenia"
+
+[labels.pl.model.instance_update.field.feed]
+label = "Kanał wydań"
+description = "Skąd odczytano listę wydań"
+
+[labels.pl.model.instance_update.field.feed_error]
+label = "Błąd kanału wydań"
+description = "Dlaczego nie udało się odczytać kanału wydań (jeśli się nie udało)"
+
+[labels.pl.model.instance_update.field.checked_at]
+label = "Sprawdzono"
+description = "Kiedy odczytano kanał wydań (w sekundach od 1970 roku)"
+
+[labels.pl.model.instance_update.field.releases]
+label = "Wydania"
+description = "Opublikowane wydania, od najnowszego, każde z informacjami o wydaniu, z oceną, czy pasują do niego zainstalowane moduły, i z tym, co je blokuje (lista)"
+
+[labels.pl.model.instance_update.field.dropped]
+label = "Pominięte"
+description = "Wpisy kanału wydań pominięte, ponieważ nie przeszły kontroli integralności (lista)"
+
+[labels.pl.model.instance_update.field.instructions]
+label = "Instrukcje"
+description = "Polecenia do ręcznej aktualizacji (lista)"
+
+[labels.pl.model.instance_update.field.backup_dir]
+label = "Katalog kopii zapasowych"
+description = "Gdzie zapisywana jest kopia zapasowa przed aktualizacją, jeśli ustawiono katalog"
+
+[labels.pl.model.instance_update.field.state]
+label = "Status"
+description = "idle (nic się nie dzieje), requested (zlecona), running (w toku), succeeded (udana), failed (nieudana) lub rolled_back (cofnięta)"
+
+[labels.pl.model.instance_update.field.kind]
+label = "Rodzaj"
+description = "update (aktualizacja) lub rollback (cofnięcie)"
+
+[labels.pl.model.instance_update.field.target_version]
+label = "Wersja docelowa"
+description = "Wersja, do której prowadzi żądanie"
+
+[labels.pl.model.instance_update.field.from_version]
+label = "Wersja wyjściowa"
+description = "Wersja, od której zaczyna żądanie"
+
+[labels.pl.model.instance_update.field.phase]
+label = "Etap"
+description = "Co w tej chwili robi aktualizacja"
+
+[labels.pl.model.instance_update.field.error]
+label = "Błąd"
+description = "Dlaczego żądanie się nie powiodło lub zostało cofnięte"
+
+[labels.pl.model.instance_update.field.backup]
+label = "Kopia zapasowa"
+description = "Ścieżka kopii zapasowej utworzonej przed aktualizacją"
+
+[labels.pl.model.instance_update.field.started_at]
+label = "Rozpoczęto"
+description = "Kiedy złożono żądanie (w sekundach od 1970 roku)"
+
+[labels.pl.model.instance_update.field.started_by]
+label = "Rozpoczęta przez"
+description = "Kto złożył żądanie"
+
+[labels.pl.model.instance_update.field.finished_at]
+label = "Zakończono"
+description = "Kiedy się zakończyła (w sekundach od 1970 roku)"
+
+[labels.pl.model.instance_update.field.can_rollback]
+label = "Można cofnąć"
+description = "Czy ostatnią aktualizację można cofnąć przez platformę zarządzającą"
+
+[labels.pl.model.instance_update.action.check]
+label = "Sprawdź"
+description = "Odczytuje kanał wydań i sprawdza, czy zainstalowane moduły pasują do każdego nowszego wydania; podaje też status ostatniego żądania"
+
+[labels.pl.model.instance_update.action.status]
+label = "Status"
+description = "Status ostatniego żądania aktualizacji, odświeżany z platformy zarządzającej, dopóki trwa"
+
+[labels.pl.model.instance_update.action.start]
+label = "Rozpocznij"
+description = "Aktualizuje instancję do opublikowanej wersji rdzenia: tworzy kopię zapasową, a potem zleca aktualizację platformie zarządzającej. Podaj version"
+
+[labels.pl.model.instance_update.action.rollback]
+label = "Cofnij aktualizację"
+description = "Zleca platformie zarządzającej przywrócenie wersji instancji sprzed ostatniej aktualizacji"
+
+
+[labels.pl.model.user_account]
+name = "Konto użytkownika"
+plural = "Konta użytkowników"
+description = "Osoba, która może się logować do tej instancji, i jej grupy uprawnień. Zmiany wprowadzają tylko administratorzy; agent może je tylko zaproponować"
+
+[labels.pl.model.user_account.field.groups]
+label = "Grupy"
+description = "Grupy uprawnień konta, oddzielone przecinkami. Dane wejściowe add i set_groups: pełna lista grup, które konto ma mieć po zmianie"
+
+[labels.pl.model.user_account.field.previous_groups]
+label = "Poprzednie grupy"
+description = "Wynik set_groups: grupy, które konto miało wcześniej"
+
+[labels.pl.model.user_account.field.password]
+label = "Hasło"
+description = "Dane wejściowe add: hasło początkowe (co najmniej 12 znaków); przy pierwszym logowaniu osoba musi ustawić własne. Nigdy nie jest pokazywane"
+
+[labels.pl.model.user_account.field.must_change_password]
+label = "Musi zmienić hasło"
+description = "Czy przy następnym logowaniu osoba musi ustawić nowe hasło"
+
+[labels.pl.model.user_account.field.note]
+label = "Notatka"
+description = "Dane wejściowe offboard: krótki powód, zapisywany w dzienniku bezpieczeństwa (bez tajnych danych; do 200 znaków)"
+
+[labels.pl.model.user_account.field.revoked]
+label = "Unieważnione"
+description = "Wynik offboard: opis tego, co zakończono na stałe"
+
+[labels.pl.model.user_account.field.admin]
+label = "Administrator"
+description = "Czy konto należy do grupy administratorów"
+
+[labels.pl.model.user_account.field.disabled]
+label = "Wyłączone"
+description = "Czy konto jest wyłączone: nie może się logować, a jego tokeny nie działają"
+
+[labels.pl.model.user_account.field.offboarded]
+label = "Dostęp odebrany"
+description = "Czy kontu odebrano dostęp: jest wyłączone, a wszystkie jego sesje, tokeny agentów i połączone aplikacje unieważniono na stałe"
+
+[labels.pl.model.user_account.field.mfa_enabled]
+label = "Uwierzytelnianie dwuskładnikowe"
+description = "Czy konto ma drugi składnik logowania (aplikację uwierzytelniającą lub klucz dostępu)"
+
+[labels.pl.model.user_account.field.sessions]
+label = "Sesje"
+description = "Zalogowane sesje, które są jeszcze ważne"
+
+[labels.pl.model.user_account.action.add]
+label = "Dodaj"
+description = "Tworzy konto. Podaj id (nazwę użytkownika), password (co najmniej 12 znaków) i groups. Przy pierwszym logowaniu osoba musi ustawić nowe hasło"
+
+[labels.pl.model.user_account.action.set_groups]
+label = "Ustaw grupy"
+description = "Zastępuje grupy uprawnień konta. Podaj id i groups (pełną listę po zmianie). Działa od następnego żądania konta. Odrzucane, gdy grupa jest nieznana albo gdy grupę administratorów odbiera się sobie lub ostatniemu administratorowi"
+
+[labels.pl.model.user_account.action.offboard]
+label = "Odbierz dostęp"
+description = "Wyłącza konto i na stałe kończy wszystkie jego sesje oraz dostęp jego tokenów agentów i połączonych aplikacji. Późniejsze włączenie konta ich nie przywraca. Podaj id i opcjonalnie note"
+
+[labels.pl.model.user_account.action.disable]
+label = "Wyłącz"
+description = "Wyłącza konto: nie można się na nie zalogować, a jego tokeny nie działają, dopóki konto nie zostanie ponownie włączone. Podaj id"
+
+[labels.pl.model.user_account.action.enable]
+label = "Włącz"
+description = "Ponownie włącza wyłączone konto. Dostępy unieważnione na stałe przy odebraniu dostępu pozostają unieważnione. Podaj id"
+
+[labels.pl.model.device]
+name = "Urządzenie"
+plural = "Urządzenia"
+description = "Telefon lub tablet, na którym zalogowana jest aplikacja mobilna: powstaje przy zalogowaniu aplikacji, a kończy się przez unieważnienie. Osoba widzi własne urządzenia, może zmieniać ich nazwy i je unieważniać; administratorzy urządzeń widzą i mogą unieważnić wszystkie; sama aplikacja widzi i wylogowuje tylko swoje urządzenie"
+
+[labels.pl.model.device.field.user]
+label = "Użytkownik"
+description = "Konto, do którego należy urządzenie"
+
+[labels.pl.model.device.field.name]
+label = "Nazwa"
+description = "Nazwa urządzenia; osoba może ją zmienić"
+
+[labels.pl.model.device.field.client_name]
+label = "Aplikacja"
+description = "Aplikacja mobilna, która się zalogowała, pod nazwą, którą sama podała"
+
+[labels.pl.model.device.field.platform]
+label = "Platforma"
+description = "Platforma zgłoszona przez aplikację, na przykład android lub ios"
+
+[labels.pl.model.device.field.app_version]
+label = "Wersja aplikacji"
+description = "Wersja aplikacji, zgłaszana przez nią przy logowaniu i przy każdym odnowieniu"
+
+[labels.pl.model.device.field.push_token]
+label = "Token powiadomień push"
+description = "Adres usługi powiadomień push dla tego urządzenia. Nigdy nikomu niepokazywany i w tej wersji niezapisywany: powiadomienia push nie należą do pierwszego etapu aplikacji mobilnej"
+
+[labels.pl.model.device.field.registered_at]
+label = "Zalogowano"
+description = "Kiedy aplikacja zalogowała się na tym urządzeniu"
+
+[labels.pl.model.device.field.last_seen]
+label = "Ostatnia aktywność"
+description = "Kiedy urządzenie ostatnio odnowiło logowanie (czas ostatniego odnowienia, a nie każdego żądania)"
+
+[labels.pl.model.device.field.expires_at]
+label = "Wygasa"
+description = "Kiedy wygasa logowanie urządzenia, jeśli nie zostanie odnowione"
+
+[labels.pl.model.device.field.state]
+label = "Status"
+description = "active, dopóki urządzenie może się logować; revoked, gdy je unieważniono"
+
+[labels.pl.model.device.field.state.options]
+active = "Aktywne"
+revoked = "Unieważnione"
+
+[labels.pl.model.device.field.revoked_at]
+label = "Unieważniono"
+description = "Kiedy unieważniono urządzenie"
+
+[labels.pl.model.device.field.grant]
+label = "Rodzina tokenów"
+description = "Rodzina tokenów odświeżania, z którą powiązane jest urządzenie (identyfikator, nie token)"
+
+[labels.pl.model.device.action.revoke]
+label = "Unieważnij"
+description = "Unieważnia urządzenie na stałe: jego tokeny odświeżania przestają działać, token dostępu przestaje działać przy następnym żądaniu, a w aplikacji trzeba zalogować się ponownie. Osoba unieważnia własne urządzenia; agent może to tylko zaproponować. Podaj id"
+
+[labels.pl.model.user_account.field.oid]
+label = "Identyfikator obiektu"
+description = "Dane wejściowe bind_sso: identyfikator obiektu tej osoby w katalogu Microsoft, GUID (nie adres e-mail ani główna nazwa użytkownika)"
+
+[labels.pl.model.user_account.field.sso_oid]
+label = "Identyfikator obiektu Microsoft"
+description = "Identyfikator obiektu, z którym powiązano konto na potrzeby logowania przez Microsoft; puste, gdy konta nie powiązano"
+
+[labels.pl.model.user_account.field.sso_only]
+label = "Tylko Microsoft"
+description = "Czy konto loguje się tylko przez Microsoft: nie ma własnego logowania hasłem ani kluczem dostępu. Dane wejściowe set_sso_only (true lub false)"
+
+[labels.pl.model.user_account.action.bind_sso]
+label = "Powiąż z Microsoft"
+description = "Wiąże istniejące konto z tożsamością Microsoft danej osoby, aby mogła logować się przez Microsoft. Podaj id i oid (identyfikator obiektu tej osoby w katalogu, GUID). Nie tworzy konta i nie nadaje uprawnień"
+
+[labels.pl.model.user_account.action.unbind_sso]
+label = "Odłącz od Microsoft"
+description = "Usuwa powiązanie konta z tożsamością Microsoft. Niemożliwe, dopóki konto loguje się tylko przez Microsoft. Podaj id"
+
+[labels.pl.model.user_account.action.set_sso_only]
+label = "Ustaw „Tylko Microsoft”"
+description = "Ustawia, że konto loguje się tylko przez Microsoft (nie wystarcza wtedy samo hasło ani sam klucz dostępu), albo to wyłącza. Podaj id i sso_only (true lub false). Konto musi być powiązane i po powiązaniu choć raz zalogowane przyciskiem Microsoft, a co najmniej dwóch innych administratorów musi logować się lokalnie z drugim składnikiem. Kończy sesje konta"
+
+[labels.pl.model.user_account.field.sso_email]
+label = "Adres logowania Microsoft"
+description = "Adres logowania podany przez Microsoft przy ostatnim otwartym logowaniu, porównywany z listą uprawnień; puste, gdy konto nie podlega otwartemu logowaniu"
+
+[labels.pl.model.user_account.field.sso_name]
+label = "Nazwa w Microsoft"
+description = "Nazwa podana przez Microsoft przy ostatnim otwartym logowaniu; puste, gdy konto nie podlega otwartemu logowaniu"
+
+[labels.pl.model.sso_provider]
+name = "Logowanie przez Microsoft"
+description = "Dzierżawa Microsoft Entra, przez którą logują się osoby: jedna, wskazana swoim identyfikatorem. Zmieniają ją tylko administratorzy, nigdy agent"
+
+[labels.pl.model.sso_provider.field.tenant]
+label = "Identyfikator dzierżawy"
+description = "Identyfikator dzierżawy (GUID), z którym porównywane jest każde logowanie przez Microsoft"
+
+[labels.pl.model.sso_provider.field.client_id]
+label = "Identyfikator aplikacji"
+description = "Identyfikator aplikacji (klienta) z rejestracji aplikacji w tej dzierżawie"
+
+[labels.pl.model.sso_provider.field.client_secret]
+label = "Klucz tajny klienta"
+description = "Dane wejściowe configure: klucz tajny klienta z rejestracji aplikacji, przechowywany w postaci zaszyfrowanej kluczem serwera. Nigdy nie jest pokazywany"
+
+[labels.pl.model.sso_provider.field.enabled]
+label = "Włączone"
+description = "Czy na stronie logowania jest przycisk „Zaloguj się przez Microsoft”"
+
+[labels.pl.model.sso_provider.field.secret_set]
+label = "Klucz tajny zapisany"
+description = "Czy zapisano klucz tajny klienta"
+
+[labels.pl.model.sso_provider.field.modified_at]
+label = "Zmieniono"
+description = "Kiedy ostatnio zmieniono konfigurację"
+
+[labels.pl.model.sso_provider.field.last_editor]
+label = "Ostatnio zmienione przez"
+description = "Kto ostatnio zmienił konfigurację"
+
+[labels.pl.model.sso_provider.field.break_glass]
+label = "Administratorzy awaryjni"
+description = "Administratorzy, którzy logują się lokalnie hasłem i drugim składnikiem (wejście awaryjne, gdy Microsoft jest niedostępny), oddzieleni przecinkami"
+
+[labels.pl.model.sso_provider.field.break_glass_enough]
+label = "Wystarczająco administratorów awaryjnych"
+description = "Czy jest ich wystarczająco wielu (co najmniej dwóch), aby konto mogło logować się tylko przez Microsoft"
+
+[labels.pl.model.sso_provider.action.configure]
+label = "Skonfiguruj"
+description = "Ustawia dzierżawę Microsoft Entra, przez którą logują się osoby. Podaj tenant (identyfikator dzierżawy, GUID; common, organizations i consumers są odrzucane), client_id (identyfikator aplikacji) i za pierwszym razem client_secret; enabled zachowuje zapisaną wartość (pierwsza konfiguracja jest włączona). Konta wiąże user_account.bind_sso. Niedostępne dla agentów"
+
+[labels.pl.model.sso_provider.action.clear]
+label = "Usuń"
+description = "Usuwa konfigurację logowania przez Microsoft. Powiązania zostają. Konta, które logują się tylko przez Microsoft, nie mogą się potem zalogować, dopóki logowanie nie zostanie ponownie skonfigurowane albo administrator z hasłem i drugim składnikiem nie wyłączy im „Tylko Microsoft”. Niedostępne dla agentów"
+
+[labels.pl.model.sso_provider.field.auto_create]
+label = "Automatyczne tworzenie kont"
+description = "Czy pierwsze logowanie przez Microsoft z tej dzierżawy, z którym nie powiązano żadnego konta, samo tworzy konto logujące się tylko przez Microsoft (otwarte logowanie)"
+
+[labels.pl.model.sso_provider.field.allowed_domains]
+label = "Dozwolone domeny"
+description = "Domeny adresów logowania dopuszczane przez otwarte logowanie, oddzielone przecinkami; gdy puste, nikt nie jest dopuszczany"
+
+[labels.pl.model.sso_provider.field.default_groups]
+label = "Grupy domyślne"
+description = "Grupy, które ma każde konto podlegające otwartemu logowaniu, oddzielone przecinkami"
+
+[labels.pl.model.sso_provider.field.trust_idp_for_admins]
+label = "Ufaj logowaniu administratorów przez Microsoft"
+description = "Czy logowanie przez Microsoft wystarcza administratorowi z listy uprawnień, bez drugiego składnika w obop"
+
+[labels.pl.model.sso_provider.action.set_open]
+label = "Ustaw otwarte logowanie"
+description = "Zmienia otwarte logowanie: auto_create (true wymaga dwóch administratorów logujących się lokalnie z drugim składnikiem), allowed_domains (dopuszczane domeny; puste: nikt), default_groups i trust_idp_for_admins. Czego nie podasz, zachowuje wartość. Niedostępne dla agentów"
+
+[labels.pl.model.sso_grant]
+name = "Wpis listy uprawnień Microsoft"
+plural = "Lista uprawnień Microsoft"
+description = "Lista uprawnień otwartego logowania przez Microsoft: grupy nadawane każdemu adresowi logowania. Decyduje o grupach, które sama nadała kontom podlegającym otwartemu logowaniu, od razu i przy każdym logowaniu; grup nadanych ręcznie nie zmienia. Zmieniają ją tylko administratorzy; agent może zmianę tylko zaproponować"
+
+[labels.pl.model.sso_grant.field.email]
+label = "Adres logowania"
+description = "Adres logowania z tego wpisu, porównywany bez względu na wielkość liter"
+
+[labels.pl.model.sso_grant.field.groups]
+label = "Grupy"
+description = "Grupy nadawane adresowi, oddzielone przecinkami. Dane wejściowe add: pełna lista po zmianie"
+
+[labels.pl.model.sso_grant.field.accounts]
+label = "Konta"
+description = "Konta podlegające otwartemu logowaniu pod tym adresem, oddzielone przecinkami"
+
+[labels.pl.model.sso_grant.field.csv]
+label = "Tekst CSV"
+description = "Dane wejściowe import: cała lista jako tekst CSV z kolumnami email i groups (grupy oddzielone średnikami lub spacjami); zastępuje dotychczasową listę. Wynik export: lista w tej postaci"
+
+[labels.pl.model.sso_grant.field.dry_run]
+label = "Tryb próbny"
+description = "Dane wejściowe import: tylko podaje, co by się zmieniło"
+
+[labels.pl.model.sso_grant.field.result]
+label = "Wynik"
+description = "Wynik remove, import i apply: opis tego, co się zmieniło"
+
+[labels.pl.model.sso_grant.action.add]
+label = "Dodaj"
+description = "Nadaje adresowi logowania jego grupy (pełna lista; istniejący wpis jest zastępowany). Działa od razu na konto podlegające otwartemu logowaniu pod tym adresem. Grupę platform.admin można nadać tylko, dopóki zostaje dwóch administratorów logujących się lokalnie z drugim składnikiem. Podaj email i groups"
+
+[labels.pl.model.sso_grant.action.remove]
+label = "Usuń"
+description = "Usuwa wpis adresu logowania. Nadane przez niego grupy są od razu odbierane kontu; grupy nadane ręcznie zostają. Podaj email"
+
+[labels.pl.model.sso_grant.action.import]
+label = "Importuj"
+description = "Zastępuje całą listę uprawnień tekstem CSV (kolumny email i groups) i od razu ją stosuje. Najpierw sprawdzane są wszystkie wiersze; jeden błędny wiersz sprawia, że nic się nie zmienia. Podaj csv i opcjonalnie dry_run"
+
+[labels.pl.model.sso_grant.action.export]
+label = "Eksportuj"
+description = "Cała lista uprawnień jako tekst CSV (kolumny email i groups), w postaci, którą czyta import"
+
+[labels.pl.model.sso_grant.action.apply]
+label = "Zastosuj"
+description = "Stosuje listę uprawnień i grupy domyślne do wszystkich kont podlegających teraz otwartemu logowaniu (po przywróceniu kopii zapasowej albo gdy znów jest dwóch lokalnych administratorów)"
+
+[labels.pl.model.instance_brand]
+name = "Marka instancji"
+description = "Marka instancji: nazwa, krótki identyfikator, logo oraz tytuł i komunikat w każdym języku. Jeden rekord, z założenia publiczny; zmienia go tylko osoba z platform.admin, nigdy agent"
+
+[labels.pl.model.instance_brand.field.name]
+label = "Nazwa"
+description = "Nazwa produktu, od 1 do 40 znaków (litery, cyfry, spacje oraz - . , & ' + _ ( ) !). Wymagana: marki bez nazwy nie da się zapisać. Z założenia publiczna, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.slug]
+label = "Krótki identyfikator"
+description = "Krótki identyfikator: a-z, 0-9 i -, zaczyna się od litery, nie kończy się na -, najwyżej 30 znaków. Puste: powstaje z nazwy. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.title_en]
+label = "Tytuł (angielski)"
+description = "Tytuł po angielsku: wiersz obok logo, najwyżej 60 znaków. Puste: nazwa. Używany też w każdym języku, który nie ma własnego tytułu. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.title_de]
+label = "Tytuł (niemiecki)"
+description = "Tytuł po niemiecku: wiersz obok logo, najwyżej 60 znaków. Puste: tytuł angielski, a gdy go nie ma, nazwa. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.title_fr]
+label = "Tytuł (francuski)"
+description = "Tytuł po francusku: wiersz obok logo, najwyżej 60 znaków. Puste: tytuł angielski, a gdy go nie ma, nazwa. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.title_pl]
+label = "Tytuł (polski)"
+description = "Tytuł po polsku: wiersz obok logo, najwyżej 60 znaków. Puste: tytuł angielski, a gdy go nie ma, nazwa. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.title_fi]
+label = "Tytuł (fiński)"
+description = "Tytuł po fińsku: wiersz obok logo, najwyżej 60 znaków. Puste: tytuł angielski, a gdy go nie ma, nazwa. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.title_sv]
+label = "Tytuł (szwedzki)"
+description = "Tytuł po szwedzku: wiersz obok logo, najwyżej 60 znaków. Puste: tytuł angielski, a gdy go nie ma, nazwa. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.title_es]
+label = "Tytuł (hiszpański)"
+description = "Tytuł po hiszpańsku: wiersz obok logo, najwyżej 60 znaków. Puste: tytuł angielski, a gdy go nie ma, nazwa. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.message_en]
+label = "Komunikat (angielski)"
+description = "Komunikat po angielsku: jeden zwykły tekst, najwyżej 240 znaków, bez linków i znaczników. Puste: brak komunikatu. Używany też w każdym języku, który nie ma własnego komunikatu. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.message_de]
+label = "Komunikat (niemiecki)"
+description = "Komunikat po niemiecku: jeden zwykły tekst, najwyżej 240 znaków, bez linków i znaczników. Puste: komunikat angielski, a gdy go nie ma, żaden. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.message_fr]
+label = "Komunikat (francuski)"
+description = "Komunikat po francusku: jeden zwykły tekst, najwyżej 240 znaków, bez linków i znaczników. Puste: komunikat angielski, a gdy go nie ma, żaden. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.message_pl]
+label = "Komunikat (polski)"
+description = "Komunikat po polsku: jeden zwykły tekst, najwyżej 240 znaków, bez linków i znaczników. Puste: komunikat angielski, a gdy go nie ma, żaden. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.message_fi]
+label = "Komunikat (fiński)"
+description = "Komunikat po fińsku: jeden zwykły tekst, najwyżej 240 znaków, bez linków i znaczników. Puste: komunikat angielski, a gdy go nie ma, żaden. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.message_sv]
+label = "Komunikat (szwedzki)"
+description = "Komunikat po szwedzku: jeden zwykły tekst, najwyżej 240 znaków, bez linków i znaczników. Puste: komunikat angielski, a gdy go nie ma, żaden. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.message_es]
+label = "Komunikat (hiszpański)"
+description = "Komunikat po hiszpańsku: jeden zwykły tekst, najwyżej 240 znaków, bez linków i znaczników. Puste: komunikat angielski, a gdy go nie ma, żaden. Z założenia publiczny, więc bez danych osobowych"
+
+[labels.pl.model.instance_brand.field.logo_svg]
+label = "Logo (SVG)"
+description = "Dane wejściowe configure: tekst pliku SVG, najwyżej 256 KiB, w ścisłym podzbiorze (kształty i ścieżki w jednolitych kolorach; bez skryptów, tekstu, obrazów i linków). Zapisywany jest tekst przepisany przez serwer do postaci kanonicznej, nigdy dane wejściowe; get go nie zwraca. Puste usuwa logo, które powstaje wtedy z nazwy"
+
+[labels.pl.model.instance_brand.field.hide_product_docs]
+label = "Ukryj dokumentację produktu"
+description = "true lub false: ukrywa Księgę marki i Przewodnik w Dostosowaniu, w menu konta i w palecie poleceń. Wyłączone, dopóki nie zapisano wartości logicznej true. Nie jest pokazywane przed zalogowaniem; może je odczytać każda zalogowana osoba"
+
+[labels.pl.model.instance_brand.field.dry_run]
+label = "Tryb próbny"
+description = "Dane wejściowe configure i clear: true lub false. Przy true wszystko jest sprawdzane, ale nic nie jest zapisywane ani rejestrowane; odpowiedź mówi, co by się stało, i powtarza dry_run"
+
+[labels.pl.model.instance_brand.field.set]
+label = "Ustawiona"
+description = "Odpowiedź get: czy marka jest ustawiona, czyli czy istnieje jej rekord"
+
+[labels.pl.model.instance_brand.field.v]
+label = "Wersja logo"
+description = "Odpowiedź get i configure: wersja logo (16 cyfr szesnastkowych), która zmienia się razem z logo; puste, gdy marki nie ustawiono"
+
+[labels.pl.model.instance_brand.field.effective]
+label = "Obowiązujące wartości"
+description = "Odpowiedź get: obiekt JSON z każdą obowiązującą wartością (name, slug, logo, tile_accent, accent, authenticator_issuer, site.title, site.logo_url, site.accent, favicon, title_XX i message_XX; XX to kod języka: en, de, fr, pl, fi, sv, es) i źródłem, z którego pochodzi: record, env, site, theme, unreadable lub default"
+
+[labels.pl.model.instance_brand.field.fallbacks]
+label = "Wartości zastępcze"
+description = "Odpowiedź get: lista JSON zapisanych pól, które nie przeszły kontroli przy odczycie i wróciły do wartości domyślnej, każde jako field i reason"
+
+[labels.pl.model.instance_brand.field.changes]
+label = "Zmiany"
+description = "Odpowiedź configure: lista JSON zmienionych pól (z dry_run: tych, które by się zmieniły), każde jako field, old i new; logo jako stara i nowa wersja"
+
+[labels.pl.model.instance_brand.field.refusals]
+label = "Odrzucenia"
+description = "Odpowiedź configure z dry_run: lista JSON tego, co odrzuciłoby prawdziwe wywołanie, każda pozycja jako field i rule"
+
+[labels.pl.model.instance_brand.field.cleared]
+label = "Usunięta"
+description = "Odpowiedź clear: czy marka została usunięta (z dry_run: czy zostałaby usunięta)"
+
+[labels.pl.model.instance_brand.action.configure]
+label = "Skonfiguruj"
+description = "Ustawia markę instancji. Podaj tylko pola do zmiany (pozostałe zachowują wartość); pierwsze wywołanie wymaga name. Pola: name, slug, title_XX, message_XX, logo_svg (tekst SVG), hide_product_docs (true lub false). Pusty tekst czyści pole, oprócz name. dry_run (true lub false) niczego nie zapisuje. Zwraca changes i v (z dry_run także refusals). Tylko dla osoby z platform.admin"
+
+[labels.pl.model.instance_brand.action.clear]
+label = "Usuń"
+description = "Usuwa markę instancji: kasuje jedyny rekord, więc żadna marka nie jest ustawiona. dry_run (true lub false) tylko sprawdza i niczego nie usuwa. Zwraca cleared: true, gdy marka została (z dry_run: zostałaby) usunięta, a false, gdy jej nie było; wtedy nic nie jest zapisywane. Tylko dla osoby z platform.admin"
+
+[labels.pl.model.import_map]
+name = "Mapa importu"
+description = "Skąd pochodzi zaimportowany rekord: klucz (system, tabela i identyfikator źródłowy) wiersza, z którego powstał, zapisany przez bulk_create. Polecenie search znajduje rekord po kluczu źródłowym (source_system, source_table, source_id i opcjonalnie model), a get znajduje klucze rekordu (model i id). Widać tylko wpisy rekordów, które wywołujący może czytać"
+
+[labels.pl.model.import_map.field.model]
+label = "Model"
+description = "Model zaimportowanego rekordu"
+
+[labels.pl.model.import_map.field.record]
+label = "Rekord"
+description = "Identyfikator zaimportowanego rekordu"
+
+[labels.pl.model.import_map.field.source_system]
+label = "System źródłowy"
+description = "Zewnętrzny system, z którego pochodzi wiersz, pod nazwą podaną przy imporcie"
+
+[labels.pl.model.import_map.field.source_table]
+label = "Tabela źródłowa"
+description = "Tabela, arkusz lub plik w tym systemie, z którego pochodzi wiersz"
+
+[labels.pl.model.import_map.field.source_id]
+label = "Identyfikator źródłowy"
+description = "Identyfikator wiersza w tej tabeli"
+
+[labels.pl.model.import_map.field.imported_at]
+label = "Zaimportowano"
+description = "Kiedy rekord został zaimportowany"
+
+[labels.pl.model.import_map.field.imported_by]
+label = "Zaimportowany przez"
+description = "Kto zaimportował rekord"
+
+[labels.pl.model.service_account]
+name = "Konto usługi"
+plural = "Konta usług"
+description = "Konto do wywołań przez programy: ma grupy uprawnień i wygasające klucze, a nie ma hasła ani logowania. Zmieniają je tylko administratorzy; agent może zmianę tylko zaproponować"
+
+[labels.pl.model.service_account.field.description]
+label = "Opis"
+description = "Do czego służy konto, w jednym wierszu"
+
+[labels.pl.model.service_account.field.groups]
+label = "Grupy"
+description = "Grupy uprawnień konta, oddzielone przecinkami. Nigdy grupy platformy ani grupy z admin w nazwie"
+
+[labels.pl.model.service_account.field.per_minute]
+label = "Wywołania na minutę"
+description = "Ile wywołań na minutę może wykonać konto, od 1 do 100000"
+
+[labels.pl.model.service_account.field.bulk_per_minute]
+label = "Wywołania zbiorcze na minutę"
+description = "Ile wywołań zbiorczych na minutę (bulk_create, bulk_upsert i bulk_delete liczone razem); 0 nie pozwala na żadne"
+
+[labels.pl.model.service_account.field.uploads_per_10_minutes]
+label = "Przesłane pliki na dziesięć minut"
+description = "Ile plików można przesłać w ciągu dziesięciu minut; 0 nie pozwala na żadne"
+
+[labels.pl.model.service_account.field.disabled]
+label = "Wyłączone"
+description = "Czy jego klucze są wstrzymane, dopóki konto nie zostanie włączone"
+
+[labels.pl.model.service_account.field.retired]
+label = "Wycofane"
+description = "Czy zostało wycofane na stałe, z unieważnieniem wszystkich kluczy"
+
+[labels.pl.model.service_account.field.live_keys]
+label = "Działające klucze"
+description = "Ile kluczy działa teraz, najwyżej 2"
+
+[labels.pl.model.service_account.field.last_used_at]
+label = "Ostatnio użyto"
+description = "Kiedy ostatnio użyto klucza, w sekundach od 1970 roku"
+
+[labels.pl.model.service_account.field.made_at]
+label = "Utworzono"
+description = "Kiedy je utworzono, w sekundach od 1970 roku"
+
+[labels.pl.model.service_account.field.made_by]
+label = "Utworzone przez"
+description = "Kto je utworzył"
+
+[labels.pl.model.service_account.field.previous_groups]
+label = "Poprzednie grupy"
+description = "Wynik set_groups: grupy, które miało wcześniej"
+
+[labels.pl.model.service_account.field.note]
+label = "Notatka"
+description = "Dane wejściowe retire: krótki powód do dziennika bezpieczeństwa, bez tajnych danych"
+
+[labels.pl.model.service_account.field.revoked_keys]
+label = "Unieważnione klucze"
+description = "Wynik retire: ile kluczy unieważniono"
+
+[labels.pl.model.service_account.action.add]
+label = "Dodaj"
+description = "Tworzy konto usługi: podaj id, description, groups i opcjonalnie limity"
+
+[labels.pl.model.service_account.action.set_groups]
+label = "Ustaw grupy"
+description = "Zastępuje grupy: podaj id i groups"
+
+[labels.pl.model.service_account.action.set_limits]
+label = "Ustaw limity"
+description = "Zmienia limity: podaj id i dowolne z trzech limitów"
+
+[labels.pl.model.service_account.action.disable]
+label = "Wyłącz"
+description = "Wstrzymuje klucze konta, dopóki nie zostanie ono włączone: podaj id"
+
+[labels.pl.model.service_account.action.enable]
+label = "Włącz"
+description = "Przywraca działanie kluczy konta: podaj id"
+
+[labels.pl.model.service_account.action.retire]
+label = "Wycofaj"
+description = "Wyłącza konto na stałe i unieważnia wszystkie jego klucze: podaj id i opcjonalnie note"
+
+[labels.pl.model.service_key]
+name = "Klucz usługi"
+plural = "Klucze usług"
+description = "Klucz konta usługi: wygasa w określonym dniu, jednocześnie działają najwyżej dwa, a przechowywany jest tylko skrót. Zmieniają go tylko administratorzy; agent może zmianę tylko zaproponować"
+
+[labels.pl.model.service_key.field.account]
+label = "Konto"
+description = "Konto usługi, do którego należy klucz"
+
+[labels.pl.model.service_key.field.label]
+label = "Etykieta"
+description = "Do czego służy klucz, w jednym wierszu, bez tajnych danych"
+
+[labels.pl.model.service_key.field.days]
+label = "Dni"
+description = "Dane wejściowe issue i import: ile dni działa klucz, od 1 do 180"
+
+[labels.pl.model.service_key.field.contracts]
+label = "Kontrakty"
+description = "Kontrakty, do których ograniczono klucz, oddzielone przecinkami; puste, gdy klucz wywołuje polecenia"
+
+[labels.pl.model.service_key.field.hash]
+label = "Skrót klucza"
+description = "Dane wejściowe import: wiersz wypisany przez narzędzie do skrótów dla istniejącego klucza, nigdy sam klucz"
+
+[labels.pl.model.service_key.field.unchecked]
+label = "Niesprawdzony"
+description = "Dane wejściowe import: true dla samego skrótu, którego nikt nie sprawdził"
+
+[labels.pl.model.service_key.field.key]
+label = "Klucz"
+description = "Wynik issue: pokazywany raz osobie, która zatwierdza, nigdy niezapisywany"
+
+[labels.pl.model.service_key.field.imported]
+label = "Zaimportowany"
+description = "Czy zaimportowano go na podstawie skrótu"
+
+[labels.pl.model.service_key.field.status]
+label = "Status"
+description = "live (działa), ended (wygasł) lub revoked (unieważniony)"
+
+[labels.pl.model.service_key.field.expires_at]
+label = "Wygasa"
+description = "Kiedy wygasa, w sekundach od 1970 roku"
+
+[labels.pl.model.service_key.field.days_left]
+label = "Pozostałe dni"
+description = "Dni do wygaśnięcia"
+
+[labels.pl.model.service_key.field.expiring_soon]
+label = "Wkrótce wygasa"
+description = "Czy wygasa w ciągu 14 dni"
+
+[labels.pl.model.service_key.field.last_used_at]
+label = "Ostatnio użyto"
+description = "Kiedy ostatnio go użyto, z dokładnością do pięciu minut, w sekundach od 1970 roku"
+
+[labels.pl.model.service_key.field.made_at]
+label = "Utworzono"
+description = "Kiedy go utworzono, w sekundach od 1970 roku"
+
+[labels.pl.model.service_key.field.made_by]
+label = "Utworzony przez"
+description = "Kto go utworzył"
+
+[labels.pl.model.service_key.action.issue]
+label = "Utwórz"
+description = "Tworzy klucz, który wygasa po liczbie dni podanej w days, od 1 do 180: podaj account, days i opcjonalnie label i contracts. Odpowiedź pokazuje klucz tylko raz"
+
+[labels.pl.model.service_key.action.import]
+label = "Importuj"
+description = "Przejmuje istniejący klucz na podstawie jego skrótu: podaj account, hash, days i opcjonalnie label i contracts"
+
+[labels.pl.model.service_key.action.revoke]
+label = "Unieważnij"
+description = "Unieważnia klucz na stałe: podaj account i id"
+
+[labels.pl.model.plan]
+name = "Wniosek o zatwierdzenie"
+plural = "Wnioski o zatwierdzenie"
+description = "Wniosek agenta, który czeka na człowieka albo został rozpatrzony: kto i kiedy zaproponował które polecenie dla którego rekordu i co się z nim stało. Osoba widzi wnioski, które może rozpatrzyć, oraz wnioski własnych agentów; agent widzi tylko swoje, przez get"
+
+[labels.pl.model.plan.field.seen_version]
+label = "Obejrzana wersja"
+description = "Dane wejściowe approve: wersja rekordu pokazana osobie (seen_version w odpowiedzi get); jeśli rekord od tego czasu się zmienił, nic nie zostaje wykonane, a wniosek dalej czeka"
+
+[labels.pl.model.plan.field.reason]
+label = "Powód"
+description = "Dane wejściowe reject: dlaczego, najwyżej 300 znaków, do przeczytania przez agenta; przechowywane oddzielnie od wszelkich instrukcji"
+
+[labels.pl.model.plan.action.count]
+label = "Policz"
+description = "Ile wniosków czeka na pytającą osobę (waiting), ile z nich złożyli jej własni agenci (mine_waiting) i czy może którykolwiek rozpatrzyć (can_decide). Tylko dla osób"
+
+[labels.pl.model.plan.action.approve]
+label = "Zatwierdź"
+description = "Zatwierdza czekający wniosek: polecenie zostaje wykonane tak, jak zaproponował je agent. Podaj id oraz seen_version z odpowiedzi get: jeśli rekord od tego czasu się zmienił, nic nie zostaje wykonane. Tylko dla osób"
+
+[labels.pl.model.plan.action.reject]
+label = "Odrzuć"
+description = "Odrzuca czekający wniosek: nic nie zostaje wykonane, a agent się o tym dowiaduje. Podaj id i, jeśli chcesz, reason (powód, najwyżej 300 znaków). Tylko dla osób"
+
+[labels.pl.model.route_owner]
+name = "Właściciel trasy"
+plural = "Właściciele tras"
+description = "Kto odpowiada na trasie, na której może odpowiadać usługa nadrzędna: instancja (local) czy usługa nadrzędna (upstream). Zmiana działa od następnego żądania. Przełączyć trasę może tylko operator, który sam ma routes.operator, i tylko osoba"
+
+[labels.pl.model.route_owner.field.owner]
+label = "Właściciel"
+description = "local lub upstream. Dane wejściowe set: kto od teraz odpowiada na trasie"
+
+[labels.pl.model.route_owner.field.tree]
+label = "Drzewo tras"
+description = "Prefiks drzewa tras, do którego należy trasa"
+
+[labels.pl.model.route_owner.field.kind]
+label = "Rodzaj"
+description = "route albo fallback (ścieżki drzewa, które nie należą do żadnej trasy)"
+
+[labels.pl.model.route_owner.field.source]
+label = "Źródło"
+description = "record, gdy właściciela ustawił operator, start, gdy jest to właściciel zadeklarowany w kompilacji"
+
+[labels.pl.model.route_owner.field.start]
+label = "Właściciel początkowy"
+description = "Właściciel zadeklarowany w kompilacji"
+
+[labels.pl.model.route_owner.field.relay_writes]
+label = "Przekazuje zapisy"
+description = "Czy trasa przekazuje metody inne niż GET i HEAD, gdy należy do usługi nadrzędnej"
+
+[labels.pl.model.route_owner.field.writes]
+label = "Zapisuje"
+description = "Czy trasa odpowiada na metody inne niż GET i HEAD"
+
+[labels.pl.model.route_owner.field.breaker]
+label = "Wyłącznik"
+description = "Wyłącznik usługi nadrzędnej tego drzewa według ostatniego zgłoszenia serwera: closed, open lub half_open, albo unknown przed pierwszym żądaniem"
+
+[labels.pl.model.route_owner.field.breaker_since]
+label = "Wyłącznik od"
+description = "Kiedy wyłącznik ostatnio zmienił stan, w sekundach od 1970 roku"
+
+[labels.pl.model.route_owner.field.changed_at]
+label = "Zmieniono"
+description = "Kiedy operator ostatnio ustawił właściciela, w sekundach od 1970 roku"
+
+[labels.pl.model.route_owner.field.changed_by]
+label = "Zmieniony przez"
+description = "Kto ostatnio ustawił właściciela"
+
+[labels.pl.model.route_owner.field.previous]
+label = "Poprzedni"
+description = "Wynik set: poprzedni właściciel"
+
+[labels.pl.model.route_owner.action.set]
+label = "Ustaw właściciela"
+description = "Ustala, kto odpowiada na trasie od następnego żądania: podaj id (identyfikator trasy albo DRZEWO:fallback dla ścieżek drzewa, które nie należą do żadnej trasy) i owner (local lub upstream). Tylko dla osoby, która ma routes.operator"
+
+[labels.pl.model.route_owner.field.contract]
+label = "Kontrakt"
+description = "Wynik status: kontrakt trasy, name@major"
+
+[labels.pl.model.route_owner.field.path]
+label = "Ścieżka"
+description = "Wynik status: ścieżka trasy pod prefiksem jej drzewa"
+
+[labels.pl.model.route_owner.field.methods]
+label = "Metody"
+description = "Wynik status: metody trasy, oddzielone przecinkami"
+
+[labels.pl.model.route_owner.field.access]
+label = "Dostęp"
+description = "Wynik status: key, gdy trasa wymaga klucza usługi, open, gdy żadnego nie wymaga"
+
+[labels.pl.model.route_owner.field.group]
+label = "Grupa"
+description = "Wynik status: grupa, której konto potrzebuje do trasy; puste dla trasy otwartej"
+
+[labels.pl.model.route_owner.field.calls]
+label = "Wywołania"
+description = "Wynik status: wywołania z ostatnich 28 dni (dziś i 27 poprzednich dni), dla obu właścicieli razem"
+
+[labels.pl.model.route_owner.field.calls_local]
+label = "Wywołania obsłużone tutaj"
+description = "Wynik status: wywołania z ostatnich 28 dni, na które odpowiedziała instancja"
+
+[labels.pl.model.route_owner.field.calls_upstream]
+label = "Wywołania obsłużone przez usługę nadrzędną"
+description = "Wynik status: wywołania z ostatnich 28 dni, na które odpowiedziała usługa nadrzędna"
+
+[labels.pl.model.route_owner.field.idle]
+label = "Nieużywana"
+description = "Wynik status: true, gdy trasa nie miała żadnego wywołania w ostatnich 28 dniach"
+
+[labels.pl.model.route_owner.field.limit_per_day]
+label = "Limit dzienny"
+description = "Wynik status: ile wywołań może wykonać jeden adres na trasie otwartej w ciągu doby UTC; puste, gdy limitu nie ma lub trasa nie jest otwarta"
+
+[labels.pl.model.route_owner.field.no_limit]
+label = "Bez limitu"
+description = "Wynik status: true dla trasy otwartej bez limitu na adres"
+
+[labels.pl.model.route_owner.field.caller]
+label = "Wywołujący"
+description = "Dane wejściowe status: wywołujący, którego wywołania policzyć (id konta usługi lub unknown:XXXXXXXX dla nieznanego klucza, tak jak w dzienniku). Wynik: to samo"
+
+[labels.pl.model.route_owner.field.caller_calls]
+label = "Wywołania wywołującego"
+description = "Wynik status, gdy podano caller: wywołania tego wywołującego w ostatnich 28 dniach"
+
+[labels.pl.model.route_owner.action.status]
+label = "Status"
+description = "Tylko odczyt: wszystkie trasy z drzew tras modułów z właścicielem, wywołaniami z ostatnich 28 dni według właściciela (instancja lub usługa nadrzędna) i informacją, czy trasa otwarta nie ma limitu na adres. Podaj id, aby zobaczyć jedną trasę, i caller, aby zobaczyć wywołania jednego wywołującego. Trasa bez wywołań przez 28 dni ma idle"

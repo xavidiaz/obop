@@ -1,0 +1,202 @@
+[labels.sv.module]
+name = "Fordonsflotta"
+description = "Fordon, förare och servicehistorik för en mindre fordonsflotta. Håller reda på status och servicetillfällen; den beräknar inte driftskostnader eller bränsleförbrukning. En förares status och körkortets giltighet registreras bara: inget kontrollerar dem, inte heller när en förare kopplas till ett fordon."
+summary = "Fordon, förare och servicehistorik för en mindre fordonsflotta."
+
+[labels.sv.model.fleet_vehicle]
+name = "Fordon"
+plural = "Fordon"
+description = "Ett fordon som företaget använder"
+
+[labels.sv.model.fleet_vehicle.field.plate]
+label = "Registreringsnummer"
+description = "Fordonets registreringsnummer"
+
+[labels.sv.model.fleet_vehicle.field.model]
+label = "Märke och modell"
+description = "Märke och modell, till exempel Renault Master"
+
+[labels.sv.model.fleet_vehicle.field.vin]
+label = "Chassinummer (VIN)"
+description = "Fordonets identifikationsnummer (chassinummer)"
+
+[labels.sv.model.fleet_vehicle.field.fuel]
+label = "Drivmedel"
+description = "Drivmedel: bensin, diesel, hybrid, el, övrigt"
+
+[labels.sv.model.fleet_vehicle.field.fuel.options]
+petrol = "Bensin"
+diesel = "Diesel"
+hybrid = "Hybrid"
+electric = "El"
+other = "Övrigt"
+
+[labels.sv.model.fleet_vehicle.field.odometer_km]
+label = "Mätarställning (km)"
+description = "Senast kända mätarställning i kilometer"
+
+[labels.sv.model.fleet_vehicle.field.acquired_on]
+label = "Anskaffningsdatum"
+description = "Datum då fordonet skaffades (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.fleet_vehicle.field.driver]
+label = "Förarens namn (fritext)"
+description = "Namn på föraren som just nu använder fordonet, som fritext"
+
+[labels.sv.model.fleet_vehicle.field.driver_id]
+label = "Förare"
+description = "Den registrerade förare som just nu har fordonet"
+
+[labels.sv.model.fleet_vehicle.field.state]
+label = "Status"
+description = "Tillgänglighet: tillgängligt, i bruk, underhåll, avvecklat"
+
+[labels.sv.model.fleet_vehicle.field.state.options]
+available = "Tillgängligt"
+in_service = "I bruk"
+maintenance = "Underhåll"
+retired = "Avvecklat"
+
+[labels.sv.model.fleet_vehicle.action.dispatch]
+label = "Ta i bruk"
+description = "Ta ett tillgängligt fordon i bruk"
+done = "Fordonet är i bruk"
+
+[labels.sv.model.fleet_vehicle.action.return_to_pool]
+label = "Återlämna"
+description = "Gör ett fordon i bruk tillgängligt igen"
+done = "Fordonet är tillgängligt igen"
+
+[labels.sv.model.fleet_vehicle.action.retire]
+label = "Avveckla"
+description = "Ta bort ett tillgängligt fordon ur fordonsflottan för gott (kräver en godkännare)"
+confirm = "Avveckla det här fordonet för gott? Det går inte att ångra."
+done = "Fordonet är avvecklat"
+
+[labels.sv.model.fleet_vehicle_driver]
+name = "Förare"
+plural = "Förare"
+description = "En registrerad förare med körkortsuppgifter och statusen aktiv eller avstängd"
+
+[labels.sv.model.fleet_vehicle_driver.field.name]
+label = "Namn"
+description = "Förarens fullständiga namn"
+
+[labels.sv.model.fleet_vehicle_driver.field.phone]
+label = "Telefon"
+description = "Förarens arbetstelefonnummer"
+
+[labels.sv.model.fleet_vehicle_driver.field.licence_number]
+label = "Körkortsnummer"
+description = "Körkortsnummer"
+
+[labels.sv.model.fleet_vehicle_driver.field.licence_expiry]
+label = "Körkortet giltigt till"
+description = "Datum då körkortet går ut (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.fleet_vehicle_driver.field.state]
+label = "Status"
+description = "Förarens status: aktiv, avstängd"
+
+[labels.sv.model.fleet_vehicle_driver.field.state.options]
+active = "Aktiv"
+suspended = "Avstängd"
+
+[labels.sv.model.fleet_vehicle_driver.action.suspend]
+label = "Stäng av"
+description = "Markera en förare som avstängd, till exempel efter ett utgånget körkort"
+confirm = "Stänga av den här föraren?"
+done = "Föraren är avstängd"
+
+[labels.sv.model.fleet_vehicle_driver.action.reactivate]
+label = "Återaktivera"
+description = "Sätt en avstängd förare till aktiv igen"
+done = "Föraren är aktiv igen"
+
+[labels.sv.model.fleet_vehicle_service]
+name = "Servicetillfälle"
+plural = "Servicetillfällen"
+description = "Underhåll, reparation eller besiktning av ett fordon"
+
+[labels.sv.model.fleet_vehicle_service.field.vehicle_id]
+label = "Fordon"
+description = "Fordonet som servicen gäller"
+
+[labels.sv.model.fleet_vehicle_service.field.kind]
+label = "Typ"
+description = "Typ av service: underhåll, reparation, besiktning, däck, övrigt"
+
+[labels.sv.model.fleet_vehicle_service.field.kind.options]
+maintenance = "Underhåll"
+repair = "Reparation"
+inspection = "Besiktning"
+tyres = "Däck"
+other = "Övrigt"
+
+[labels.sv.model.fleet_vehicle_service.field.service_on]
+label = "Datum"
+description = "Dagen för servicen (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.fleet_vehicle_service.field.odometer_km]
+label = "Mätarställning (km)"
+description = "Mätarställning i kilometer vid servicen"
+
+[labels.sv.model.fleet_vehicle_service.field.cost]
+label = "Kostnad"
+description = "Totalt belopp som verkstaden fakturerat (valutans minsta enhet, till exempel öre)"
+
+[labels.sv.model.fleet_vehicle_service.field.workshop]
+label = "Verkstad"
+description = "Verkstadens namn"
+
+[labels.sv.model.fleet_vehicle_service.field.notes]
+label = "Anteckningar"
+description = "Vad som gjordes eller upptäcktes"
+
+[labels.sv.model.fleet_vehicle_service.field.state]
+label = "Status"
+description = "Servicens status: planerad, klar, avbokad"
+
+[labels.sv.model.fleet_vehicle_service.field.state.options]
+planned = "Planerad"
+done = "Klar"
+cancelled = "Avbokad"
+
+[labels.sv.model.fleet_vehicle_service.action.complete]
+label = "Slutför"
+description = "Markera en planerad service som klar"
+done = "Servicen är klar"
+
+[labels.sv.model.fleet_vehicle_service.action.cancel]
+label = "Avboka"
+description = "Avboka en planerad service"
+confirm = "Avboka den här servicen?"
+done = "Servicen är avbokad"
+
+[labels.sv.model.fleet_vehicle.action.send_to_workshop]
+label = "Skicka till verkstad"
+description = "Skicka ett tillgängligt fordon till verkstaden för underhåll eller reparation"
+done = "Fordonet är på verkstad"
+
+[labels.sv.model.fleet_vehicle.action.back_in_service]
+label = "Tillbaka från verkstaden"
+description = "Gör ett fordon som kommer från verkstaden tillgängligt igen"
+done = "Fordonet är tillgängligt igen"
+
+[labels.sv.model.fleet_vehicle.filter.available]
+label = "Tillgängliga"
+
+[labels.sv.model.fleet_vehicle.filter.in_the_workshop]
+label = "På verkstad"
+
+[labels.sv.model.fleet_vehicle_driver.filter.licence_expiring]
+label = "Körkort som snart går ut"
+
+[labels.sv.model.fleet_vehicle_driver.filter.suspended]
+label = "Avstängda"
+
+[labels.sv.model.fleet_vehicle_service.filter.planned]
+label = "Planerade"
+
+[labels.sv.model.fleet_vehicle_service.filter.done]
+label = "Klara"

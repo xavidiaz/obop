@@ -1,0 +1,178 @@
+[labels.sv.module]
+name = "Fältservice"
+description = "Uppdrag hos kunder som utförs av en tekniker: schemalagt, på väg, pågår, klart eller annullerat. Ett uppdrag har kund, plats, tekniker, planerad dag och starttid (minuter efter midnatt), använda reservdelar och uppgift om kunden måste skriva under. Adress och kontaktuppgifter till platsen är personuppgifter. Kräver paketen Personal och Produkter."
+summary = "Uppdrag hos kunder som utförs av en tekniker, med använda reservdelar och kundens underskrift när den krävs."
+
+[labels.sv.model.field_service_job]
+name = "Uppdrag"
+plural = "Uppdrag"
+description = "Ett uppdrag hos en kund"
+
+[labels.sv.model.field_service_job.guard]
+message = "Ett klart eller annullerat uppdrag kan inte ändras. Planera ett uppföljande uppdrag i stället."
+
+[labels.sv.model.field_service_job.field.name]
+label = "Namn"
+description = "Kort titel på uppdraget, till exempel Byte av cirkulationspump"
+
+[labels.sv.model.field_service_job.field.customer_id]
+label = "Kund"
+description = "Kunden som uppdraget gäller"
+
+[labels.sv.model.field_service_job.field.site_name]
+label = "Platsens namn"
+description = "Platsens namn, till exempel Huvudlagret"
+
+[labels.sv.model.field_service_job.field.site_address]
+label = "Besöksadress"
+description = "Gatuadressen där arbetet utförs; ofta en privatbostad"
+
+[labels.sv.model.field_service_job.field.site_city]
+label = "Ort"
+description = "Ort där arbetet utförs"
+
+[labels.sv.model.field_service_job.field.site_postcode]
+label = "Postnummer"
+description = "Postnummer där arbetet utförs"
+
+[labels.sv.model.field_service_job.field.site_country]
+label = "Land"
+description = "Land där arbetet utförs"
+
+[labels.sv.model.field_service_job.field.site_contact_name]
+label = "Kontaktperson på plats"
+description = "Namn på den person som teknikern ska träffa på plats"
+
+[labels.sv.model.field_service_job.field.site_contact_phone]
+label = "Telefon på plats"
+description = "Telefonnummer till den person som teknikern ska träffa på plats"
+
+[labels.sv.model.field_service_job.field.technician_id]
+label = "Tekniker"
+description = "Teknikern som har fått uppdraget"
+
+[labels.sv.model.field_service_job.field.priority]
+label = "Prioritet"
+description = "Hur brådskande uppdraget är: låg, normal, hög, brådskande"
+
+[labels.sv.model.field_service_job.field.priority.options]
+low = "Låg"
+normal = "Normal"
+high = "Hög"
+urgent = "Brådskande"
+
+[labels.sv.model.field_service_job.field.description]
+label = "Beskrivning"
+description = "Vad som ska göras och vad kunden har anmält"
+
+[labels.sv.model.field_service_job.field.scheduled_on]
+label = "Dag"
+description = "Planerad dag för besöket (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.field_service_job.field.scheduled_start_minute]
+label = "Start"
+description = "Planerad start i minuter efter midnatt (540 är 09:00)"
+
+[labels.sv.model.field_service_job.field.planned_minutes]
+label = "Planerad tid"
+description = "Planerad varaktighet i minuter"
+
+[labels.sv.model.field_service_job.field.signature_required]
+label = "Underskrift krävs"
+description = "Om kunden måste godkänna arbetet med sin underskrift innan det räknas som klart"
+
+[labels.sv.model.field_service_job.field.signed_by]
+label = "Underskrivet av"
+description = "Namn på den som skrev under"
+
+[labels.sv.model.field_service_job.field.signed_on]
+label = "Underskrivet den"
+description = "Dagen då kunden skrev under (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.field_service_job.field.work_report]
+label = "Arbetsrapport"
+description = "Vad som gjordes, skrivet av teknikern"
+
+[labels.sv.model.field_service_job.field.state]
+label = "Status"
+description = "Uppdragets status: schemalagt, på väg, pågår, klart, annullerat"
+
+[labels.sv.model.field_service_job.field.state.options]
+scheduled = "Schemalagt"
+en_route = "På väg"
+in_progress = "Pågår"
+done = "Klart"
+cancelled = "Annullerat"
+
+[labels.sv.model.field_service_job.action.depart]
+label = "Jag åker nu"
+description = "Teknikern är på väg"
+done = "På väg"
+
+[labels.sv.model.field_service_job.action.start]
+label = "Påbörja arbetet"
+description = "Teknikern har kommit fram och påbörjat arbetet"
+done = "Arbetet påbörjat"
+
+[labels.sv.model.field_service_job.action.complete]
+label = "Slutför uppdraget"
+description = "Slutför uppdraget; om en underskrift krävs, fyll först i vem som skrev under och vilken dag"
+confirm = "Slutföra det här uppdraget? Ett klart uppdrag kan inte längre ändras."
+done = "Uppdraget klart"
+
+[labels.sv.model.field_service_job.action.cancel]
+label = "Annullera"
+description = "Annullera ett uppdrag som inte har påbörjats"
+confirm = "Annullera det här uppdraget? Det kan inte ändras efteråt."
+
+[labels.sv.model.field_service_part]
+name = "Reservdel"
+plural = "Reservdelar"
+description = "En reservdel eller produkt som använts i ett uppdrag"
+
+[labels.sv.model.field_service_part.guard]
+message = "Reservdelarna i ett klart eller annullerat uppdrag kan inte ändras."
+
+[labels.sv.model.field_service_part.field.job_id]
+label = "Uppdrag"
+description = "Uppdraget som reservdelen användes i"
+
+[labels.sv.model.field_service_part.field.product_id]
+label = "Produkt"
+description = "Produkten som användes"
+
+[labels.sv.model.field_service_part.field.quantity]
+label = "Antal"
+description = "Hur många enheter som användes"
+
+[labels.sv.model.field_service_part.field.unit_price]
+label = "À-pris"
+description = "Pris per enhet som kunden betalar (valutans minsta enhet, till exempel öre); produktens försäljningspris om inget anges"
+
+[labels.sv.model.field_service_part.field.note]
+label = "Anteckning"
+description = "Kommentar om reservdelen, till exempel serienummer"
+
+[labels.sv.model.field_service_job.action.complete.assert.signed]
+message = "Kunden måste först godkänna uppdraget: fyll i vem som skrev under och vilken dag"
+
+[labels.sv.model.field_service_job.section.job]
+label = "Uppdrag"
+
+[labels.sv.model.field_service_job.section.customer_and_site]
+label = "Kund och plats"
+
+[labels.sv.model.field_service_job.section.schedule]
+label = "Schema"
+
+[labels.sv.model.field_service_job.section.sign_off]
+label = "Kundens godkännande"
+
+[labels.sv.model.field_service_job.section.report]
+label = "Rapport"
+
+[labels.sv.model.field_service_job.filter.today]
+label = "I dag"
+
+[labels.sv.model.field_service_job.filter.not_done]
+label = "Inte klara"

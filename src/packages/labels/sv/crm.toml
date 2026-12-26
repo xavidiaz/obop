@@ -1,0 +1,69 @@
+[labels.sv.module]
+name = "CRM"
+summary = "Leads och affärsmöjligheter genom en pipeline från första kontakt till vunnen eller förlorad."
+
+[labels.sv.model.lead]
+name = "Lead"
+plural = "Leads"
+description = "En möjlig affär med en kontakt"
+
+[labels.sv.model.lead.field.title]
+label = "Titel"
+description = "Kort beskrivning av affärsmöjligheten"
+
+[labels.sv.model.lead.field.contact_name]
+label = "Kontaktens namn"
+description = "Kontaktpersonens namn"
+
+[labels.sv.model.lead.field.contact_email]
+label = "Kontaktens e-post"
+description = "Kontaktpersonens e-postadress"
+
+[labels.sv.model.lead.field.expected_revenue_minor]
+label = "Förväntad intäkt"
+description = "Förväntad intäkt i valutans minsta enhet"
+
+[labels.sv.model.lead.field.party_id]
+label = "Kund"
+description = "Kunden: kontakten som en offert från leadet gäller"
+
+[labels.sv.model.lead.field.expected_close]
+label = "Förväntat avslut"
+description = "Dag då affären väntas avslutas (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.lead.field.lost_reason]
+label = "Orsak till förlorad affär"
+description = "Varför affärsmöjligheten förlorades"
+
+[labels.sv.model.lead.field.stage]
+label = "Fas"
+description = "Fas i pipelinen: nytt, kvalificerat, vunnet eller förlorat"
+
+[labels.sv.model.lead.field.stage.options]
+new = "Nytt"
+qualified = "Kvalificerat"
+won = "Vunnet"
+lost = "Förlorat"
+
+[labels.sv.model.lead.action.qualify]
+label = "Kvalificera"
+description = "Flytta ett nytt lead till fasen Kvalificerat"
+done = "Leadet kvalificerat"
+
+[labels.sv.model.lead.action.mark_won]
+label = "Markera som vunnet"
+description = "Flytta leadet till fasen Vunnet"
+done = "Markerat som vunnet"
+
+[labels.sv.model.lead.action.mark_lost]
+label = "Markera som förlorat"
+description = "Flytta leadet till fasen Förlorat"
+confirm = "Markera det här leadet som förlorat?"
+done = "Markerat som förlorat"
+
+[labels.sv.model.lead.action.reopen]
+label = "Öppna igen"
+description = "Flytta tillbaka leadet till fasen Nytt"
+
+[labels.sv.model.lead.section.why_it_was_lost]
+label = "Varför det förlorades"

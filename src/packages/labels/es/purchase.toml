@@ -1,0 +1,160 @@
+[labels.es.module]
+name = "Compras"
+description = "Proveedores, pedidos de compra y líneas de pedido con un flujo de borrador, enviado, confirmado, recibido y cancelado. Un pedido tiene un número de una serie, su total es la suma de sus líneas, y al recibir la mercancía se crea un movimiento de stock en borrador por línea en la ubicación de recepción (el almacén los valida)."
+summary = "Proveedores, pedidos de compra y líneas de pedido con un flujo de borrador, enviado, confirmado y recibido."
+
+[labels.es.model.purchase_vendor]
+name = "Proveedor"
+plural = "Proveedores"
+description = "Condiciones de compra de un contacto al que compras"
+
+[labels.es.model.purchase_vendor.field.party_id]
+label = "Tercero"
+description = "La ficha de contacto del proveedor"
+
+[labels.es.model.purchase_vendor.field.vendor_reference]
+label = "Referencia del proveedor"
+description = "Tu número de cliente en este proveedor"
+
+[labels.es.model.purchase_vendor.field.payment_terms_days]
+label = "Plazo de pago (días)"
+description = "Días de plazo para pagar una factura"
+
+[labels.es.model.purchase_vendor.field.lead_time_days]
+label = "Plazo de entrega (días)"
+description = "Días habituales entre el pedido y la entrega"
+
+[labels.es.model.purchase_vendor.field.iban]
+label = "IBAN"
+description = "Cuenta bancaria en la que se paga al proveedor"
+
+[labels.es.model.purchase_vendor.field.active]
+label = "Activo"
+description = "Indica si todavía compras a este proveedor"
+
+[labels.es.model.purchase_order]
+name = "Pedido de compra"
+plural = "Pedidos de compra"
+description = "Una solicitud a un proveedor para que suministre bienes o servicios"
+
+[labels.es.model.purchase_order.guard]
+message = "Un pedido recibido o cancelado no se puede modificar, salvo sus notas."
+
+[labels.es.model.purchase_order.field.reference]
+label = "Referencia del proveedor"
+description = "Número de presupuesto o referencia del proveedor para este pedido, si lo hay"
+
+[labels.es.model.purchase_order.field.vendor_id]
+label = "Proveedor"
+description = "El proveedor al que se hace el pedido"
+
+[labels.es.model.purchase_order.field.ordered_on]
+label = "Fecha del pedido"
+description = "Fecha en que se hizo el pedido (AAAA-MM-DD)"
+
+[labels.es.model.purchase_order.field.expected_on]
+label = "Fecha prevista"
+description = "Fecha en que se espera la mercancía (AAAA-MM-DD)"
+
+[labels.es.model.purchase_order.field.currency]
+label = "Moneda"
+description = "Código de moneda ISO 4217, por ejemplo EUR"
+
+[labels.es.model.purchase_order.field.total]
+label = "Total"
+description = "Total del pedido: la suma de los importes de las líneas (en la unidad mínima de la moneda, por ejemplo céntimos)"
+
+[labels.es.model.purchase_order.field.notes]
+label = "Notas"
+description = "Instrucciones de entrega y observaciones para el proveedor"
+
+[labels.es.model.purchase_order.field.state]
+label = "Estado"
+description = "Estado del pedido: borrador, enviado, confirmado, recibido, cancelado"
+
+[labels.es.model.purchase_order.field.state.options]
+draft = "Borrador"
+sent = "Enviado"
+confirmed = "Confirmado"
+received = "Recibido"
+cancelled = "Cancelado"
+
+[labels.es.model.purchase_order.action.send]
+label = "Enviar"
+description = "Enviar un pedido en borrador al proveedor como solicitud de presupuesto"
+done = "Marcado como enviado"
+
+[labels.es.model.purchase_order.action.confirm]
+label = "Confirmar"
+description = "Hacer el pedido en firme al proveedor (solo responsables)"
+confirm = "¿Confirmar este pedido con el proveedor?"
+done = "Pedido confirmado"
+
+[labels.es.model.purchase_order.action.receive]
+label = "Recibir"
+description = "Registrar que llegó la mercancía: en la ubicación de recepción se crea un movimiento de stock en borrador por línea, por la cantidad recibida si se indicó y, si no, por la pedida, para que el almacén lo valide; los movimientos llevan el número del pedido como documento de origen (requiere el grupo inventory.user)"
+confirm = "¿Recibir la mercancía? Si hay una ubicación de recepción, se crea un movimiento de stock en borrador por cada línea para que el almacén lo valide, y el pedido ya no se podrá modificar."
+done = "Pedido recibido"
+
+[labels.es.model.purchase_order.action.cancel]
+label = "Cancelar"
+description = "Cancelar un pedido que aún no se ha enviado"
+confirm = "¿Cancelar este pedido?"
+done = "Pedido cancelado"
+
+[labels.es.model.purchase_order_line]
+name = "Línea de pedido"
+plural = "Líneas de pedido"
+description = "Un producto o servicio de un pedido de compra"
+
+[labels.es.model.purchase_order_line.guard]
+message = "Las líneas de un pedido recibido o cancelado no se pueden modificar."
+
+[labels.es.model.purchase_order_line.field.order_id]
+label = "Pedido"
+description = "El pedido al que pertenece la línea"
+
+[labels.es.model.purchase_order_line.field.product_id]
+label = "Producto"
+description = "El producto pedido"
+
+[labels.es.model.purchase_order_line.field.description]
+label = "Descripción"
+description = "Texto para el proveedor si es distinto del nombre del producto"
+
+[labels.es.model.purchase_order_line.field.quantity]
+label = "Cantidad"
+description = "Unidades pedidas"
+
+[labels.es.model.purchase_order_line.field.unit_price]
+label = "Precio unitario"
+description = "Precio acordado por unidad (en la unidad mínima de la moneda, por ejemplo céntimos)"
+
+[labels.es.model.purchase_order_line.field.received_quantity]
+label = "Cantidad recibida"
+description = "Unidades que llegaron, si son menos o más de las pedidas; si está vacío, llegó la cantidad pedida. Indícalas antes de recibir el pedido"
+
+[labels.es.model.purchase_order.field.number]
+label = "Número"
+description = "Número de pedido de compra, como PO-00042; se asigna al crear el pedido"
+
+[labels.es.model.purchase_order.field.receive_location_id]
+label = "Ubicación de recepción"
+description = "Dónde se va a recibir la mercancía; al recibir el pedido se crean los movimientos de stock hacia esta ubicación"
+
+[labels.es.model.purchase_order_line.field.amount]
+label = "Importe"
+description = "Importe de la línea: cantidad por precio unitario (en la unidad mínima de la moneda)"
+
+[labels.es.model.purchase_order_line.field.receipt_quantity]
+label = "Cantidad que entra en stock"
+description = "Unidades que la recepción pone en stock: la cantidad recibida si se indicó y, si no, la pedida"
+
+[labels.es.model.purchase_order.filter.to_send]
+label = "Por enviar"
+
+[labels.es.model.purchase_order.filter.to_receive]
+label = "Por recibir"
+
+[labels.es.model.purchase_order.filter.late]
+label = "Retrasados"

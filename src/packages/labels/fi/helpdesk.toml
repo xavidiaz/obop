@@ -1,0 +1,174 @@
+[labels.fi.module]
+name = "Asiakastuki"
+description = "Tukitiketit, joilla on prioriteetti, vakavuus ja palvelutasotavoitteet, avoimesta käsittelyyn, ratkaistuun ja suljettuun. Tavoitteet vain kirjataan: järjestelmä ei valvo niitä eikä mittaa aikaa. Jokainen tiketti saa numeron sarjasta luotaessa."
+summary = "Tukitiketit, joilla on prioriteetti, vakavuus ja palvelutasotavoitteet, avoimesta käsittelyyn, ratkaistuun ja suljettuun."
+
+[labels.fi.model.helpdesk_sla]
+name = "Palvelutaso (SLA)"
+plural = "Palvelutasot (SLA)"
+description = "Palvelutaso: kuinka nopeasti tietyn prioriteetin tiketteihin pitää vastata ja ne ratkaista"
+
+[labels.fi.model.helpdesk_sla.field.name]
+label = "Nimi"
+description = "Palvelutason nimi, esimerkiksi Kiireellinen 4 tunnissa"
+
+[labels.fi.model.helpdesk_sla.field.priority]
+label = "Prioriteetti"
+description = "Tiketin prioriteetti, jota palvelutaso koskee: matala, normaali, korkea, kiireellinen"
+
+[labels.fi.model.helpdesk_sla.field.priority.options]
+low = "Matala"
+normal = "Normaali"
+high = "Korkea"
+urgent = "Kiireellinen"
+
+[labels.fi.model.helpdesk_sla.field.first_response_minutes]
+label = "Ensivastauksen tavoiteaika"
+description = "Tavoiteaika ensimmäiseen vastaukseen minuutteina"
+
+[labels.fi.model.helpdesk_sla.field.resolution_minutes]
+label = "Ratkaisun tavoiteaika"
+description = "Tavoiteaika tiketin ratkaisuun minuutteina"
+
+[labels.fi.model.helpdesk_sla.field.active]
+label = "Aktiivinen"
+description = "Voiko palvelutason valita uusille tiketeille"
+
+[labels.fi.model.helpdesk_ticket]
+name = "Tiketti"
+plural = "Tiketit"
+description = "Asiakastukipyyntö"
+
+[labels.fi.model.helpdesk_ticket.guard]
+message = "Suljettua tikettiä ei voi muuttaa. Avaa uusi tiketti, jos ongelma palaa."
+
+[labels.fi.model.helpdesk_ticket.field.subject]
+label = "Aihe"
+description = "Yhden rivin yhteenveto ongelmasta"
+
+[labels.fi.model.helpdesk_ticket.field.description]
+label = "Kuvaus"
+description = "Ongelman tarkka kuvaus ja mitä asiakas on yrittänyt"
+
+[labels.fi.model.helpdesk_ticket.field.requester_name]
+label = "Pyytäjä"
+description = "Apua pyytävän henkilön nimi"
+
+[labels.fi.model.helpdesk_ticket.field.requester_email]
+label = "Pyytäjän sähköposti"
+description = "Apua pyytävän henkilön sähköpostiosoite"
+
+[labels.fi.model.helpdesk_ticket.field.category]
+label = "Luokka"
+description = "Pyynnön laji: kysymys, häiriö, ongelma, kehitysehdotus"
+
+[labels.fi.model.helpdesk_ticket.field.category.options]
+question = "Kysymys"
+incident = "Häiriö"
+problem = "Ongelma"
+feature_request = "Kehitysehdotus"
+
+[labels.fi.model.helpdesk_ticket.field.priority]
+label = "Prioriteetti"
+description = "Kuinka pian pyyntö pitää käsitellä: matala, normaali, korkea, kiireellinen"
+
+[labels.fi.model.helpdesk_ticket.field.priority.options]
+low = "Matala"
+normal = "Normaali"
+high = "Korkea"
+urgent = "Kiireellinen"
+
+[labels.fi.model.helpdesk_ticket.field.severity]
+label = "Vakavuus"
+description = "Kuinka pahasti ongelma haittaa asiakasta: vähäinen, merkittävä, kriittinen"
+
+[labels.fi.model.helpdesk_ticket.field.severity.options]
+minor = "Vähäinen"
+major = "Merkittävä"
+critical = "Kriittinen"
+
+[labels.fi.model.helpdesk_ticket.field.assignee]
+label = "Vastuuhenkilö"
+description = "Tikettiä hoitavan tukihenkilön nimi; jos kenttä on tyhjä, tiketin käsittelyyn ottaneen nimi tulee siihen"
+
+[labels.fi.model.helpdesk_ticket.field.sla_id]
+label = "Palvelutaso (SLA)"
+description = "Palvelutaso, jota vasten tikettiä mitataan"
+
+[labels.fi.model.helpdesk_ticket.field.opened_on]
+label = "Avattu"
+description = "Päivä, jona tiketti vastaanotettiin (VVVV-KK-PP)"
+
+[labels.fi.model.helpdesk_ticket.field.first_response_on]
+label = "Ensivastauksen päivä"
+description = "Päivä, jona asiakkaalle vastattiin ensimmäisen kerran (VVVV-KK-PP)"
+
+[labels.fi.model.helpdesk_ticket.field.due_on]
+label = "Määräpäivä"
+description = "Päivä, johon mennessä tiketti pitäisi palvelutason mukaan ratkaista (VVVV-KK-PP)"
+
+[labels.fi.model.helpdesk_ticket.field.resolved_on]
+label = "Ratkaistu"
+description = "Päivä, jona ongelma ratkaistiin (VVVV-KK-PP); jos kenttä on tyhjä, ratkaistuksi merkitseminen asettaa siihen kuluvan päivän"
+
+[labels.fi.model.helpdesk_ticket.field.resolution]
+label = "Ratkaisu"
+description = "Miten ongelma ratkaistiin"
+
+[labels.fi.model.helpdesk_ticket.field.state]
+label = "Tila"
+description = "Tiketin tila: avoin, käsittelyssä, ratkaistu, suljettu"
+
+[labels.fi.model.helpdesk_ticket.field.state.options]
+open = "Avoin"
+in_progress = "Käsittelyssä"
+resolved = "Ratkaistu"
+closed = "Suljettu"
+
+[labels.fi.model.helpdesk_ticket.action.take]
+label = "Ota käsittelyyn"
+description = "Aloita avoimen tiketin käsittely"
+done = "Tiketti otettu käsittelyyn"
+
+[labels.fi.model.helpdesk_ticket.action.resolve]
+label = "Merkitse ratkaistuksi"
+description = "Merkitse käsittelyssä oleva tiketti ratkaistuksi"
+done = "Tiketti ratkaistu"
+
+[labels.fi.model.helpdesk_ticket.action.close]
+label = "Sulje tiketti"
+description = "Sulje ratkaistu tiketti lopullisesti (vain pääkäyttäjä)"
+confirm = "Suljetaanko tämä tiketti lopullisesti? Suljettua tikettiä ei voi enää muuttaa."
+done = "Tiketti suljettu"
+
+[labels.fi.model.helpdesk_ticket.action.reopen]
+label = "Avaa uudelleen"
+description = "Avaa ratkaistu tiketti uudelleen, kun ongelma palaa"
+
+[labels.fi.model.helpdesk_ticket.field.number]
+label = "Numero"
+description = "Tiketin numero, esimerkiksi TCK-00042; annetaan tikettiä luotaessa"
+
+[labels.fi.model.helpdesk_ticket.section.request]
+label = "Pyyntö"
+
+[labels.fi.model.helpdesk_ticket.section.requester]
+label = "Pyytäjä"
+
+[labels.fi.model.helpdesk_ticket.section.handling]
+label = "Käsittely"
+
+[labels.fi.model.helpdesk_ticket.section.resolution]
+label = "Ratkaisu"
+
+[labels.fi.model.helpdesk_ticket.filter.not_closed]
+label = "Sulkemattomat"
+
+[labels.fi.model.helpdesk_ticket.filter.unassigned]
+label = "Ilman vastuuhenkilöä"
+
+[labels.fi.model.helpdesk_ticket.filter.mine]
+label = "Omat"
+
+[labels.fi.model.helpdesk_ticket.filter.overdue]
+label = "Myöhässä"

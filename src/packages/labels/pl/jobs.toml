@@ -1,0 +1,227 @@
+# Machine-drafted labels of the built-in Jobs module (D100, J2).
+
+[labels.pl.module]
+name = "Zadania w tle"
+description = "Zadania w kolejce i według harmonogramu: harmonogramy w strefie czasowej, które w każdym terminie dodają zadanie do kolejki, zawsze tylko raz, bez względu na to, ile procesów uruchamia harmonogramy."
+summary = "Harmonogramy zadań w tle: cron lub co N minut, w wybranej strefie czasowej, z regułą dla pominiętych uruchomień."
+
+[labels.pl.model.schedule]
+name = "Harmonogram"
+plural = "Harmonogramy"
+description = "Rozkład, który w każdym terminie dodaje zadanie do kolejki: pięć pól crona lub @every, odczytywane w podanej strefie czasowej. Identyfikatorem rekordu jest nazwa harmonogramu"
+
+[labels.pl.model.schedule.field.name]
+label = "Nazwa"
+description = "Nazwa harmonogramu: od 1 do 64 znaków ze zbioru a-z 0-9 _ . : -"
+
+[labels.pl.model.schedule.field.queue]
+label = "Kolejka"
+description = "Kolejka, do której trafiają zadania"
+
+[labels.pl.model.schedule.field.kind]
+label = "Rodzaj"
+description = "Rodzaj zadań"
+
+[labels.pl.model.schedule.field.timetable]
+label = "Rozkład"
+description = "Pięć pól crona (minuta, godzina, dzień miesiąca, miesiąc, dzień tygodnia), makro (@hourly, @daily, @weekly, @monthly, @yearly) albo @every z czasem, na przykład 90s, 5m lub 1h30m"
+
+[labels.pl.model.schedule.field.zone]
+label = "Strefa czasowa"
+description = "Strefa czasowa IANA, w której odczytywany jest rozkład crona, na przykład Europe/Stockholm; gdy jej nie podano, strefa instancji"
+
+[labels.pl.model.schedule.field.missed]
+label = "Pominięte uruchomienia"
+description = "Co dzieje się z terminami, które minęły, gdy nic nie działało: skip je pomija (ostatni i tak się uruchomi, jeśli spóźnia się najwyżej o czas karencji), catch_up uruchamia zadanie raz, za ostatni termin"
+
+[labels.pl.model.schedule.field.missed.options]
+skip = "Pomiń"
+catch_up = "Nadrób raz"
+
+[labels.pl.model.schedule.field.grace_seconds]
+label = "Czas karencji (sekundy)"
+description = "Przy skip: o ile sekund może się spóźnić ostatni termin, by nadal się uruchomić (domyślnie 60, najwyżej 86 400)"
+
+[labels.pl.model.schedule.field.payload]
+label = "Dane wejściowe"
+description = "Dane wejściowe każdego zadania jako tekst JSON (domyślnie pusty obiekt); identyfikatory i kursory, nigdy dane osobowe"
+
+[labels.pl.model.schedule.field.next_slot]
+label = "Następny termin"
+description = "Następny termin, który nie został jeszcze obsłużony"
+
+[labels.pl.model.schedule.field.last_slot]
+label = "Ostatni termin"
+description = "Ostatni termin, który został obsłużony"
+
+[labels.pl.model.schedule.field.paused]
+label = "Wstrzymany"
+description = "Wstrzymany harmonogram nie uruchamia zadań"
+
+[labels.pl.model.schedule.field.paused_by]
+label = "Wstrzymany przez"
+description = "Kto go wstrzymał"
+
+[labels.pl.model.schedule.field.paused_reason]
+label = "Powód wstrzymania"
+description = "Dlaczego został wstrzymany"
+
+[labels.pl.model.schedule.field.reason]
+label = "Powód"
+description = "Dane akcji „Wstrzymaj”: dlaczego harmonogram jest wstrzymywany; zapisywane w polu „Powód wstrzymania”"
+
+[labels.pl.model.schedule.field.declared]
+label = "Zadeklarowany w kodzie"
+description = "Utworzony przez kod, który deklaruje swoje harmonogramy, a nie przez polecenie; usunięcie działa tylko do chwili, gdy kod zadeklaruje go ponownie"
+
+[labels.pl.model.schedule.field.recorded_at]
+label = "Utworzono"
+description = "Kiedy został utworzony"
+
+[labels.pl.model.schedule.field.modified_at]
+label = "Zmieniono"
+description = "Kiedy ostatnio się zmienił"
+
+[labels.pl.model.schedule.action.pause]
+label = "Wstrzymaj"
+description = "Zatrzymuje harmonogram; powód zostaje zapisany. Terminy, które miną w tym czasie, nie są nadrabiane"
+
+[labels.pl.model.schedule.action.resume]
+label = "Wznów"
+description = "Wznawia wstrzymany harmonogram od jego najbliższego terminu"
+
+[labels.pl.model.queue]
+name = "Kolejka"
+plural = "Kolejki"
+description = "Kolejka zadań w tle: ile zadań czeka, jest w toku, wykonanych i porzuconych oraz czy pobieranie jest wstrzymane. Kolejka istnieje, gdy wskaże ją jakieś zadanie; identyfikatorem rekordu jest jej nazwa"
+
+[labels.pl.model.queue.field.name]
+label = "Nazwa"
+description = "Nazwa kolejki"
+
+[labels.pl.model.queue.field.paused]
+label = "Wstrzymana"
+description = "Ze wstrzymanej kolejki nie pobiera się zadań: oczekujące czekają, nowe są nadal przyjmowane, a te w toku dobiegają końca"
+
+[labels.pl.model.queue.field.paused_reason]
+label = "Powód wstrzymania"
+description = "Dlaczego ją wstrzymano"
+
+[labels.pl.model.queue.field.reason]
+label = "Powód"
+description = "Dane akcji „Wstrzymaj”: dlaczego kolejka jest wstrzymywana; zapisywane w polu „Powód wstrzymania”"
+
+[labels.pl.model.queue.field.queued]
+label = "Oczekujące"
+description = "Zadania czekające na wykonanie"
+
+[labels.pl.model.queue.field.running]
+label = "W toku"
+description = "Zadania, które wykonują teraz procesy robocze"
+
+[labels.pl.model.queue.field.done]
+label = "Wykonane"
+description = "Zadania zakończone powodzeniem"
+
+[labels.pl.model.queue.field.dead]
+label = "Porzucone"
+description = "Porzucone zadania: wyczerpały liczbę ponowień lub nie powiodły się na stałe. Przywrócisz je z poziomu zadania"
+
+[labels.pl.model.queue.field.oldest_queued]
+label = "Najstarsze oczekujące"
+description = "Kiedy przypadał termin najstarszego oczekującego zadania; odległa data oznacza, że kolejka ma zaległości"
+
+[labels.pl.model.queue.action.pause]
+label = "Wstrzymaj"
+description = "Zatrzymuje pobieranie zadań z kolejki; powód zostaje zapisany. Zadania nadal napływają, a te w toku dobiegają końca"
+
+[labels.pl.model.queue.action.resume]
+label = "Wznów"
+description = "Wznawia pobieranie zadań ze wstrzymanej kolejki"
+
+[labels.pl.model.job]
+name = "Zadanie"
+plural = "Zadania"
+description = "Jednostka pracy w tle: kolejka, rodzaj, dane wejściowe i status. Tworzona przez kod i harmonogramy, nigdy ręcznie. Identyfikatorem rekordu jest identyfikator zadania"
+
+[labels.pl.model.job.field.queue]
+label = "Kolejka"
+description = "Kolejka, w której jest zadanie"
+
+[labels.pl.model.job.field.kind]
+label = "Rodzaj"
+description = "Co robi zadanie: rodzaj, dla którego zarejestrowano procedurę obsługi"
+
+[labels.pl.model.job.field.state]
+label = "Status"
+description = "queued czeka na swój termin, running jest wykonywane przez proces roboczy, done jest zakończone, dead nie powiodło się na stałe lub wyczerpało ponowienia"
+
+[labels.pl.model.job.field.state.options]
+queued = "Oczekujące"
+running = "W toku"
+done = "Wykonane"
+dead = "Porzucone"
+
+[labels.pl.model.job.field.priority]
+label = "Priorytet"
+description = "Wyższe wartości są wykonywane pierwsze"
+
+[labels.pl.model.job.field.run_at]
+label = "Termin"
+description = "Kiedy zadanie ma zostać wykonane"
+
+[labels.pl.model.job.field.attempts]
+label = "Próby"
+description = "Dotychczas rozpoczęte próby"
+
+[labels.pl.model.job.field.failures]
+label = "Niepowodzenia"
+description = "Nieudane próby od ostatniego postępu lub przywrócenia"
+
+[labels.pl.model.job.field.max_attempts]
+label = "Maks. liczba prób"
+description = "Po ilu nieudanych próbach zadanie zostaje porzucone"
+
+[labels.pl.model.job.field.fence]
+label = "Znacznik pobrania"
+description = "Liczy pobrania zadania; proces, który je wykonuje, podaje przy zapisie otrzymany znacznik"
+
+[labels.pl.model.job.field.lease_owner]
+label = "Wykonywane przez"
+description = "Proces roboczy, który wykonuje zadanie"
+
+[labels.pl.model.job.field.lease_until]
+label = "Zajęte do"
+description = "Do kiedy zadanie jest zarezerwowane dla procesu, jeśli rezerwacja nie zostanie odnowiona"
+
+[labels.pl.model.job.field.last_error]
+label = "Ostatni błąd"
+description = "Dlaczego nie powiodła się ostatnia nieudana próba"
+
+[labels.pl.model.job.field.dead_reason]
+label = "Powód porzucenia"
+description = "Dlaczego zadanie zostało porzucone"
+
+[labels.pl.model.job.field.key]
+label = "Klucz idempotentności"
+description = "Klucz idempotentności, jeśli zadanie go ma"
+
+[labels.pl.model.job.field.payload]
+label = "Dane wejściowe"
+description = "Dane wejściowe zadania jako tekst JSON. Identyfikatory i kursory, nigdy dane osobowe; widoczne tylko dla administratorów zadań"
+
+[labels.pl.model.job.field.recorded_at]
+label = "Utworzono"
+description = "Kiedy zadanie utworzono"
+
+[labels.pl.model.job.field.modified_at]
+label = "Zmieniono"
+description = "Kiedy zadanie ostatnio się zmieniło"
+
+[labels.pl.model.job.field.finished_at]
+label = "Zakończono"
+description = "Kiedy zadanie zostało wykonane lub porzucone"
+
+[labels.pl.model.job.action.revive]
+label = "Przywróć"
+description = "Zwraca porzucone zadanie do jego kolejki, z natychmiastowym terminem i nową pulą prób"

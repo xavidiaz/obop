@@ -1,0 +1,202 @@
+[labels.pl.module]
+name = "Flota"
+description = "Pojazdy, kierowcy i historia serwisowa małej floty. Śledzi status i wpisy serwisowe; nie oblicza kosztów eksploatacji ani zużycia paliwa. Status kierowcy i ważność prawa jazdy są tylko zapisywane: nic ich nie sprawdza, nawet przy przypisywaniu kierowcy do pojazdu."
+summary = "Pojazdy, kierowcy i historia serwisowa małej floty."
+
+[labels.pl.model.fleet_vehicle]
+name = "Pojazd"
+plural = "Pojazdy"
+description = "Pojazd użytkowany przez firmę"
+
+[labels.pl.model.fleet_vehicle.field.plate]
+label = "Numer rejestracyjny"
+description = "Numer rejestracyjny z tablicy pojazdu"
+
+[labels.pl.model.fleet_vehicle.field.model]
+label = "Marka i model"
+description = "Marka i model, na przykład Renault Master"
+
+[labels.pl.model.fleet_vehicle.field.vin]
+label = "VIN"
+description = "Numer identyfikacyjny pojazdu (numer nadwozia)"
+
+[labels.pl.model.fleet_vehicle.field.fuel]
+label = "Paliwo"
+description = "Rodzaj paliwa lub napędu: benzyna, diesel, hybrydowy, elektryczny, inny"
+
+[labels.pl.model.fleet_vehicle.field.fuel.options]
+petrol = "Benzyna"
+diesel = "Diesel"
+hybrid = "Hybrydowy"
+electric = "Elektryczny"
+other = "Inny"
+
+[labels.pl.model.fleet_vehicle.field.odometer_km]
+label = "Przebieg (km)"
+description = "Ostatni znany stan licznika w kilometrach"
+
+[labels.pl.model.fleet_vehicle.field.acquired_on]
+label = "Data nabycia"
+description = "Data włączenia pojazdu do floty (RRRR-MM-DD)"
+
+[labels.pl.model.fleet_vehicle.field.driver]
+label = "Kierowca (dowolny tekst)"
+description = "Imię i nazwisko kierowcy, który teraz używa pojazdu, jako dowolny tekst"
+
+[labels.pl.model.fleet_vehicle.field.driver_id]
+label = "Kierowca"
+description = "Kierowca z ewidencji, do którego pojazd jest teraz przypisany"
+
+[labels.pl.model.fleet_vehicle.field.state]
+label = "Status"
+description = "Dostępność: dostępny, w użyciu, w warsztacie, wycofany"
+
+[labels.pl.model.fleet_vehicle.field.state.options]
+available = "Dostępny"
+in_service = "W użyciu"
+maintenance = "W warsztacie"
+retired = "Wycofany"
+
+[labels.pl.model.fleet_vehicle.action.dispatch]
+label = "Wydaj"
+description = "Wydaje dostępny pojazd do użytku"
+done = "Pojazd jest w użyciu"
+
+[labels.pl.model.fleet_vehicle.action.return_to_pool]
+label = "Zwróć do puli"
+description = "Zwraca pojazd z użytku do puli dostępnych"
+done = "Pojazd wrócił do puli"
+
+[labels.pl.model.fleet_vehicle.action.retire]
+label = "Wycofaj"
+description = "Wycofuje dostępny pojazd z floty na stałe (wymaga osoby zatwierdzającej)"
+confirm = "Wycofać ten pojazd na stałe? Tej operacji nie można cofnąć."
+done = "Pojazd jest wycofany"
+
+[labels.pl.model.fleet_vehicle_driver]
+name = "Kierowca"
+plural = "Kierowcy"
+description = "Kierowca w ewidencji z danymi prawa jazdy i statusem: aktywny lub zawieszony"
+
+[labels.pl.model.fleet_vehicle_driver.field.name]
+label = "Imię i nazwisko"
+description = "Imię i nazwisko kierowcy"
+
+[labels.pl.model.fleet_vehicle_driver.field.phone]
+label = "Telefon"
+description = "Służbowy numer telefonu kierowcy"
+
+[labels.pl.model.fleet_vehicle_driver.field.licence_number]
+label = "Numer prawa jazdy"
+description = "Numer prawa jazdy"
+
+[labels.pl.model.fleet_vehicle_driver.field.licence_expiry]
+label = "Prawo jazdy ważne do"
+description = "Data wygaśnięcia prawa jazdy (RRRR-MM-DD)"
+
+[labels.pl.model.fleet_vehicle_driver.field.state]
+label = "Status"
+description = "Status kierowcy: aktywny, zawieszony"
+
+[labels.pl.model.fleet_vehicle_driver.field.state.options]
+active = "Aktywny"
+suspended = "Zawieszony"
+
+[labels.pl.model.fleet_vehicle_driver.action.suspend]
+label = "Zawieś"
+description = "Oznacza kierowcę jako zawieszonego, na przykład gdy prawo jazdy straciło ważność"
+confirm = "Zawiesić tego kierowcę?"
+done = "Kierowca jest zawieszony"
+
+[labels.pl.model.fleet_vehicle_driver.action.reactivate]
+label = "Aktywuj ponownie"
+description = "Przywraca zawieszonemu kierowcy status aktywny"
+done = "Kierowca jest znów aktywny"
+
+[labels.pl.model.fleet_vehicle_service]
+name = "Wpis serwisowy"
+plural = "Wpisy serwisowe"
+description = "Serwis okresowy, naprawa lub przegląd techniczny pojazdu"
+
+[labels.pl.model.fleet_vehicle_service.field.vehicle_id]
+label = "Pojazd"
+description = "Serwisowany pojazd"
+
+[labels.pl.model.fleet_vehicle_service.field.kind]
+label = "Rodzaj"
+description = "Rodzaj prac: serwis okresowy, naprawa, przegląd techniczny, opony, inne"
+
+[labels.pl.model.fleet_vehicle_service.field.kind.options]
+maintenance = "Serwis okresowy"
+repair = "Naprawa"
+inspection = "Przegląd techniczny"
+tyres = "Opony"
+other = "Inne"
+
+[labels.pl.model.fleet_vehicle_service.field.service_on]
+label = "Data"
+description = "Data wykonania prac (RRRR-MM-DD)"
+
+[labels.pl.model.fleet_vehicle_service.field.odometer_km]
+label = "Przebieg (km)"
+description = "Stan licznika w kilometrach w chwili serwisu"
+
+[labels.pl.model.fleet_vehicle_service.field.cost]
+label = "Koszt"
+description = "Łączna kwota z faktury warsztatu (w najmniejszych jednostkach waluty, np. groszach)"
+
+[labels.pl.model.fleet_vehicle_service.field.workshop]
+label = "Warsztat"
+description = "Nazwa warsztatu lub serwisu"
+
+[labels.pl.model.fleet_vehicle_service.field.notes]
+label = "Notatki"
+description = "Co zrobiono lub co stwierdzono"
+
+[labels.pl.model.fleet_vehicle_service.field.state]
+label = "Status"
+description = "Status serwisu: zaplanowany, wykonany, anulowany"
+
+[labels.pl.model.fleet_vehicle_service.field.state.options]
+planned = "Zaplanowany"
+done = "Wykonany"
+cancelled = "Anulowany"
+
+[labels.pl.model.fleet_vehicle_service.action.complete]
+label = "Oznacz jako wykonany"
+description = "Oznacza zaplanowany serwis jako wykonany"
+done = "Oznaczono jako wykonany"
+
+[labels.pl.model.fleet_vehicle_service.action.cancel]
+label = "Anuluj"
+description = "Anuluje zaplanowany serwis"
+confirm = "Anulować ten serwis?"
+done = "Anulowano serwis"
+
+[labels.pl.model.fleet_vehicle.action.send_to_workshop]
+label = "Wyślij do warsztatu"
+description = "Wysyła dostępny pojazd do warsztatu na serwis lub naprawę"
+done = "Pojazd jest w warsztacie"
+
+[labels.pl.model.fleet_vehicle.action.back_in_service]
+label = "Odbierz z warsztatu"
+description = "Przywraca pojazd z warsztatu do puli dostępnych"
+done = "Pojazd wrócił do puli"
+
+[labels.pl.model.fleet_vehicle.filter.available]
+label = "Dostępne"
+
+[labels.pl.model.fleet_vehicle.filter.in_the_workshop]
+label = "W warsztacie"
+
+[labels.pl.model.fleet_vehicle_driver.filter.licence_expiring]
+label = "Wygasające prawo jazdy"
+
+[labels.pl.model.fleet_vehicle_driver.filter.suspended]
+label = "Zawieszeni"
+
+[labels.pl.model.fleet_vehicle_service.filter.planned]
+label = "Zaplanowane"
+
+[labels.pl.model.fleet_vehicle_service.filter.done]
+label = "Wykonane"

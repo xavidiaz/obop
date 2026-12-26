@@ -1,0 +1,92 @@
+[labels.sv.module]
+name = "Försäljning"
+summary = "Offerter och försäljningsorder för dina kunder."
+
+[labels.sv.model.sale_order]
+name = "Offert/order"
+plural = "Offerter och order"
+description = "En offert eller bekräftad order till en kund"
+
+[labels.sv.model.sale_order.guard]
+message = "En bekräftad order kan inte ändras. Annullera den för att rätta den."
+
+[labels.sv.model.sale_order.field.party_id]
+label = "Kund"
+description = "Offertens eller orderns kund"
+
+[labels.sv.model.sale_order.field.lead_id]
+label = "Lead"
+description = "CRM-leadet som offerten gjordes för; dess kund om ingen annan anges"
+
+[labels.sv.model.sale_order.field.state]
+label = "Status"
+description = "Livscykel: utkast, bekräftad eller annullerad"
+
+[labels.sv.model.sale_order.field.state.options]
+draft = "Offert"
+confirmed = "Försäljningsorder"
+cancelled = "Annullerad"
+
+[labels.sv.model.sale_order.field.total_minor]
+label = "Totalt"
+description = "Orderns totalbelopp i valutans minsta enhet, summan av raderna"
+
+[labels.sv.model.sale_order.field.currency]
+label = "Valuta"
+description = "Valutakod enligt ISO 4217"
+
+[labels.sv.model.sale_order.action.confirm]
+label = "Bekräfta"
+description = "Bekräfta en order i utkast"
+done = "Ordern bekräftad; ett fakturautkast är klart"
+
+[labels.sv.model.sale_order.action.cancel]
+label = "Annullera"
+description = "Annullera en order"
+confirm = "Annullera den här ordern? Dess fakturautkast makuleras samtidigt."
+done = "Ordern annullerad"
+
+[labels.sv.model.sale_order.action.reset_to_draft]
+label = "Återställ till utkast"
+description = "Återställ en annullerad order till utkast"
+
+[labels.sv.model.sale_order.field.number]
+label = "Nummer"
+description = "Ordernummer, till exempel SO-00042; tilldelas när ordern skapas"
+
+[labels.sv.model.sale_order.field.quote_date]
+label = "Offertdatum"
+description = "Offertens datum (ÅÅÅÅ-MM-DD), skrivs ut på den; i dag om inget anges"
+
+[labels.sv.model.sale_order.field.confirmed_on]
+label = "Bekräftad den"
+description = "Datum då ordern bekräftades (ÅÅÅÅ-MM-DD), skrivs ut på orderbekräftelsen"
+
+[labels.sv.model.sale_order_line]
+name = "Orderrad"
+plural = "Orderrader"
+description = "En produkt eller tjänst på en försäljningsorder"
+
+[labels.sv.model.sale_order_line.field.order_id]
+label = "Order"
+description = "Försäljningsordern som raden tillhör"
+
+[labels.sv.model.sale_order_line.field.product_id]
+label = "Produkt"
+description = "Produkten som säljs"
+
+[labels.sv.model.sale_order_line.field.description]
+label = "Beskrivning"
+description = "Det som säljs, så som det står på fakturan"
+
+[labels.sv.model.sale_order_line.field.quantity]
+label = "Antal"
+description = "Sålt antal"
+
+[labels.sv.model.sale_order_line.field.unit_price_minor]
+label = "À-pris"
+description = "Pris för en enhet i valutans minsta enhet"
+
+[labels.sv.model.sale_order_line.field.amount_minor]
+label = "Belopp"
+description = "Radbelopp i valutans minsta enhet: antal gånger à-pris"

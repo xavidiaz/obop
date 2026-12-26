@@ -1,0 +1,227 @@
+# Machine-drafted labels of the built-in Jobs module (D100, J2).
+
+[labels.fr.module]
+name = "Tâches de fond"
+description = "Tâches en file d’attente et tâches planifiées : des planifications, dans un fuseau horaire, placent une tâche dans une file à chaque échéance, une seule fois, quel que soit le nombre de processus qui exécutent un planificateur."
+summary = "Planification des tâches de fond : cron ou toutes les N minutes, dans un fuseau horaire, avec une règle pour les exécutions manquées."
+
+[labels.fr.model.schedule]
+name = "Planification"
+plural = "Planifications"
+description = "Un calendrier qui place une tâche dans une file à chaque échéance : cinq champs cron ou @every, lus dans un fuseau horaire donné. L’identifiant d’un enregistrement est son nom"
+
+[labels.fr.model.schedule.field.name]
+label = "Nom"
+description = "Le nom de la planification : 1 à 64 caractères parmi a-z 0-9 _ . : -"
+
+[labels.fr.model.schedule.field.queue]
+label = "File d’attente"
+description = "La file où vont les tâches"
+
+[labels.fr.model.schedule.field.kind]
+label = "Type"
+description = "Le type des tâches"
+
+[labels.fr.model.schedule.field.timetable]
+label = "Calendrier"
+description = "Cinq champs cron (minute heure jour mois jour de la semaine), un raccourci (@hourly, @daily, @weekly, @monthly, @yearly) ou @every suivi d’une durée comme 90s, 5m ou 1h30m"
+
+[labels.fr.model.schedule.field.zone]
+label = "Fuseau horaire"
+description = "Le fuseau IANA dans lequel un calendrier cron est lu, par exemple Europe/Stockholm ; celui de l’instance si rien n’est indiqué"
+
+[labels.fr.model.schedule.field.missed]
+label = "Exécutions manquées"
+description = "Ce qu’il advient des échéances arrivées quand rien ne tournait : skip les ignore (la dernière s’exécute encore si son retard ne dépasse pas le délai de grâce), catch_up s’exécute une fois pour la dernière"
+
+[labels.fr.model.schedule.field.missed.options]
+skip = "Ignorer"
+catch_up = "Rattraper une fois"
+
+[labels.fr.model.schedule.field.grace_seconds]
+label = "Délai de grâce (secondes)"
+description = "Avec skip, le retard maximal de la dernière échéance pour qu’elle s’exécute encore (60 par défaut, 86 400 au plus)"
+
+[labels.fr.model.schedule.field.payload]
+label = "Données"
+description = "Les données remises à chaque tâche, en texte JSON (par défaut un objet vide) ; des identifiants et des curseurs, jamais de données personnelles"
+
+[labels.fr.model.schedule.field.next_slot]
+label = "Prochaine échéance"
+description = "La prochaine échéance qui n’a pas encore été traitée"
+
+[labels.fr.model.schedule.field.last_slot]
+label = "Dernière échéance"
+description = "La dernière échéance qui a été traitée"
+
+[labels.fr.model.schedule.field.paused]
+label = "En pause"
+description = "Une planification en pause ne crée pas de tâches"
+
+[labels.fr.model.schedule.field.paused_by]
+label = "Mise en pause par"
+description = "Qui l’a mise en pause"
+
+[labels.fr.model.schedule.field.paused_reason]
+label = "Motif de la pause"
+description = "Pourquoi elle a été mise en pause"
+
+[labels.fr.model.schedule.field.reason]
+label = "Motif"
+description = "Paramètre de pause : pourquoi la planification est mise en pause ; enregistré comme motif de la pause"
+
+[labels.fr.model.schedule.field.declared]
+label = "Déclarée dans le code"
+description = "Créée par du code qui déclare ses planifications, pas par une commande ; une suppression ne dure que jusqu’à ce que le code la déclare de nouveau"
+
+[labels.fr.model.schedule.field.recorded_at]
+label = "Créée le"
+description = "Quand elle a été créée"
+
+[labels.fr.model.schedule.field.modified_at]
+label = "Modifiée le"
+description = "Quand elle a été modifiée pour la dernière fois"
+
+[labels.fr.model.schedule.action.pause]
+label = "Mettre en pause"
+description = "Arrête une planification ; le motif est conservé. Les échéances qui passent entre-temps ne sont pas rattrapées"
+
+[labels.fr.model.schedule.action.resume]
+label = "Reprendre"
+description = "Relance une planification en pause à partir de sa prochaine échéance"
+
+[labels.fr.model.queue]
+name = "File d’attente"
+plural = "Files d’attente"
+description = "Une file de tâches de fond : combien sont en attente, en cours, terminées et abandonnées, et si leur prise en charge est en pause. Une file existe dès qu’une tâche la nomme ; l’identifiant d’un enregistrement est son nom"
+
+[labels.fr.model.queue.field.name]
+label = "Nom"
+description = "Le nom de la file"
+
+[labels.fr.model.queue.field.paused]
+label = "En pause"
+description = "Les tâches d’une file en pause ne sont pas prises en charge : elles attendent, de nouvelles tâches sont toujours acceptées et celles en cours se terminent"
+
+[labels.fr.model.queue.field.paused_reason]
+label = "Motif de la pause"
+description = "Pourquoi elle a été mise en pause"
+
+[labels.fr.model.queue.field.reason]
+label = "Motif"
+description = "Paramètre de pause : pourquoi la file est mise en pause ; enregistré comme motif de la pause"
+
+[labels.fr.model.queue.field.queued]
+label = "En attente"
+description = "Tâches qui attendent leur exécution"
+
+[labels.fr.model.queue.field.running]
+label = "En cours"
+description = "Tâches qu’un processus exécute en ce moment"
+
+[labels.fr.model.queue.field.done]
+label = "Terminées"
+description = "Tâches qui se sont terminées"
+
+[labels.fr.model.queue.field.dead]
+label = "Abandonnées"
+description = "Tâches qui ont épuisé leurs tentatives ou échoué définitivement. Relancez-en une depuis la tâche"
+
+[labels.fr.model.queue.field.oldest_queued]
+label = "Plus ancienne en attente"
+description = "Échéance de la plus ancienne tâche en attente ; une date ancienne signifie que la file a du retard"
+
+[labels.fr.model.queue.action.pause]
+label = "Mettre en pause"
+description = "Arrête la prise en charge des tâches d’une file ; le motif est conservé. De nouvelles tâches arrivent toujours et celles en cours se terminent"
+
+[labels.fr.model.queue.action.resume]
+label = "Reprendre"
+description = "Reprend la prise en charge des tâches d’une file en pause"
+
+[labels.fr.model.job]
+name = "Tâche"
+plural = "Tâches"
+description = "Une unité de travail de fond : une file, un type, des données et un statut. Créée par du code et par des planifications, jamais à la main. L’identifiant d’un enregistrement est celui de la tâche"
+
+[labels.fr.model.job.field.queue]
+label = "File d’attente"
+description = "La file dans laquelle se trouve la tâche"
+
+[labels.fr.model.job.field.kind]
+label = "Type"
+description = "Ce que fait la tâche : le type pour lequel un gestionnaire est enregistré"
+
+[labels.fr.model.job.field.state]
+label = "Statut"
+description = "En attente : son heure n’est pas venue ; en cours : un processus l’exécute ; terminée ; abandonnée : elle a échoué définitivement ou épuisé ses tentatives"
+
+[labels.fr.model.job.field.state.options]
+queued = "En attente"
+running = "En cours"
+done = "Terminée"
+dead = "Abandonnée"
+
+[labels.fr.model.job.field.priority]
+label = "Priorité"
+description = "Les valeurs les plus élevées passent d’abord"
+
+[labels.fr.model.job.field.run_at]
+label = "Échéance"
+description = "Quand la tâche doit s’exécuter"
+
+[labels.fr.model.job.field.attempts]
+label = "Tentatives"
+description = "Tentatives commencées jusqu’ici"
+
+[labels.fr.model.job.field.failures]
+label = "Échecs"
+description = "Tentatives échouées depuis la dernière progression ou la dernière relance"
+
+[labels.fr.model.job.field.max_attempts]
+label = "Nombre maximal de tentatives"
+description = "Nombre de tentatives échouées après lequel la tâche est abandonnée"
+
+[labels.fr.model.job.field.fence]
+label = "N° de prise en charge"
+description = "Compte les prises en charge de la tâche ; chaque écriture d’un détenteur porte le numéro qu’il a reçu"
+
+[labels.fr.model.job.field.lease_owner]
+label = "Détenue par"
+description = "Le processus qui détient la tâche"
+
+[labels.fr.model.job.field.lease_until]
+label = "Réservée jusqu’à"
+description = "Quand la réservation du détenteur prend fin, sauf renouvellement"
+
+[labels.fr.model.job.field.last_error]
+label = "Dernière erreur"
+description = "Pourquoi la dernière tentative échouée n’a pas abouti"
+
+[labels.fr.model.job.field.dead_reason]
+label = "Motif de l’abandon"
+description = "Pourquoi la tâche est abandonnée"
+
+[labels.fr.model.job.field.key]
+label = "Clé d’idempotence"
+description = "La clé d’idempotence, quand la tâche en a une"
+
+[labels.fr.model.job.field.payload]
+label = "Données"
+description = "Les données d’entrée de la tâche, en texte JSON. Des identifiants et des curseurs, jamais de données personnelles ; visibles des seuls administrateurs des tâches"
+
+[labels.fr.model.job.field.recorded_at]
+label = "Créée le"
+description = "Quand la tâche a été créée"
+
+[labels.fr.model.job.field.modified_at]
+label = "Modifiée le"
+description = "Quand la tâche a été modifiée pour la dernière fois"
+
+[labels.fr.model.job.field.finished_at]
+label = "Terminée le"
+description = "Quand la tâche a été terminée ou abandonnée"
+
+[labels.fr.model.job.action.revive]
+label = "Relancer"
+description = "Remet une tâche abandonnée dans sa file, à exécuter tout de suite, avec un compteur d’échecs remis à zéro"

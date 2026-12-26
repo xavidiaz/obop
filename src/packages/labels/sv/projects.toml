@@ -1,0 +1,205 @@
+[labels.sv.module]
+name = "Projekt"
+description = "Projekt, milstolpar och uppgifter med ansvariga, deadlines och status. Ett projekt visar hur stor andel av uppgifterna som är klara och den tid som uppskattats för dem."
+summary = "Projekt, milstolpar och uppgifter med ansvariga, deadlines och status."
+
+[labels.sv.model.projects_project]
+name = "Projekt"
+plural = "Projekt"
+description = "Ett arbete med ett mål"
+
+[labels.sv.model.projects_project.field.name]
+label = "Namn"
+description = "Projektets namn"
+
+[labels.sv.model.projects_project.field.code]
+label = "Kod"
+description = "Kort referens som används i rapporter, till exempel WEB-24"
+
+[labels.sv.model.projects_project.field.project_manager]
+label = "Projektledare"
+description = "Namn på personen som ansvarar för projektet"
+
+[labels.sv.model.projects_project.field.start_on]
+label = "Startdatum"
+description = "Planerat startdatum (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.projects_project.field.deadline]
+label = "Deadline"
+description = "Datum då projektet måste vara klart (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.projects_project.field.budget]
+label = "Budget"
+description = "Överenskommen budget för projektet (valutans minsta enhet, till exempel öre)"
+
+[labels.sv.model.projects_project.field.customer_id]
+label = "Kund"
+description = "Kunden som projektets fakturerbara tid faktureras"
+
+[labels.sv.model.projects_project.field.hourly_rate]
+label = "Timpris"
+description = "Priset för en timme fakturerbar tid när projektets tid faktureras (valutans minsta enhet, till exempel öre)"
+
+[labels.sv.model.projects_project.field.description]
+label = "Beskrivning"
+description = "Projektets mål och omfattning"
+
+[labels.sv.model.projects_project.field.state]
+label = "Status"
+description = "Projektets status: planerat, aktivt, avslutat"
+
+[labels.sv.model.projects_project.field.state.options]
+planned = "Planerat"
+active = "Aktivt"
+done = "Avslutat"
+
+[labels.sv.model.projects_project.action.start]
+label = "Starta"
+description = "Gör ett planerat projekt aktivt"
+
+[labels.sv.model.projects_project.action.finish]
+label = "Avsluta"
+description = "Markera ett aktivt projekt som avslutat"
+done = "Projektet avslutat"
+
+[labels.sv.model.projects_project.action.reopen]
+label = "Öppna igen"
+description = "Öppna ett avslutat projekt igen"
+
+[labels.sv.model.projects_milestone]
+name = "Milstolpe"
+plural = "Milstolpar"
+description = "En kontrollpunkt i ett projekt"
+
+[labels.sv.model.projects_milestone.field.project_id]
+label = "Projekt"
+description = "Projektet som milstolpen tillhör"
+
+[labels.sv.model.projects_milestone.field.name]
+label = "Namn"
+description = "Milstolpens namn, till exempel Design godkänd"
+
+[labels.sv.model.projects_milestone.field.due_on]
+label = "Måldatum"
+description = "Datum då milstolpen ska vara nådd (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.projects_milestone.field.description]
+label = "Beskrivning"
+description = "Vad som måste gälla för att milstolpen ska räknas som nådd"
+
+[labels.sv.model.projects_milestone.field.state]
+label = "Status"
+description = "Milstolpens status: väntande, nådd, missad"
+
+[labels.sv.model.projects_milestone.field.state.options]
+pending = "Väntande"
+reached = "Nådd"
+missed = "Missad"
+
+[labels.sv.model.projects_milestone.action.reach]
+label = "Markera som nådd"
+description = "Markera en väntande milstolpe som nådd"
+
+[labels.sv.model.projects_milestone.action.miss]
+label = "Markera som missad"
+description = "Registrera att en väntande milstolpe missades"
+confirm = "Registrera den här milstolpen som missad?"
+
+[labels.sv.model.projects_task]
+name = "Uppgift"
+plural = "Uppgifter"
+description = "En arbetsuppgift inom ett projekt"
+
+[labels.sv.model.projects_task.field.title]
+label = "Titel"
+description = "Vad som behöver göras"
+
+[labels.sv.model.projects_task.field.project_id]
+label = "Projekt"
+description = "Projektet som uppgiften tillhör; tomt för en privat uppgift"
+
+[labels.sv.model.projects_task.field.milestone_id]
+label = "Milstolpe"
+description = "Milstolpen som uppgiften bidrar till"
+
+[labels.sv.model.projects_task.field.assignee]
+label = "Ansvarig"
+description = "Namn på den som ansvarar för uppgiften"
+
+[labels.sv.model.projects_task.field.priority]
+label = "Prioritet"
+description = "Hur viktig uppgiften är: låg, normal, hög"
+
+[labels.sv.model.projects_task.field.priority.options]
+low = "Låg"
+normal = "Normal"
+high = "Hög"
+
+[labels.sv.model.projects_task.field.due_on]
+label = "Förfallodatum"
+description = "Datum då uppgiften ska vara klar (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.projects_task.field.estimate_minutes]
+label = "Uppskattad tid"
+description = "Planerad arbetsinsats i minuter"
+
+[labels.sv.model.projects_task.field.description]
+label = "Beskrivning"
+description = "Detaljer, acceptanskriterier och länkar"
+
+[labels.sv.model.projects_task.field.state]
+label = "Status"
+description = "Uppgiftens status: att göra, pågår, klar, annullerad"
+
+[labels.sv.model.projects_task.field.state.options]
+todo = "Att göra"
+doing = "Pågår"
+done = "Klar"
+cancelled = "Annullerad"
+
+[labels.sv.model.projects_task.action.begin]
+label = "Påbörja"
+description = "Börja arbeta med en uppgift som väntar på att göras"
+
+[labels.sv.model.projects_task.action.complete]
+label = "Slutför"
+description = "Markera en pågående uppgift som klar"
+
+[labels.sv.model.projects_task.action.cancel]
+label = "Annullera"
+description = "Annullera en uppgift som aldrig påbörjades"
+confirm = "Annullera den här uppgiften?"
+
+[labels.sv.model.projects_project.field.estimate_minutes]
+label = "Uppskattad tid"
+description = "Uppskattad tid för alla projektets uppgifter som inte är annullerade, i minuter"
+
+[labels.sv.model.projects_project.field.progress]
+label = "Andel klart"
+description = "Andel av projektets uppgifter som är klara, i procent; annullerade uppgifter räknas inte"
+
+[labels.sv.model.projects_milestone.action.reset]
+label = "Återställ"
+description = "Sätt tillbaka en nådd milstolpe till väntande, till exempel om den markerades av misstag"
+
+[labels.sv.model.projects_milestone.action.reset_missed]
+label = "Återställ"
+description = "Sätt tillbaka en missad milstolpe till väntande, till exempel om dess datum har flyttats"
+
+[labels.sv.model.projects_task.action.complete_now]
+label = "Slutför"
+description = "Markera en uppgift som klar direkt, utan att först påbörja den"
+
+[labels.sv.model.projects_task.action.reopen]
+label = "Öppna igen"
+description = "Öppna en klar uppgift igen; den får status Att göra"
+
+[labels.sv.model.projects_task.action.reopen_cancelled]
+label = "Öppna igen"
+description = "Öppna en annullerad uppgift igen; den får status Att göra"
+
+[labels.sv.model.projects_task.filter.open]
+label = "Öppna uppgifter"
+
+[labels.sv.model.projects_task.filter.overdue]
+label = "Försenade"

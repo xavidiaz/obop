@@ -1,0 +1,608 @@
+[labels.fi.module]
+name = "Verkkokauppa"
+description = "Verkkokauppa: tuoteryhmät, tuotesivut käännöksineen, toimitustavat, alennuskoodit ja verkkotilaukset. Kun julkinen sivusto on käytössä, asiakkaat tilaavat ilman tiliä. Palvelin laskee hinnat, alennukset ja verot ja vähentää varastosaldon. Maksu tilisiirrolla, kortilla (Stripe Checkout) tai esittelynä. Hyvityksen hyväksyy pääkäyttäjä. Asiakastiedot eivät ole julkisia. Vaatii Tuotteet-paketin."
+
+summary = "Verkkokauppa: tuotesivut, toimitustavat, alennuskoodit ja verkkotilaukset sekä julkinen kauppa, kun sivusto on käytössä."
+
+[labels.fi.model.ecommerce_category]
+name = "Tuoteryhmä"
+plural = "Tuoteryhmät"
+description = "Kaupassa yhdessä näytettävien tuotesivujen ryhmä"
+
+[labels.fi.model.ecommerce_category.field.name]
+label = "Nimi"
+description = "Kaupassa näytettävä tuoteryhmän nimi"
+
+[labels.fi.model.ecommerce_category.field.slug]
+label = "URL-tunnus"
+description = "Tuoteryhmän osa verkko-osoitteessa, pienillä kirjaimilla ja yhdysmerkein"
+
+[labels.fi.model.ecommerce_category.field.description]
+label = "Kuvaus"
+description = "Lyhyt teksti tuoteryhmästä"
+
+[labels.fi.model.ecommerce_category.field.sequence]
+label = "Järjestys"
+description = "Tuoteryhmien järjestys, pienin ensin"
+
+[labels.fi.model.ecommerce_category.field.published]
+label = "Näytä kaupassa"
+description = "Näkyykö tuoteryhmä asiakkaille"
+
+[labels.fi.model.ecommerce_listing]
+name = "Tuotesivu"
+plural = "Tuotesivut"
+description = "Tuote sellaisena kuin se näkyy verkkokaupassa"
+
+[labels.fi.model.ecommerce_listing.field.product_id]
+label = "Tuote"
+description = "Verkossa myytävä tuote"
+
+[labels.fi.model.ecommerce_listing.field.title]
+label = "Otsikko"
+description = "Kaupassa näytettävä otsikko; tuotteen nimi, ellei toista anneta"
+
+[labels.fi.model.ecommerce_listing.field.slug]
+label = "URL-tunnus"
+description = "Tuotesivun osa verkko-osoitteessa, pienillä kirjaimilla ja yhdysmerkein"
+
+[labels.fi.model.ecommerce_listing.field.summary]
+label = "Yhteenveto"
+description = "Yksi tai kaksi lausetta, jotka näkyvät tuotekorteissa"
+
+[labels.fi.model.ecommerce_listing.field.description]
+label = "Kuvaus"
+description = "Tuotesivulla näytettävä kuvaus Markdown-muodossa"
+
+[labels.fi.model.ecommerce_listing.field.category_id]
+label = "Tuoteryhmä"
+description = "Tuoteryhmä, jossa tuotesivu näytetään"
+
+[labels.fi.model.ecommerce_listing.field.price]
+label = "Hinta"
+description = "Verollinen hinta kaupassa (valuutan pienimmässä yksikössä, esimerkiksi sentteinä); tuotteen myyntihinta, ellei toista anneta"
+
+[labels.fi.model.ecommerce_listing.field.compare_at_price]
+label = "Aiempi hinta"
+description = "Aiempi hinta, joka näytetään yliviivattuna (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_listing.field.currency]
+label = "Valuutta"
+description = "Hintojen ISO 4217 -valuuttakoodi, esimerkiksi EUR; tyhjä tarkoittaa instanssin asetuksissa valittua kaupan valuuttaa"
+
+[labels.fi.model.ecommerce_listing.field.sku]
+label = "SKU"
+description = "Tuotesivulla näytettävä tuotekoodi (SKU); tuotteen oma SKU, ellei toista anneta"
+
+[labels.fi.model.ecommerce_listing.field.stock_policy]
+label = "Varastokäytäntö"
+description = "Mitä tapahtuu, kun varasto loppuu: aina saatavilla, estä myynti, salli jälkitoimitus"
+
+[labels.fi.model.ecommerce_listing.field.stock_policy.options]
+always_available = "Aina saatavilla"
+block_when_out = "Estä myynti, kun loppu"
+allow_backorder = "Salli jälkitoimitus"
+
+[labels.fi.model.ecommerce_listing.field.stock_quantity]
+label = "Varastosaldo"
+description = "Varastossa olevat kappaleet varastokäytäntöä varten. Jokainen tilaus vähentää kappaleensa kassalla, ja peruutettu, vanhentunut tai hyvitetty tilaus palauttaa ne; korjaa määrä käsin inventoinnin jälkeen"
+
+[labels.fi.model.ecommerce_listing.field.published]
+label = "Näytä kaupassa"
+description = "Näkyykö tuotesivu asiakkaille"
+
+[labels.fi.model.ecommerce_listing_translation]
+name = "Tuotesivun käännös"
+plural = "Tuotesivujen käännökset"
+description = "Tuotesivu käännettynä toiselle kielelle"
+
+[labels.fi.model.ecommerce_listing_translation.field.listing_id]
+label = "Tuotesivu"
+description = "Tuotesivu, jonka käännös tämä on"
+
+[labels.fi.model.ecommerce_listing_translation.field.lang]
+label = "Kieli"
+description = "Käännöksen kieli: en, de, fr, pl, fi, sv tai es"
+
+[labels.fi.model.ecommerce_listing_translation.field.lang.options]
+en = "Englanti"
+de = "Saksa"
+fr = "Ranska"
+pl = "Puola"
+fi = "Suomi"
+sv = "Ruotsi"
+es = "Espanja"
+
+[labels.fi.model.ecommerce_listing_translation.field.title]
+label = "Otsikko"
+description = "Käännetty otsikko"
+
+[labels.fi.model.ecommerce_listing_translation.field.summary]
+label = "Yhteenveto"
+description = "Tuotekortin teksti käännettynä"
+
+[labels.fi.model.ecommerce_listing_translation.field.description]
+label = "Kuvaus"
+description = "Käännetty kuvaus Markdown-muodossa"
+
+[labels.fi.model.ecommerce_listing_translation.field.published]
+label = "Julkaistu"
+description = "Näytetäänkö käännös; se on saatavilla vain, kun sen tuotesivu on julkaistu"
+
+[labels.fi.model.ecommerce_shipping_method]
+name = "Toimitustapa"
+plural = "Toimitustavat"
+description = "Tilausten toimitustapa hintoineen"
+
+[labels.fi.model.ecommerce_shipping_method.field.name]
+label = "Nimi"
+description = "Kassalla näytettävä nimi, esimerkiksi Normaali toimitus"
+
+[labels.fi.model.ecommerce_shipping_method.field.carrier]
+label = "Kuljetusliike"
+description = "Toimituksen hoitava kuljetusliike, esimerkiksi DHL"
+
+[labels.fi.model.ecommerce_shipping_method.field.price]
+label = "Hinta"
+description = "Toimituksen hinta (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_shipping_method.field.free_over]
+label = "Ilmainen toimitus yli"
+description = "Tilauksen summa, jonka ylittyessä toimitus on ilmainen (valuutan pienimmässä yksikössä); tyhjä tarkoittaa, ettei toimitus ole koskaan ilmainen"
+
+[labels.fi.model.ecommerce_shipping_method.field.delivery_days]
+label = "Toimitusaika (pv)"
+description = "Tavallinen toimitusaika päivinä"
+
+[labels.fi.model.ecommerce_shipping_method.field.active]
+label = "Aktiivinen"
+description = "Voivatko asiakkaat valita toimitustavan"
+
+[labels.fi.model.ecommerce_discount_code]
+name = "Alennuskoodi"
+plural = "Alennuskoodit"
+description = "Koodi, jonka asiakas kirjoittaa kassalla saadakseen alennuksen"
+
+[labels.fi.model.ecommerce_discount_code.field.code]
+label = "Koodi"
+description = "Koodi, jonka asiakas kirjoittaa, esimerkiksi KEVAT10"
+
+[labels.fi.model.ecommerce_discount_code.field.kind]
+label = "Laji"
+description = "Alennuksen laji: prosentti tai kiinteä summa"
+
+[labels.fi.model.ecommerce_discount_code.field.kind.options]
+percent = "Prosentti"
+fixed = "Kiinteä summa"
+
+[labels.fi.model.ecommerce_discount_code.field.value]
+label = "Arvo"
+description = "Alennuksen suuruus: prosenttialennus peruspisteinä (1000 tarkoittaa 10,00 prosenttia), kiinteä alennus valuutan pienimmässä yksikössä"
+
+[labels.fi.model.ecommerce_discount_code.field.starts_on]
+label = "Alkaa"
+description = "Ensimmäinen päivä, jona koodi toimii (VVVV-KK-PP)"
+
+[labels.fi.model.ecommerce_discount_code.field.ends_on]
+label = "Päättyy"
+description = "Viimeinen päivä, jona koodi toimii (VVVV-KK-PP)"
+
+[labels.fi.model.ecommerce_discount_code.field.max_uses]
+label = "Käyttökertoja enintään"
+description = "Kuinka monta kertaa koodia voi käyttää yhteensä; tyhjä tarkoittaa, ettei rajaa ole"
+
+[labels.fi.model.ecommerce_discount_code.field.used_count]
+label = "Käyttökerrat"
+description = "Kuinka monta kertaa koodia on käytetty. Kauppa laskee käytön, kun tilaus tehdään, ja peruuttaa sen, jos tilaus peruutetaan tai jää maksamatta"
+
+[labels.fi.model.ecommerce_discount_code.field.minimum_order]
+label = "Vähimmäistilaus"
+description = "Pienin tilaussumma, jolla koodi toimii (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_discount_code.field.active]
+label = "Aktiivinen"
+description = "Voiko koodia käyttää"
+
+[labels.fi.model.ecommerce_order]
+name = "Verkkotilaus"
+plural = "Verkkotilaukset"
+description = "Verkossa tehty tilaus"
+
+[labels.fi.model.ecommerce_order.guard]
+message = "Toimitettua, peruutettua tai hyvitettyä tilausta ei voi muuttaa, vain sen yhteystietoa ja seurantatunnusta."
+
+[labels.fi.model.ecommerce_order.field.number]
+label = "Numero"
+description = "Asiakkaalle näytettävä tilausnumero. Vapaa teksti: paketit eivät voi luoda numerosarjoja, ja julkinen kassa arpoo numeron"
+
+[labels.fi.model.ecommerce_order.field.customer_email]
+label = "Asiakkaan sähköposti"
+description = "Tilauksen tehneen asiakkaan sähköpostiosoite"
+
+[labels.fi.model.ecommerce_order.field.customer_name]
+label = "Asiakkaan nimi"
+description = "Tilauksen tehneen asiakkaan nimi"
+
+[labels.fi.model.ecommerce_order.field.customer_id]
+label = "Yhteystieto"
+description = "Asiakasta vastaava yhteystieto, kun asiakas tunnetaan"
+
+[labels.fi.model.ecommerce_order.field.shipping_address]
+label = "Toimitusosoite"
+description = "Osoite, johon tilaus toimitetaan"
+
+[labels.fi.model.ecommerce_order.field.billing_address]
+label = "Laskutusosoite"
+description = "Laskutusosoite, kun se poikkeaa toimitusosoitteesta"
+
+[labels.fi.model.ecommerce_order.field.shipping_method_id]
+label = "Toimitustapa"
+description = "Valittu toimitustapa"
+
+[labels.fi.model.ecommerce_order.field.discount_code_id]
+label = "Alennuskoodi"
+description = "Käytetty alennuskoodi, jos sellainen on"
+
+[labels.fi.model.ecommerce_order.field.placed_on]
+label = "Tilauspäivä"
+description = "Päivä, jona tilaus tehtiin (VVVV-KK-PP)"
+
+[labels.fi.model.ecommerce_order.field.currency]
+label = "Valuutta"
+description = "ISO 4217 -valuuttakoodi, esimerkiksi EUR"
+
+[labels.fi.model.ecommerce_order.field.subtotal]
+label = "Välisumma"
+description = "Rivien summa tuotesivujen hinnoilla (valuutan pienimmässä yksikössä; kauppa laskee sen kassalla)"
+
+[labels.fi.model.ecommerce_order.field.discount_total]
+label = "Alennukset yhteensä"
+description = "Alennuskoodin antama alennus (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_order.field.shipping_total]
+label = "Toimituskulut yhteensä"
+description = "Toimituskulut (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_order.field.tax_total]
+label = "Verot yhteensä"
+description = "Tilauksen koko vero: sekä hintoihin sisältyvä että niiden päälle lisätty osa (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_order.field.total]
+label = "Yhteensä"
+description = "Asiakkaan maksama summa: rivit miinus alennus plus toimitus plus hintojen päälle lisätty vero (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_order.field.payment_reference]
+label = "Maksuviite"
+description = "Maksupalvelun viite; ei koskaan korttinumero"
+
+[labels.fi.model.ecommerce_order.field.tracking_reference]
+label = "Seurantatunnus"
+description = "Kuljetusliikkeen antama seurantatunnus"
+
+[labels.fi.model.ecommerce_order.field.access_token]
+label = "Pääsytunniste"
+description = "Linkin salainen tunniste, jolla julkisen tilauksen tehnyt asiakas näkee vahvistussivunsa. Kukaan ei voi lukea sitä jälkikäteen"
+
+[labels.fi.model.ecommerce_order.field.state]
+label = "Tila"
+description = "Toimituksen tila: odottaa, maksettu, lähetetty, toimitettu, peruutettu, hyvitetty"
+
+[labels.fi.model.ecommerce_order.field.state.options]
+pending = "Odottaa"
+paid = "Maksettu"
+shipped = "Lähetetty"
+delivered = "Toimitettu"
+cancelled = "Peruutettu"
+refunded = "Hyvitetty"
+
+[labels.fi.model.ecommerce_order.action.mark_paid]
+label = "Merkitse maksetuksi"
+description = "Maksu on saapunut"
+done = "Merkitty maksetuksi"
+
+[labels.fi.model.ecommerce_order.action.ship]
+label = "Merkitse lähetetyksi"
+description = "Paketti on luovutettu kuljetusliikkeelle"
+confirm = "Merkitäänkö tämä tilaus lähetetyksi? Lisää ensin seurantatunnus, jos sellainen on."
+done = "Lähetetty"
+
+[labels.fi.model.ecommerce_order.action.deliver]
+label = "Merkitse toimitetuksi"
+description = "Paketti on saapunut asiakkaalle"
+done = "Toimitettu"
+
+[labels.fi.model.ecommerce_order.action.cancel]
+label = "Peruuta tilaus"
+description = "Peruuta tilaus, jota ei ole maksettu"
+confirm = "Peruutetaanko tämä tilaus? Tuotteet palautuvat varastoon, eikä tilausta voi enää muuttaa."
+
+[labels.fi.model.ecommerce_order.action.refund]
+label = "Hyvitä"
+description = "Palauta maksetun mutta toimittamattoman tilauksen rahat (vain pääkäyttäjä)"
+confirm = "Hyvitetäänkö tämä tilaus? Rahat palautetaan asiakkaalle ja tuotteet varastoon."
+done = "Hyvitetty"
+
+[labels.fi.model.ecommerce_order.action.refund_delivered]
+label = "Hyvitä"
+description = "Palauta toimitetun tilauksen rahat, esimerkiksi tuotepalautuksen jälkeen (vain pääkäyttäjä)"
+confirm = "Hyvitetäänkö tämä toimitettu tilaus? Rahat palautetaan asiakkaalle, mutta tuotteet eivät palaudu varastoon."
+done = "Hyvitetty"
+
+[labels.fi.model.ecommerce_order_line]
+name = "Tilausrivi"
+plural = "Tilausrivit"
+description = "Verkkotilauksen yksi tuoterivi"
+
+[labels.fi.model.ecommerce_order_line.guard]
+message = "Toimitetun, peruutetun tai hyvitetyn tilauksen rivejä ei voi muuttaa."
+
+[labels.fi.model.ecommerce_order_line.field.order_id]
+label = "Tilaus"
+description = "Tilaus, johon rivi kuuluu"
+
+[labels.fi.model.ecommerce_order_line.field.product_id]
+label = "Tuote"
+description = "Tilattu tuote"
+
+[labels.fi.model.ecommerce_order_line.field.listing_id]
+label = "Tuotesivu"
+description = "Verkkokaupan tuotesivu, jolta rivi tilattiin"
+
+[labels.fi.model.ecommerce_order_line.field.description]
+label = "Kuvaus"
+description = "Tuotteen teksti tilaushetkellä"
+
+[labels.fi.model.ecommerce_order_line.field.quantity]
+label = "Määrä"
+description = "Tilattu määrä"
+
+[labels.fi.model.ecommerce_order_line.field.unit_price]
+label = "Yksikköhinta"
+description = "Verollinen yksikköhinta (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_order_line.field.subtotal]
+label = "Välisumma"
+description = "Rivin summa (valuutan pienimmässä yksikössä; syötetään, ei lasketa)"
+
+[labels.fi.model.ecommerce_listing.field.image]
+label = "Kuva"
+description = "Tuotteen pääkuva (PNG, JPEG, WebP tai GIF, enintään 5 MiB; kuva koodataan uudelleen ja sen metatiedot poistetaan, kun se ladataan palveluun)"
+
+[labels.fi.model.ecommerce_listing.field.image_alt]
+label = "Kuvan kuvaus"
+description = "Teksti, joka kuvaa pääkuvan niille, jotka eivät näe sitä"
+
+[labels.fi.model.ecommerce_listing_image]
+name = "Tuotesivun kuva"
+plural = "Tuotesivujen kuvat"
+description = "Tuotesivun lisäkuva kuvagalleriaan"
+
+[labels.fi.model.ecommerce_listing_image.field.listing_id]
+label = "Tuotesivu"
+description = "Tuotesivu, johon kuva kuuluu; kuva näkyy vain, kun tuotesivu on julkaistu"
+
+[labels.fi.model.ecommerce_listing_image.field.image]
+label = "Kuva"
+description = "Kuva (PNG, JPEG, WebP tai GIF, enintään 5 MiB)"
+
+[labels.fi.model.ecommerce_listing_image.field.alt]
+label = "Kuvan kuvaus"
+description = "Teksti, joka kuvaa kuvan niille, jotka eivät näe sitä"
+
+[labels.fi.model.ecommerce_listing_image.field.sequence]
+label = "Järjestys"
+description = "Järjestys kuvagalleriassa, pienin ensin"
+
+[labels.fi.model.ecommerce_listing_image.field.published]
+label = "Julkaistu"
+description = "Näytetäänkö kuva kaupassa"
+
+[labels.fi.model.ecommerce_discount_code.field.per_customer_limit]
+label = "Käyttöraja asiakasta kohti"
+description = "Kuinka monta kertaa yksi asiakas (sähköpostiosoitteen mukaan) voi käyttää koodia; tyhjä tarkoittaa, ettei rajaa ole"
+
+[labels.fi.model.ecommerce_discount_code.field.category_id]
+label = "Tuoteryhmä"
+description = "Vain tämän tuoteryhmän tuotteet saavat alennuksen; tyhjä tarkoittaa koko tilausta"
+
+[labels.fi.model.ecommerce_discount_use]
+name = "Alennuskoodin käyttö"
+plural = "Alennuskoodien käytöt"
+description = "Kuinka monta kertaa yksi asiakas on käyttänyt yhtä alennuskoodia (asiakas tallennetaan tiivisteenä, ei koskaan sähköpostiosoitteena)"
+
+[labels.fi.model.ecommerce_discount_use.field.code_id]
+label = "Alennuskoodi"
+description = "Alennuskoodi"
+
+[labels.fi.model.ecommerce_discount_use.field.customer_hash]
+label = "Asiakkaan tiiviste"
+description = "Asiakkaan sähköpostiosoitteen tiiviste, jonka avulla asiakaskohtainen raja tarkistetaan tallentamatta osoitetta tähän"
+
+[labels.fi.model.ecommerce_discount_use.field.count]
+label = "Käyttökerrat"
+description = "Käyttökerrat tähän mennessä"
+
+[labels.fi.model.ecommerce_tax_rate]
+name = "Verokanta"
+plural = "Verokannat"
+description = "Verokanta, jota kauppa soveltaa tuotesivuihin; vero lasketaan palvelimella"
+
+[labels.fi.model.ecommerce_tax_rate.field.name]
+label = "Nimi"
+description = "Tilauksella näkyvä nimi, esimerkiksi Alv"
+
+[labels.fi.model.ecommerce_tax_rate.field.rate_bp]
+label = "Verokanta"
+description = "Verokanta peruspisteinä: 1900 tarkoittaa 19,00 prosenttia"
+
+[labels.fi.model.ecommerce_tax_rate.field.country]
+label = "Maa"
+description = "Toimitusosoitteen kaksikirjaiminen maakoodi (esimerkiksi DE), jota verokanta koskee; tyhjä tarkoittaa kaikkia maita, joilla ei ole omaa verokantaa"
+
+[labels.fi.model.ecommerce_tax_rate.field.category_id]
+label = "Tuoteryhmä"
+description = "Vain tämän tuoteryhmän tuotteet; tyhjä tarkoittaa kaikkia tuotteita (ja toimitusta)"
+
+[labels.fi.model.ecommerce_tax_rate.field.included]
+label = "Sisältyy hintoihin"
+description = "Sisältyykö tämä vero jo tuotesivujen hintoihin (EU:ssa tavallisin tapa). Jos ei, vero lisätään hintojen päälle kassalla"
+
+[labels.fi.model.ecommerce_tax_rate.field.active]
+label = "Aktiivinen"
+description = "Sovelletaanko verokantaa"
+
+[labels.fi.model.ecommerce_order.field.discount_code]
+label = "Käytetty alennuskoodi"
+description = "Koodi, jonka asiakas kirjoitti, sellaisena kuin se näkyy tilauksella"
+
+[labels.fi.model.ecommerce_order.field.discount_use_id]
+label = "Koodin käyttö"
+description = "Asiakaskohtainen käyttölaskuri, johon tämä tilaus laskettiin, jotta käyttö voidaan peruuttaa"
+
+[labels.fi.model.ecommerce_order.field.country]
+label = "Maa"
+description = "Toimitusosoitteen kaksikirjaiminen maakoodi, joka määrää verokannan"
+
+[labels.fi.model.ecommerce_order.field.tax_summary]
+label = "Veroerittely"
+description = "Tilauksen verorivit JSON-muodossa: nimi, verokanta peruspisteinä, sisältyykö vero hintoihin, veron määrä"
+
+[labels.fi.model.ecommerce_order.field.stock_returned]
+label = "Palautettu varastoon"
+description = "Merkitään, kun peruutetun, vanhentuneen tai hyvitetyn tilauksen kappaleet on palautettu varastoon, jotta se tehdään vain kerran"
+
+[labels.fi.model.ecommerce_order.field.reserved_until]
+label = "Varaus päättyy"
+description = "Unix-aika, johon asti maksamaton tilaus varaa tuotteet; sen jälkeen tilaus peruutetaan ja tuotteet palautuvat varastoon"
+
+[labels.fi.model.ecommerce_order.field.payment_method]
+label = "Maksutapa"
+description = "Asiakkaan valitsema maksutapa: tilisiirto tai lasku, kortti (Stripe) tai esittely"
+
+[labels.fi.model.ecommerce_order.field.payment_method.options]
+manual = "Tilisiirto tai lasku"
+stripe = "Kortti (Stripe)"
+fake = "Esittely (ei rahaa)"
+
+[labels.fi.model.ecommerce_order_line.field.discount_amount]
+label = "Alennus"
+description = "Tämän rivin osuus tilauksen alennuksesta (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_order_line.field.tax_name]
+label = "Veron nimi"
+description = "Tälle riville sovelletun veron nimi"
+
+[labels.fi.model.ecommerce_order_line.field.tax_rate_bp]
+label = "Verokanta"
+description = "Tämän rivin verokanta peruspisteinä"
+
+[labels.fi.model.ecommerce_order_line.field.tax_amount]
+label = "Veron määrä"
+description = "Tämän rivin vero, joka sisältyy hintoihin tai on lisätty niiden päälle (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_payment]
+name = "Maksu"
+plural = "Maksut"
+description = "Verkkotilauksen maksu: maksupalvelu, sen viite, summa ja maksun vaiheet. Kauppa ei koskaan näe korttitietoja"
+
+[labels.fi.model.ecommerce_payment.field.order_id]
+label = "Tilaus"
+description = "Maksettava tilaus"
+
+[labels.fi.model.ecommerce_payment.field.provider]
+label = "Maksupalvelu"
+description = "Miten maksu otetaan vastaan: tilisiirto tai lasku, Stripe Checkout tai paikallinen esittely"
+
+[labels.fi.model.ecommerce_payment.field.provider.options]
+manual = "Tilisiirto tai lasku"
+stripe = "Kortti (Stripe)"
+fake = "Esittely (ei rahaa)"
+
+[labels.fi.model.ecommerce_payment.field.external_id]
+label = "Maksupalvelun viite"
+description = "Maksupalvelun viite tälle maksulle, esimerkiksi Stripe Checkout -istunnon tunnus. Ei koskaan korttinumero"
+
+[labels.fi.model.ecommerce_payment.field.checkout_url]
+label = "Maksusivu"
+description = "Missä asiakas maksaa; tallennetaan, jotta maksusivu voi palauttaa asiakkaan sinne, kun maksu on vielä kesken"
+
+[labels.fi.model.ecommerce_payment.field.state]
+label = "Tila"
+description = "Maksun tila: avoin (odottaa asiakasta), onnistui, epäonnistui, vanhentunut, peruutettu, hyvitetty"
+
+[labels.fi.model.ecommerce_payment.field.state.options]
+open = "Avoin"
+succeeded = "Onnistui"
+failed = "Epäonnistui"
+expired = "Vanhentunut"
+cancelled = "Peruutettu"
+refunded = "Hyvitetty"
+
+[labels.fi.model.ecommerce_payment.field.amount]
+label = "Summa"
+description = "Maksettava summa, jonka palvelin laskee tilauksesta (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_payment.field.currency]
+label = "Valuutta"
+description = "Summan ISO 4217 -valuuttakoodi"
+
+[labels.fi.model.ecommerce_payment.field.refund_id]
+label = "Hyvityksen viite"
+description = "Maksupalvelun viite hyvitykselle, kun maksu on hyvitetty"
+
+[labels.fi.model.ecommerce_payment.field.refunded_amount]
+label = "Hyvitetty summa"
+description = "Asiakkaalle palautettu summa (valuutan pienimmässä yksikössä)"
+
+[labels.fi.model.ecommerce_payment.field.event_ids]
+label = "Käsitellyt tapahtumat"
+description = "Jo käsiteltyjen maksupalvelun tapahtumien tunnukset JSON-muodossa, jotta toistuva ilmoitus ei muuta mitään"
+
+[labels.fi.model.ecommerce_payment.action.mark_failed]
+label = "Merkitse epäonnistuneeksi"
+description = "Maksupalvelu ilmoittaa, että maksu epäonnistui"
+confirm = "Merkitäänkö tämä maksu epäonnistuneeksi?"
+
+[labels.fi.model.ecommerce_payment.action.cancel]
+label = "Peruuta"
+description = "Lopeta tämän maksun odottaminen"
+confirm = "Lopetetaanko tämän maksun odottaminen?"
+
+[labels.fi.model.ecommerce_listing.section.in_the_shop]
+label = "Kaupassa"
+
+[labels.fi.model.ecommerce_listing.section.stock]
+label = "Varasto"
+
+[labels.fi.model.ecommerce_listing.section.product_page]
+label = "Tuotesivu"
+
+[labels.fi.model.ecommerce_listing.section.advanced]
+label = "Lisäasetukset"
+
+[labels.fi.model.ecommerce_order.section.customer]
+label = "Asiakas"
+
+[labels.fi.model.ecommerce_order.section.delivery]
+label = "Toimitus"
+
+[labels.fi.model.ecommerce_order.section.amounts]
+label = "Summat"
+
+[labels.fi.model.ecommerce_order.section.payment]
+label = "Maksu"
+
+[labels.fi.model.ecommerce_order.section.checkout_record]
+label = "Kassalla tallennetut tiedot"
+
+[labels.fi.model.ecommerce_listing.filter.in_the_shop]
+label = "Kaupassa"
+
+[labels.fi.model.ecommerce_listing.filter.out_of_stock]
+label = "Loppu varastosta"
+
+[labels.fi.model.ecommerce_order.filter.to_ship]
+label = "Lähetettävät"
+
+[labels.fi.model.ecommerce_order.filter.waiting_for_payment]
+label = "Odottaa maksua"

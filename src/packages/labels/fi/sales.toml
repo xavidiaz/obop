@@ -1,0 +1,92 @@
+[labels.fi.module]
+name = "Myynti"
+summary = "Tarjoukset ja myyntitilaukset asiakkaillesi."
+
+[labels.fi.model.sale_order]
+name = "Tarjous / tilaus"
+plural = "Tarjoukset ja tilaukset"
+description = "Asiakkaalle tehty tarjous tai vahvistettu tilaus"
+
+[labels.fi.model.sale_order.guard]
+message = "Vahvistettua tilausta ei voi muuttaa. Korjaa se peruuttamalla tilaus."
+
+[labels.fi.model.sale_order.field.party_id]
+label = "Asiakas"
+description = "Tarjouksen tai tilauksen asiakas"
+
+[labels.fi.model.sale_order.field.lead_id]
+label = "Liidi"
+description = "CRM-liidi, josta tarjous tehtiin; asiakas on liidin asiakas, ellei toista anneta"
+
+[labels.fi.model.sale_order.field.state]
+label = "Tila"
+description = "Elinkaari: tarjous, myyntitilaus tai peruutettu"
+
+[labels.fi.model.sale_order.field.state.options]
+draft = "Tarjous"
+confirmed = "Myyntitilaus"
+cancelled = "Peruutettu"
+
+[labels.fi.model.sale_order.field.total_minor]
+label = "Yhteensä"
+description = "Tilauksen loppusumma valuutan pienimmässä yksikössä; rivien summa"
+
+[labels.fi.model.sale_order.field.currency]
+label = "Valuutta"
+description = "ISO 4217 -valuuttakoodi"
+
+[labels.fi.model.sale_order.action.confirm]
+label = "Vahvista"
+description = "Vahvista tarjous tilaukseksi"
+done = "Tilaus vahvistettu; laskuluonnos on valmis"
+
+[labels.fi.model.sale_order.action.cancel]
+label = "Peruuta"
+description = "Peruuta tilaus"
+confirm = "Peruutetaanko tämä tilaus? Sen laskuluonnos peruutetaan samalla."
+done = "Tilaus peruutettu"
+
+[labels.fi.model.sale_order.action.reset_to_draft]
+label = "Palauta luonnokseksi"
+description = "Palauta peruutettu tilaus luonnokseksi"
+
+[labels.fi.model.sale_order.field.number]
+label = "Numero"
+description = "Tilausnumero, esimerkiksi SO-00042; annetaan tilausta luotaessa"
+
+[labels.fi.model.sale_order.field.quote_date]
+label = "Tarjouksen päivämäärä"
+description = "Tarjouksen päivämäärä (VVVV-KK-PP), tulostetaan tarjoukseen; oletuksena tänään"
+
+[labels.fi.model.sale_order.field.confirmed_on]
+label = "Vahvistettu"
+description = "Päivä, jolloin tilaus vahvistettiin (VVVV-KK-PP), tulostetaan tilausvahvistukseen"
+
+[labels.fi.model.sale_order_line]
+name = "Tilausrivi"
+plural = "Tilausrivit"
+description = "Yksi tuote tai palvelu myyntitilauksella"
+
+[labels.fi.model.sale_order_line.field.order_id]
+label = "Tilaus"
+description = "Myyntitilaus, johon rivi kuuluu"
+
+[labels.fi.model.sale_order_line.field.product_id]
+label = "Tuote"
+description = "Myyty tuote"
+
+[labels.fi.model.sale_order_line.field.description]
+label = "Kuvaus"
+description = "Mitä myydään; teksti näkyy tällaisena laskulla"
+
+[labels.fi.model.sale_order_line.field.quantity]
+label = "Määrä"
+description = "Myyty määrä"
+
+[labels.fi.model.sale_order_line.field.unit_price_minor]
+label = "Yksikköhinta"
+description = "Yhden yksikön hinta valuutan pienimmässä yksikössä"
+
+[labels.fi.model.sale_order_line.field.amount_minor]
+label = "Summa"
+description = "Rivin summa valuutan pienimmässä yksikössä: määrä kertaa yksikköhinta"

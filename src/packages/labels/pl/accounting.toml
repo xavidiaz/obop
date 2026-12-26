@@ -1,0 +1,495 @@
+[labels.pl.module]
+name = "Księgowość"
+description = "Plan kont, dzienniki, stawki podatku, zapisy księgowe z pozycjami Winien i Ma, lata obrotowe, okresy i transakcje bankowe. Zapis pokazuje sumy Winien i Ma, a zaksięgowanie jest odrzucane, gdy się różnią; numer pochodzi z rocznej numeracji ciągłej. Księgowanie i zamykanie okresów wymaga zatwierdzenia przez człowieka; agenci mogą je tylko zaproponować."
+summary = "Plan kont, dzienniki, podatki, lata obrotowe i zapisy księgowe. Księgowanie i zamykanie wymaga zatwierdzenia przez człowieka."
+
+[labels.pl.model.accounting_account]
+name = "Konto"
+plural = "Plan kont"
+description = "Konto w planie kont"
+
+[labels.pl.model.accounting_account.field.code]
+label = "Kod"
+description = "Kod konta używany w planie kont, na przykład 400000; dwa konta nie mogą mieć tego samego kodu"
+
+[labels.pl.model.accounting_account.field.name]
+label = "Nazwa"
+description = "Nazwa konta, na przykład Należności z tytułu dostaw i usług"
+
+[labels.pl.model.accounting_account.field.account_type]
+label = "Typ konta"
+description = "Typ konta: należności, środki pieniężne, aktywa obrotowe, aktywa trwałe, zobowiązania handlowe, zobowiązania krótkoterminowe, zobowiązania długoterminowe, kapitał własny, przychody, pozostałe przychody, koszty, koszt własny sprzedaży"
+
+[labels.pl.model.accounting_account.field.account_type.options]
+asset_receivable = "Należności"
+asset_cash = "Środki pieniężne"
+asset_current = "Aktywa obrotowe"
+asset_fixed = "Aktywa trwałe"
+liability_payable = "Zobowiązania handlowe"
+liability_current = "Zobowiązania krótkoterminowe"
+liability_non_current = "Zobowiązania długoterminowe"
+equity = "Kapitał własny"
+income = "Przychody"
+income_other = "Pozostałe przychody"
+expense = "Koszty"
+expense_direct_cost = "Koszt własny sprzedaży"
+
+[labels.pl.model.accounting_account.field.reconcile]
+label = "Do uzgadniania"
+description = "Czy otwarte pozycje na tym koncie można uzgadniać (należności, zobowiązania, rozliczenia bankowe)"
+
+[labels.pl.model.accounting_account.field.deprecated]
+label = "Wycofane"
+description = "Czy konto jest zamknięte dla nowych księgowań"
+
+[labels.pl.model.accounting_account.field.note]
+label = "Notatka"
+description = "Wewnętrzne uwagi o sposobie używania konta"
+
+[labels.pl.model.accounting_journal]
+name = "Dziennik"
+plural = "Dzienniki"
+description = "Dziennik grupujący zapisy jednego rodzaju (sprzedaż, zakupy, bank, kasa, różne)"
+
+[labels.pl.model.accounting_journal.field.name]
+label = "Nazwa"
+description = "Nazwa dziennika, na przykład Faktury sprzedaży"
+
+[labels.pl.model.accounting_journal.field.code]
+label = "Kod"
+description = "Krótki kod dziennika, na przykład FS; dwa dzienniki nie mogą mieć tego samego kodu"
+
+[labels.pl.model.accounting_journal.field.kind]
+label = "Rodzaj"
+description = "Co rejestruje dziennik: sprzedaż, zakupy, kasa, bank, różne"
+
+[labels.pl.model.accounting_journal.field.kind.options]
+sale = "Sprzedaż"
+purchase = "Zakupy"
+cash = "Kasa"
+bank = "Bank"
+general = "Różne"
+
+[labels.pl.model.accounting_journal.field.default_account_id]
+label = "Konto domyślne"
+description = "Domyślne konto zapisów tego dziennika (w dzienniku bankowym: konto rachunku bankowego)"
+
+[labels.pl.model.accounting_journal.field.currency]
+label = "Waluta"
+description = "Kod waluty ISO 4217 dziennika, na przykład PLN; puste pole oznacza walutę firmy"
+
+[labels.pl.model.accounting_journal.field.active]
+label = "Aktywny"
+description = "Czy do dziennika można jeszcze dodawać zapisy"
+
+[labels.pl.model.accounting_tax]
+name = "Podatek"
+plural = "Podatki"
+description = "Stawka podatku, do której mogą odwoływać się pozycje zapisów"
+
+[labels.pl.model.accounting_tax.field.name]
+label = "Nazwa"
+description = "Nazwa podatku, na przykład VAT 23% sprzedaż"
+
+[labels.pl.model.accounting_tax.field.rate_bp]
+label = "Stawka"
+description = "Stawka w punktach bazowych: 2300 oznacza 23,00%, a 550 oznacza 5,50%"
+
+[labels.pl.model.accounting_tax.field.scope]
+label = "Zakres"
+description = "Gdzie stosuje się podatek: sprzedaż, zakupy, brak"
+
+[labels.pl.model.accounting_tax.field.scope.options]
+sales = "Sprzedaż"
+purchases = "Zakupy"
+none = "Brak"
+
+[labels.pl.model.accounting_tax.field.price_included]
+label = "Podatek w cenie"
+description = "Czy ceny już zawierają ten podatek"
+
+[labels.pl.model.accounting_tax.field.tax_account_id]
+label = "Konto podatku"
+description = "Konto, na którym księgowana jest kwota podatku"
+
+[labels.pl.model.accounting_tax.field.active]
+label = "Aktywny"
+description = "Czy podatek można jeszcze wybierać w nowych pozycjach"
+
+[labels.pl.model.accounting_fiscal_year]
+name = "Rok obrotowy"
+plural = "Lata obrotowe"
+description = "Rok obrotowy, otwierany i zamykany w całości"
+
+[labels.pl.model.accounting_fiscal_year.guard]
+message = "Zamkniętego roku obrotowego nie można zmienić. Otwórz go ponownie, aby go poprawić."
+
+[labels.pl.model.accounting_fiscal_year.field.name]
+label = "Nazwa"
+description = "Nazwa roku obrotowego, na przykład RO2026"
+
+[labels.pl.model.accounting_fiscal_year.field.start_on]
+label = "Data rozpoczęcia"
+description = "Pierwszy dzień roku obrotowego (RRRR-MM-DD)"
+
+[labels.pl.model.accounting_fiscal_year.field.end_on]
+label = "Data zakończenia"
+description = "Ostatni dzień roku obrotowego (RRRR-MM-DD)"
+
+[labels.pl.model.accounting_fiscal_year.field.state]
+label = "Status"
+description = "Status roku obrotowego: otwarty, zamknięty"
+
+[labels.pl.model.accounting_fiscal_year.field.state.options]
+open = "Otwarty"
+closed = "Zamknięty"
+
+[labels.pl.model.accounting_fiscal_year.action.close]
+label = "Zamknij"
+description = "Zamyka rok obrotowy, aby nic więcej nie było w nim księgowane (tylko osoba zatwierdzająca)"
+confirm = "Zamknąć ten rok obrotowy? Zapisów z datą w tym roku nie będzie można księgować ani zmieniać, dopóki nie zostanie ponownie otwarty."
+done = "Rok obrotowy zamknięty"
+
+[labels.pl.model.accounting_fiscal_year.action.reopen]
+label = "Otwórz ponownie"
+description = "Otwiera ponownie zamknięty rok obrotowy w celu korekty (tylko osoba zatwierdzająca)"
+confirm = "Ponownie otworzyć ten zamknięty rok obrotowy?"
+done = "Rok obrotowy ponownie otwarty"
+
+[labels.pl.model.accounting_period]
+name = "Okres"
+plural = "Okresy"
+description = "Okres księgowy (zwykle miesiąc) w ramach roku obrotowego"
+
+[labels.pl.model.accounting_period.guard]
+message = "Zamkniętego okresu nie można zmienić. Otwórz go ponownie, aby go poprawić."
+
+[labels.pl.model.accounting_period.field.fiscal_year_id]
+label = "Rok obrotowy"
+description = "Rok obrotowy, do którego należy okres"
+
+[labels.pl.model.accounting_period.field.name]
+label = "Nazwa"
+description = "Nazwa okresu, na przykład 2026-03"
+
+[labels.pl.model.accounting_period.field.start_on]
+label = "Data rozpoczęcia"
+description = "Pierwszy dzień okresu (RRRR-MM-DD)"
+
+[labels.pl.model.accounting_period.field.end_on]
+label = "Data zakończenia"
+description = "Ostatni dzień okresu (RRRR-MM-DD)"
+
+[labels.pl.model.accounting_period.field.state]
+label = "Status"
+description = "Status okresu: otwarty, zamknięty"
+
+[labels.pl.model.accounting_period.field.state.options]
+open = "Otwarty"
+closed = "Zamknięty"
+
+[labels.pl.model.accounting_period.action.close]
+label = "Zamknij"
+description = "Zamyka okres dla dalszych księgowań (tylko osoba zatwierdzająca)"
+confirm = "Zamknąć ten okres? Zapisów z datą w tym okresie nie będzie można zaksięgować ani zmienić."
+done = "Okres zamknięty"
+
+[labels.pl.model.accounting_period.action.reopen]
+label = "Otwórz ponownie"
+description = "Otwiera ponownie zamknięty okres (tylko osoba zatwierdzająca)"
+confirm = "Ponownie otworzyć ten okres? Robocze zapisy z datą w tym okresie znów będzie można zmieniać i księgować."
+done = "Okres ponownie otwarty"
+
+[labels.pl.model.accounting_move]
+name = "Zapis księgowy"
+plural = "Zapisy księgowe"
+description = "Zapis księgowy: datowany zestaw pozycji Winien i Ma w jednym dzienniku"
+
+[labels.pl.model.accounting_move.guard]
+message = "Zaksięgowanych, anulowanych i wystornowanych zapisów oraz zapisów z zamkniętego okresu nie można zmienić. Wystornuj zaksięgowany zapis, aby go poprawić."
+
+[labels.pl.model.accounting_move.field.journal_id]
+label = "Dziennik"
+description = "Dziennik, do którego należy zapis"
+
+[labels.pl.model.accounting_move.field.date]
+label = "Data"
+description = "Data księgowa zapisu (RRRR-MM-DD)"
+
+[labels.pl.model.accounting_move.field.number]
+label = "Numer"
+description = "Numer zapisu, np. JE/2026/00042, nadawany przy księgowaniu z numeracji ciągłej, która co roku zaczyna się od nowa"
+
+[labels.pl.model.accounting_move.field.reference]
+label = "Nr referencyjny"
+description = "Zewnętrzny numer referencyjny, na przykład numer faktury dostawcy"
+
+[labels.pl.model.accounting_move.field.partner_id]
+label = "Kontrahent"
+description = "Kontrahent, którego dotyczy zapis"
+
+[labels.pl.model.accounting_move.field.narration]
+label = "Notatki"
+description = "Dowolna notatka do zapisu"
+
+[labels.pl.model.accounting_move.field.state]
+label = "Status"
+description = "Status zapisu: wersja robocza, zaksięgowany, anulowany, wystornowany"
+
+[labels.pl.model.accounting_move.field.state.options]
+draft = "Wersja robocza"
+posted = "Zaksięgowany"
+cancelled = "Anulowany"
+reversed = "Wystornowany"
+
+[labels.pl.model.accounting_move.action.post]
+label = "Zaksięguj"
+description = "Księguje roboczy zapis w księdze głównej i nadaje mu numer (tylko osoba zatwierdzająca; odmowa, gdy zapis nie ma kwoty albo Winien nie równa się Ma)"
+confirm = "Zaksięgować ten zapis? Otrzyma numer i nie będzie można go już zmienić."
+done = "Zapis zaksięgowany"
+
+[labels.pl.model.accounting_move.action.cancel]
+label = "Anuluj"
+description = "Anuluje roboczy zapis, który nigdy nie był zaksięgowany"
+confirm = "Anulować ten roboczy zapis?"
+done = "Zapis anulowany"
+
+[labels.pl.model.accounting_move.action.reverse]
+label = "Wystornuj"
+description = "Oznacza zaksięgowany zapis jako wystornowany i tworzy zapis przeciwny w wersji roboczej, który księguje osoba zatwierdzająca (tylko osoba zatwierdzająca)"
+confirm = "Wystornować ten zapis? Powstanie wersja robocza z przeciwnymi pozycjami, którą zaksięguje osoba zatwierdzająca."
+done = "Zapis wystornowany; zapis przeciwny jest wersją roboczą"
+
+[labels.pl.model.accounting_move_line]
+name = "Pozycja zapisu"
+plural = "Pozycje zapisów"
+description = "Jedna pozycja Winien lub Ma zapisu księgowego"
+
+[labels.pl.model.accounting_move_line.guard]
+message = "Pozycji zaksięgowanego, anulowanego lub wystornowanego zapisu ani zapisu z zamkniętego okresu nie można zmienić."
+
+[labels.pl.model.accounting_move_line.field.move_id]
+label = "Zapis księgowy"
+description = "Zapis księgowy, do którego należy pozycja"
+
+[labels.pl.model.accounting_move_line.field.account_id]
+label = "Konto"
+description = "Konto, na którym zaksięgowano pozycję"
+
+[labels.pl.model.accounting_move_line.field.partner_id]
+label = "Kontrahent"
+description = "Kontrahent, którego dotyczy pozycja"
+
+[labels.pl.model.accounting_move_line.field.label]
+label = "Opis"
+description = "Opis pozycji"
+
+[labels.pl.model.accounting_move_line.field.debit]
+label = "Winien"
+description = "Kwota po stronie Winien w najmniejszych jednostkach waluty; 0, gdy pozycja jest po stronie Ma"
+
+[labels.pl.model.accounting_move_line.field.credit]
+label = "Ma"
+description = "Kwota po stronie Ma w najmniejszych jednostkach waluty; 0, gdy pozycja jest po stronie Winien"
+
+[labels.pl.model.accounting_move_line.field.tax_id]
+label = "Podatek"
+description = "Podatek przypisany do pozycji, jeśli jest"
+
+[labels.pl.model.accounting_move_line.field.due_on]
+label = "Termin płatności"
+description = "Termin płatności pozycji należności i zobowiązań (RRRR-MM-DD)"
+
+[labels.pl.model.accounting_move_line.field.entry_state]
+label = "Status zapisu"
+description = "Status zapisu, do którego należy pozycja, prowadzony razem z zapisem: wersja robocza, zaksięgowany, anulowany, wystornowany"
+
+[labels.pl.model.accounting_move_line.field.entry_state.options]
+draft = "Wersja robocza"
+posted = "Zaksięgowany"
+cancelled = "Anulowany"
+reversed = "Wystornowany"
+
+[labels.pl.model.accounting_move_line.field.account_type]
+label = "Typ konta"
+description = "Typ konta pozycji, prowadzony razem z kontem"
+
+[labels.pl.model.accounting_move_line.field.account_reconcile]
+label = "Konto rozliczane"
+description = "Czy konto pozycji jest rozliczane, prowadzone razem z kontem"
+
+[labels.pl.model.accounting_move_line.field.settles_line_id]
+label = "Rozlicza pozycję"
+description = "Pozycja, którą ten wiersz płaci lub znosi: ustawiana na wierszu przeciwstawnym płatności bankowej, faktury korygującej i storna"
+
+[labels.pl.model.accounting_move_line.field.ledger_debit]
+label = "Wn w księdze"
+description = "Kwota Wn, gdy zapis jest zaksięgowany lub wystornowany, a więc w księdze; inaczej 0"
+
+[labels.pl.model.accounting_move_line.field.ledger_credit]
+label = "Ma w księdze"
+description = "Kwota Ma, gdy zapis jest zaksięgowany lub wystornowany, a więc w księdze; inaczej 0"
+
+[labels.pl.model.accounting_move_line.field.credited_by_line_id]
+label = "Skorygowane przez"
+description = "Wiersz zapisu faktury korygującej, który znosi tę pozycję"
+
+[labels.pl.model.accounting_move_line.field.credited_state]
+label = "Status korekty"
+description = "Status zapisu, który znosi tę pozycję, prowadzony razem z tamtym zapisem: wersja robocza, zaksięgowany, anulowany, wystornowany"
+
+[labels.pl.model.accounting_move_line.field.credited_state.options]
+draft = "Wersja robocza"
+posted = "Zaksięgowany"
+cancelled = "Anulowany"
+reversed = "Wystornowany"
+
+[labels.pl.model.accounting_move_line.field.account_type.options]
+asset_receivable = "Należności"
+asset_cash = "Środki pieniężne"
+asset_current = "Aktywa obrotowe"
+asset_fixed = "Aktywa trwałe"
+liability_payable = "Zobowiązania handlowe"
+liability_current = "Zobowiązania krótkoterminowe"
+liability_non_current = "Zobowiązania długoterminowe"
+equity = "Kapitał własny"
+income = "Przychody"
+income_other = "Pozostałe przychody"
+expense = "Koszty"
+expense_direct_cost = "Koszt własny sprzedaży"
+
+[labels.pl.model.accounting_move_line.field.keeps_open_items]
+label = "Prowadzi pozycje otwarte"
+description = "Czy konto pozycji prowadzi pozycje otwarte: należności, zobowiązań lub rozliczane"
+
+[labels.pl.model.accounting_bank_statement_line]
+name = "Transakcja bankowa"
+plural = "Transakcje bankowe"
+description = "Pozycja wyciągu bankowego oczekująca na dopasowanie do zapisów"
+
+[labels.pl.model.accounting_bank_statement_line.guard]
+message = "Uzgodnionej transakcji bankowej nie można zmienić. Kierownik może najpierw cofnąć uzgodnienie."
+
+[labels.pl.model.accounting_bank_statement_line.field.journal_id]
+label = "Dziennik bankowy"
+description = "Dziennik bankowy, do którego należy wyciąg"
+
+[labels.pl.model.accounting_bank_statement_line.field.date]
+label = "Data"
+description = "Data księgowania w banku (RRRR-MM-DD)"
+
+[labels.pl.model.accounting_bank_statement_line.field.label]
+label = "Tytuł płatności"
+description = "Tytuł lub opis płatności podany przez bank"
+
+[labels.pl.model.accounting_bank_statement_line.field.amount]
+label = "Kwota"
+description = "Kwota w najmniejszych jednostkach waluty; dodatnia dla wpływu, ujemna dla wypływu"
+
+[labels.pl.model.accounting_bank_statement_line.field.counterparty_name]
+label = "Nazwa kontrahenta"
+description = "Nazwa płatnika lub odbiorcy podana przez bank"
+
+[labels.pl.model.accounting_bank_statement_line.field.counterparty_iban]
+label = "IBAN kontrahenta"
+description = "IBAN płatnika lub odbiorcy"
+
+[labels.pl.model.accounting_bank_statement_line.field.move_line_id]
+label = "Dopasowana pozycja zapisu"
+description = "Pozycja zapisu, do której dopasowano tę transakcję"
+
+[labels.pl.model.accounting_bank_statement_line.field.settles_line_id]
+label = "Rozliczona pozycja otwarta"
+description = "Otwarta pozycja należności lub zobowiązania, którą rozlicza ta płatność; dwie transakcje bankowe nie mogą rozliczyć tej samej pozycji"
+
+[labels.pl.model.accounting_bank_statement_line.field.state]
+label = "Status"
+description = "Status dopasowania: do dopasowania, dopasowana, uzgodniona"
+
+[labels.pl.model.accounting_bank_statement_line.field.state.options]
+unmatched = "Do dopasowania"
+matched = "Dopasowana"
+reconciled = "Uzgodniona"
+
+[labels.pl.model.accounting_bank_statement_line.action.match]
+label = "Dopasuj"
+description = "Rejestruje, że transakcja odpowiada pozycji zapisu wskazanej w move_line_id"
+done = "Dopasowano"
+
+[labels.pl.model.accounting_bank_statement_line.action.reconcile]
+label = "Uzgodnij"
+description = "Uzgadnia dopasowaną transakcję (tylko kierownik)"
+confirm = "Uzgodnić tę transakcję bankową? Nie będzie można jej zmienić, dopóki kierownik nie cofnie uzgodnienia."
+done = "Uzgodniono"
+
+[labels.pl.model.accounting_bank_statement_line.action.unmatch]
+label = "Cofnij dopasowanie"
+description = "Cofa dopasowanie zrobione ręcznie; zaksięgowaną transakcję wycofuje się przez „Cofnij księgowanie”"
+confirm = "Cofnąć to dopasowanie?"
+done = "Dopasowanie cofnięte"
+
+[labels.pl.model.accounting_bank_statement_line.action.unreconcile]
+label = "Cofnij uzgodnienie"
+description = "Cofa błędne uzgodnienie; transakcja wraca do statusu „Dopasowana” i znów można ją zmienić (tylko kierownik)"
+confirm = "Cofnąć uzgodnienie tej transakcji bankowej? Wróci do statusu „Dopasowana” i znów będzie można ją zmienić."
+done = "Uzgodnienie cofnięte"
+
+[labels.pl.model.accounting_move.field.total_debit]
+label = "Suma Winien"
+description = "Suma kwot po stronie Winien w pozycjach zapisu (w najmniejszych jednostkach waluty)"
+
+[labels.pl.model.accounting_move.field.total_credit]
+label = "Suma Ma"
+description = "Suma kwot po stronie Ma w pozycjach zapisu (w najmniejszych jednostkach waluty)"
+
+[labels.pl.model.accounting_move.action.post.assert.has_amount]
+message = "Zapis nie ma kwoty: przed zaksięgowaniem dodaj pozycje Winien i Ma"
+
+[labels.pl.model.accounting_move.action.post.assert.balanced]
+message = "Zapis się nie bilansuje: suma Winien i suma Ma muszą być równe"
+
+[labels.pl.model.accounting_bank_statement_line.action.match.assert.has_line]
+message = "Wybierz pozycję zapisu, do której należy ta transakcja bankowa"
+
+[labels.pl.model.accounting_fiscal_year.rule.ends_after_start]
+message = "Rok obrotowy kończy się przed swoim początkiem: ustaw ostatni dzień nie wcześniejszy niż pierwszy"
+
+[labels.pl.model.accounting_period.rule.ends_after_start]
+message = "Okres kończy się przed swoim początkiem: ustaw ostatni dzień nie wcześniejszy niż pierwszy"
+
+[labels.pl.model.accounting_fiscal_year.rule.no_overlapping_years]
+message = "Inny rok obrotowy obejmuje już niektóre z tych dni: rozpocznij ten po jego ostatnim dniu"
+
+[labels.pl.model.accounting_period.rule.no_overlapping_periods]
+message = "Inny okres obejmuje już niektóre z tych dni: rozpocznij ten po jego ostatnim dniu"
+
+[labels.pl.model.accounting_move_line.field.settled]
+label = "Rozliczona"
+description = "Czy na pozycji nic nie jest już otwarte: jest zapłacona lub zniesiona, sama płaci lub znosi inną pozycję, jej zapis jest anulowany lub wystornowany albo jej konto nie prowadzi pozycji otwartych"
+
+[labels.pl.model.accounting_account.filter.reconcilable]
+label = "Do uzgadniania"
+
+[labels.pl.model.accounting_account.filter.in_use]
+label = "W użyciu"
+
+[labels.pl.model.accounting_period.filter.open]
+label = "Otwarte"
+
+[labels.pl.model.accounting_move.filter.drafts]
+label = "Wersje robocze"
+
+[labels.pl.model.accounting_move.filter.posted]
+label = "Zaksięgowane"
+
+[labels.pl.model.accounting_move_line.filter.open_items]
+label = "Pozycje otwarte"
+
+[labels.pl.model.accounting_move_line.filter.overdue]
+label = "Po terminie"
+
+[labels.pl.model.accounting_move_line.filter.due_in_30_days]
+label = "Termin w ciągu 30 dni"
+
+[labels.pl.model.accounting_bank_statement_line.filter.to_match]
+label = "Do dopasowania"

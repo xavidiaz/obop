@@ -1,0 +1,266 @@
+# Machine-drafted labels of the built-in AI assistant module (D110).
+
+[labels.fr.module]
+name = "Assistant IA"
+description = "L’agent intégré à l’application : des conversations avec historique et le niveau d’autonomie, qui fixe ce que l’agent peut faire pour vous. Il utilise les mêmes commandes que vous, avec les mêmes droits, le même masquage et les mêmes approbations."
+summary = "Un assistant qui travaille avec vos propres droits : il lit, rédige des brouillons et propose, et une personne valide."
+
+[labels.fr.model.ai_session]
+name = "Conversation"
+plural = "Conversations"
+description = "Une conversation d’une personne avec l’agent. Seul son propriétaire la voit : personne d’autre ne la lit, ne la modifie ni ne la supprime, pas même un administrateur. La supprimer efface définitivement ses messages et la table chiffrée de ses jetons de masquage. list et search acceptent q : des mots du titre ou d’un message (tels qu’enregistrés : un nom lu par l’agent y est un jeton)"
+
+[labels.fr.model.ai_session.field.title]
+label = "Titre"
+description = "Le nom de la conversation ; tiré du premier message, le propriétaire peut le modifier (120 caractères au plus)"
+
+[labels.fr.model.ai_session.field.owner]
+label = "Propriétaire"
+description = "Le compte propriétaire de la conversation"
+
+[labels.fr.model.ai_session.field.archived]
+label = "Archivée"
+description = "Indique si la conversation est masquée de la liste par défaut"
+
+[labels.fr.model.ai_session.field.preview]
+label = "Aperçu"
+description = "Le début du dernier message (pour le propriétaire, les jetons de masquage sont remplacés par les valeurs)"
+
+[labels.fr.model.ai_session.field.message_count]
+label = "Nombre de messages"
+description = "Nombre de messages de la conversation"
+
+[labels.fr.model.ai_session.field.recorded_at]
+label = "Créée le"
+description = "Quand la conversation a commencé"
+
+[labels.fr.model.ai_session.field.modified_at]
+label = "Modifiée le"
+description = "Quand le dernier message est arrivé"
+
+[labels.fr.model.ai_message]
+name = "Message"
+plural = "Messages"
+description = "Un message d’une conversation : ce que la personne a saisi, ce que l’agent a répondu ou ce qu’un outil a renvoyé. Les données personnelles lues par l’agent restent des jetons de masquage, remplacés par les valeurs pour le propriétaire seulement ; le modèle ne reçoit que les jetons. Filtrer par session, trier par seq ; pour les plus récents, trier par seq décroissant avec une limite, puis before"
+
+[labels.fr.model.ai_message.field.session]
+label = "Conversation"
+description = "La conversation à laquelle il appartient"
+
+[labels.fr.model.ai_message.field.owner]
+label = "Propriétaire"
+description = "Le compte propriétaire de la conversation"
+
+[labels.fr.model.ai_message.field.seq]
+label = "N° de séquence"
+description = "La position du message dans la conversation, à partir de 1"
+
+[labels.fr.model.ai_message.field.role]
+label = "Rôle"
+description = "Qui l’a écrit : utilisateur, assistant ou outil"
+
+[labels.fr.model.ai_message.field.role.options]
+user = "Utilisateur"
+assistant = "Assistant"
+tool = "Outil"
+
+[labels.fr.model.ai_message.field.content]
+label = "Contenu"
+description = "Le texte. Les jetons de masquage des données personnelles sont remplacés par les valeurs pour le propriétaire qui le lit ; ce qui est enregistré et ce que reçoit le modèle, c’est le jeton"
+
+[labels.fr.model.ai_message.field.tool_calls]
+label = "Appels d’outils"
+description = "Les appels d’outils d’un message de l’assistant, ou l’appel auquel répond un message d’outil : nom, entrée, statut (ok, error, proposed, refused) et plan_id"
+
+[labels.fr.model.ai_message.field.plan_ids]
+label = "Propositions"
+description = "Les propositions de ce message : identifiants des plans en attente dans la boîte d’approbations"
+
+[labels.fr.model.ai_message.field.usage]
+label = "Consommation"
+description = "Jetons utilisés par le modèle pour ce message"
+
+[labels.fr.model.ai_message.field.recorded_at]
+label = "Écrit le"
+description = "Quand il a été écrit"
+
+[labels.fr.model.ai]
+name = "Agent"
+plural = "Agent"
+description = "L’agent de l’instance : lui parler, savoir s’il est activé, voir ou définir ce qu’il peut faire (le niveau d’autonomie, de 0 à 3). Il utilise les mêmes commandes que la personne, rien de plus"
+
+[labels.fr.model.ai.field.session]
+label = "Conversation"
+description = "send : la conversation à poursuivre ; sans elle, une nouvelle commence. La réponse nomme la conversation. stop : la conversation dont le tour doit s’arrêter"
+
+[labels.fr.model.ai.field.text]
+label = "Texte"
+description = "send : ce que dit la personne (1 à 8000 caractères)"
+
+[labels.fr.model.ai.field.status]
+label = "Statut"
+description = "send : ok, allowance_used (quota d’IA épuisé), unavailable, rejected, not_configured, disabled, capped (limite d’étapes, de jetons, de temps ou de modifications), failed, busy (tour en cours ou trop de monde), rate_limited (trop d’envois), read_only (conversation ancienne ou pleine), gone (conversation supprimée) ou stopped (arrêté avec ai.stop). La plupart laissent un message de l’assistant"
+
+[labels.fr.model.ai.field.notice]
+label = "Avis"
+description = "send : une phrase à montrer à la personne quand le statut n’est pas ok"
+
+[labels.fr.model.ai.field.display]
+label = "Affichage"
+description = "send : le dernier texte de l’agent, avec les valeurs à la place des jetons de masquage, pour l’écran de la personne (le même texte que la dernière réponse dans messages)"
+
+[labels.fr.model.ai.field.messages]
+label = "Messages"
+description = "send : les messages que le tour a ajoutés à la conversation, dans l’ordre (celui de la personne, puis les étapes de l’agent et les résultats des outils), avec les valeurs à la place des jetons de masquage ; la conversation, elle, conserve les jetons"
+
+[labels.fr.model.ai.field.plan_ids]
+label = "Propositions"
+description = "send : identifiants des propositions faites ; chacune attend une personne dans la boîte d’approbations"
+
+[labels.fr.model.ai.field.tool_calls]
+label = "Appels d’outils"
+description = "send : les appels d’outils du tour avec leur statut"
+
+[labels.fr.model.ai.field.usage]
+label = "Consommation"
+description = "send : jetons et étapes du tour"
+
+[labels.fr.model.ai.field.title]
+label = "Titre"
+description = "send : le titre de la conversation"
+
+[labels.fr.model.ai.field.enabled]
+label = "Activé"
+description = "configure : true active l’agent pour toute l’instance, false le désactive ; status : indique si l’agent est activé (OBOP_AI n’est pas off et ai.enabled n’est pas false)"
+
+[labels.fr.model.ai.field.switched_on]
+label = "Interrupteur"
+description = "status : l’interrupteur propre à l’instance (ai.configure). enabled est aussi false quand l’environnement du serveur désactive l’agent ; cet interrupteur ne peut alors pas l’activer"
+
+[labels.fr.model.ai.field.configured]
+label = "Configuré"
+description = "status : indique si une adresse de service et une clé sont définies"
+
+[labels.fr.model.ai.field.reason]
+label = "Motif"
+description = "status : pourquoi l’agent n’est pas utilisable, le cas échéant"
+
+[labels.fr.model.ai.field.model]
+label = "Modèle"
+description = "configure : le modèle à demander, l’un de models, ou un texte vide pour celui par défaut ; status : le modèle utilisé : celui que l’instance a choisi parmi les modèles autorisés, sinon celui par défaut"
+
+[labels.fr.model.ai.field.plan]
+label = "Offre"
+description = "status : l’offre d’hébergement, s’il y en a une"
+
+[labels.fr.model.ai.field.autonomy]
+label = "Autonomie"
+description = "status : le niveau actuel (comme level)"
+
+[labels.fr.model.ai.field.level]
+label = "Niveau"
+description = "autonomy_get : le niveau de 0 à 3 ; autonomy_set : le niveau à définir ; status : le niveau actuel"
+
+[labels.fr.model.ai.field.label]
+label = "Libellé"
+description = "Le nom du niveau : Lecture seule, Lecture et propositions, Assistant ou Complète"
+
+[labels.fr.model.ai.field.description]
+label = "Description"
+description = "Ce que le niveau permet à l’agent de faire"
+
+[labels.fr.model.ai.field.stored]
+label = "Enregistré"
+description = "Indique si une personne a défini le niveau (false : c’est la valeur par défaut)"
+
+[labels.fr.model.ai.field.disabled_modules]
+label = "Modules désactivés"
+description = "configure : les identifiants des modules qu’aucun agent n’atteint, en liste ou en texte séparé par des virgules, vide pour aucun ; status : les modules désactivés"
+
+[labels.fr.model.ai.field.levels]
+label = "Niveaux"
+description = "autonomy_get : les quatre niveaux avec leurs libellés et descriptions"
+
+[labels.fr.model.ai.action.send]
+label = "Envoyer"
+description = "Parle à l’agent et renvoie sa réponse : indiquez text et, pour poursuivre une conversation, session. L’agent lit et, selon le niveau d’autonomie, propose ou fait des modifications avec vos commandes ; chaque proposition attend une personne dans la boîte d’approbations. Renvoie session, status, notice, display, messages, plan_ids, tool_calls et usage. Réservé aux personnes"
+
+[labels.fr.model.ai.action.status]
+label = "Statut"
+description = "Indique si l’agent est activé et configuré, son modèle et le niveau d’autonomie actuel. Réservé aux personnes"
+
+[labels.fr.model.ai.action.autonomy_get]
+label = "Voir le niveau d’autonomie"
+description = "Renvoie le niveau d’autonomie (0 Lecture seule, 1 Lecture et propositions, 2 Assistant, 3 Complète) et les quatre niveaux avec ce que chacun permet. Réservé aux personnes"
+
+[labels.fr.model.ai.action.autonomy_set]
+label = "Définir le niveau d’autonomie"
+description = "Définit le niveau d’autonomie : indiquez level, de 0 à 3. Nécessite platform.admin, réservé aux personnes ; l’agent ne peut pas relever son propre niveau"
+
+[labels.fr.model.ai.action.configure]
+label = "Configurer l’agent"
+description = "Configurer l’IA de l’instance : enabled, model, disabled_modules, allowed_groups, module_levels et external_level. Ce qui est omis reste tel quel ; le niveau a sa commande, autonomy_set. Répond comme status. Nécessite platform.admin, réservé aux personnes"
+
+[labels.fr.model.ai_session.field.deleted_messages]
+label = "Messages supprimés"
+description = "delete : nombre de messages supprimés avec la conversation"
+
+[labels.fr.model.ai_session.field.turn_stopped]
+label = "Tour interrompu"
+description = "delete : vrai si un tour de la conversation était en cours ; il n’écrit plus rien et sa réponse indique que la conversation est supprimée"
+
+[labels.fr.model.ai_message.field.note]
+label = "Note"
+description = "Ajoutée à une ligne que le serveur écrit pour dire comment un tour s’est terminé (le statut : failed, capped, unavailable, rejected, allowance_used, disabled ou stopped) ; le texte dit ce qui a été modifié. Jamais écrite par le modèle"
+
+[labels.fr.model.ai.field.changed]
+label = "Modifications"
+description = "send : les appels du tour qui ont modifié des données : name, status (ok : appliqué, proposed : attend une personne) et plan_id"
+
+[labels.fr.model.ai.field.models]
+label = "Modèles"
+description = "status : les modèles que cette instance peut utiliser (le premier est celui par défaut)"
+
+[labels.fr.model.ai.field.model_note]
+label = "Note sur le modèle"
+description = "status : pourquoi le modèle utilisé n’est pas celui qui a été choisi, le cas échéant"
+
+[labels.fr.model.ai.field.allowance]
+label = "Quota"
+description = "status : ce que le service d’IA indique du quota de cette instance : spent_usd, limit_usd et resets_at, chacun null s’il est inconnu ; null si le service ne le dit pas"
+
+[labels.fr.model.ai.field.stopping]
+label = "Arrêt en cours"
+description = "stop : vrai si un tour de la conversation était en cours et doit s’arrêter ; faux s’il n’y en avait pas"
+
+[labels.fr.model.ai.action.stop]
+label = "Arrêter"
+description = "Arrêter le tour en cours d’une de vos conversations : indiquez session. L’agent ne commence plus rien, un appel au modèle en cours n’est pas attendu, et la conversation dit que vous l’avez arrêté et ce qui avait été modifié ; ce qui a été modifié le reste. Renvoie session et stopping (faux si aucun tour n’était en cours). Réservé aux personnes"
+
+[labels.fr.model.ai.field.allowed_groups]
+label = "Groupes autorisés"
+description = "configure : qui peut utiliser l’IA : null ou un texte vide pour tout le monde, sinon les groupes d’autorisations dont les membres le peuvent, en liste ou en texte à virgules (les administrateurs toujours ; une liste vide : eux seuls). Vaut aussi pour leurs jetons d’agent et applications d’IA connectées ; status, pour un administrateur : la même chose"
+
+[labels.fr.model.ai.field.module_levels]
+label = "Niveaux par application"
+description = "configure : les applications tenues plus strictement que le niveau, un objet d’identifiant de module vers 0 à 3, null pour aucune. Une application ne peut que restreindre ; status, pour un administrateur : la même chose"
+
+[labels.fr.model.ai.field.external_level]
+label = "Agents externes"
+description = "configure : ce que peuvent faire les agents hors de l’application (jetons et applications d’IA connectées) : null ou \"token\" pour ce que chaque jeton permet, \"off\", ou un niveau de 0 à 3 ; status, pour un administrateur : la même chose"
+
+[labels.fr.model.ai.field.apps]
+label = "Applications"
+description = "reach : pour chaque application, ce que l’assistant et les jetons d’agent pourraient y faire (lire, modifier, agir)"
+
+[labels.fr.model.ai.field.never]
+label = "Jamais"
+description = "reach : les modèles et applications que l’assistant ne reçoit jamais, quel que soit le réglage"
+
+[labels.fr.model.ai.action.reach]
+label = "Voir la portée"
+description = "Ce que les agents pourraient faire dans chaque application, et ce que l’assistant ne reçoit jamais. Nécessite platform.admin, réservé aux personnes"
+
+[labels.fr.model.ai.field.settings_error]
+label = "Erreur de réglage"
+description = "status, pour un administrateur : un réglage enregistré sur qui peut utiliser l’IA ou sur ce que les agents peuvent faire est illisible ; aucun agent ne fait rien tant qu’il n’est pas défini de nouveau"

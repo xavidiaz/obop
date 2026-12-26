@@ -1,0 +1,83 @@
+[labels.fr.module]
+name = "Base de connaissances"
+description = "Un wiki : des articles organisés en arborescence grâce à un article parent, avec les statuts brouillon, publié et archivé, une visibilité et des étiquettes. La visibilité est une simple indication, que chacun doit respecter ; la plateforme n’a pas encore de droits par enregistrement : toute personne ayant les groupes de cette application peut lire tous les articles."
+summary = "Un wiki : des articles en arborescence, à l’état brouillon, publié ou archivé, avec visibilité et étiquettes."
+
+[labels.fr.model.knowledge_article]
+name = "Article"
+plural = "Articles"
+description = "Un article de la base de connaissances"
+
+[labels.fr.model.knowledge_article.field.title]
+label = "Titre"
+description = "Titre de l’article"
+
+[labels.fr.model.knowledge_article.field.parent_id]
+label = "Article parent"
+description = "L’article sous lequel celui-ci est rangé ; vide pour un article de premier niveau"
+
+[labels.fr.model.knowledge_article.field.body]
+label = "Contenu"
+description = "Contenu de l’article (Markdown)"
+
+[labels.fr.model.knowledge_article.field.visibility]
+label = "Visibilité"
+description = "À qui l’article est destiné : privé, espace de travail, public"
+
+[labels.fr.model.knowledge_article.field.visibility.options]
+private = "Privé"
+workspace = "Espace de travail"
+public = "Public"
+
+[labels.fr.model.knowledge_article.field.tags]
+label = "Étiquettes"
+description = "Étiquettes séparées par des virgules, par exemple integration,rh"
+
+[labels.fr.model.knowledge_article.field.author_name]
+label = "Auteur"
+description = "Nom de l’auteur"
+
+[labels.fr.model.knowledge_article.field.sequence]
+label = "Ordre"
+description = "Ordre parmi les articles de même niveau, la plus petite valeur d’abord"
+
+[labels.fr.model.knowledge_article.field.published_on]
+label = "Publié le"
+description = "Jour où l’article a été publié (AAAA-MM-JJ)"
+
+[labels.fr.model.knowledge_article.field.state]
+label = "Statut"
+description = "Statut de l’article : brouillon, publié, archivé"
+
+[labels.fr.model.knowledge_article.field.state.options]
+draft = "Brouillon"
+published = "Publié"
+archived = "Archivé"
+
+[labels.fr.model.knowledge_article.action.publish]
+label = "Publier"
+description = "Publie l’article (responsable uniquement)"
+done = "L’article est publié"
+
+[labels.fr.model.knowledge_article.action.unpublish]
+label = "Dépublier"
+description = "Remet l’article en brouillon"
+done = "L’article est de nouveau en brouillon"
+
+[labels.fr.model.knowledge_article.action.archive]
+label = "Archiver"
+description = "Archive un article devenu obsolète"
+confirm = "Archiver cet article ? Cette action est irréversible."
+done = "L’article est archivé"
+
+[labels.fr.model.knowledge_article.section.article]
+label = "Article"
+
+[labels.fr.model.knowledge_article.section.details]
+label = "Détails"
+
+[labels.fr.model.knowledge_article.filter.published]
+label = "Publiés"
+
+[labels.fr.model.knowledge_article.filter.drafts]
+label = "Brouillons"

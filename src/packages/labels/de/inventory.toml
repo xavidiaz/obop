@@ -1,0 +1,182 @@
+[labels.de.module]
+name = "Lager"
+description = "Lager, Lagerorte, Bestände und Lagerbewegungen. Das Buchen einer Bewegung bucht die Menge in einem Schritt am Quellort ab und am Zielort zu; ein fehlender Bestand wird angelegt. Ein Bestand je Produkt, Lagerort und Charge; negative Mengen sind erlaubt. Die Menge ändert sich nur durch Bewegungen; erledigte und stornierte Bewegungen sind gesperrt. Produkt, Lagerort und Charge sind je Bestand fest."
+summary = "Lager, Lagerorte, Bestände und Lagerbewegungen."
+
+[labels.de.model.inventory_warehouse]
+name = "Lager"
+plural = "Lager"
+description = "Ein Gebäude oder Standort, an dem Ware gelagert wird"
+
+[labels.de.model.inventory_warehouse.field.name]
+label = "Name"
+description = "Name des Lagers"
+
+[labels.de.model.inventory_warehouse.field.code]
+label = "Kürzel"
+description = "Kürzel auf Belegen, zum Beispiel WH1"
+
+[labels.de.model.inventory_warehouse.field.address]
+label = "Adresse"
+description = "Postanschrift des Standorts"
+
+[labels.de.model.inventory_warehouse.field.active]
+label = "Aktiv"
+description = "Ob das Lager in Verwendung ist"
+
+[labels.de.model.inventory_location]
+name = "Lagerort"
+plural = "Lagerorte"
+description = "Ein Platz in einem Lager, an dem Ware liegen kann"
+
+[labels.de.model.inventory_location.field.name]
+label = "Name"
+description = "Name des Lagerorts, zum Beispiel Regal A3"
+
+[labels.de.model.inventory_location.field.warehouse_id]
+label = "Lager"
+description = "Das Lager, zu dem der Lagerort gehört"
+
+[labels.de.model.inventory_location.field.kind]
+label = "Art"
+description = "Wofür der Lagerort genutzt wird: intern, Wareneingang, Warenausgang, Transit, Ausschuss"
+
+[labels.de.model.inventory_location.field.kind.options]
+internal = "Intern"
+receiving = "Wareneingang"
+shipping = "Warenausgang"
+transit = "Transit"
+scrap = "Ausschuss"
+
+[labels.de.model.inventory_location.field.active]
+label = "Aktiv"
+description = "Ob der Lagerort in Verwendung ist"
+
+[labels.de.model.inventory_item]
+name = "Bestandsposten"
+plural = "Bestand"
+description = "Die Menge eines Produkts an einem Lagerort"
+
+[labels.de.model.inventory_item.guard]
+message = "Ein Bestandsposten behält sein Produkt, seinen Lagerort und seine Charge. Bewegen Sie den Bestand, um seinen Ort zu ändern."
+
+[labels.de.model.inventory_item.field.product_id]
+label = "Produkt"
+description = "Das gelagerte Produkt; es gibt einen Bestandsposten je Produkt, Lagerort und Charge"
+
+[labels.de.model.inventory_item.field.location_id]
+label = "Lagerort"
+description = "Wo es gelagert wird"
+
+[labels.de.model.inventory_item.field.quantity]
+label = "Vorrätig"
+description = "Vorrätige Stückzahl; ändert sich nur durch gebuchte Lagerbewegungen"
+
+[labels.de.model.inventory_item.field.reorder_level]
+label = "Meldebestand"
+description = "Bei dieser Menge oder darunter sollte das Produkt nachbestellt werden"
+
+[labels.de.model.inventory_item.field.lot]
+label = "Charge"
+description = "Chargen- oder Losnummer, falls geführt"
+
+[labels.de.model.inventory_move]
+name = "Lagerbewegung"
+plural = "Lagerbewegungen"
+description = "Eine Bewegung eines Produkts zwischen Lagerorten oder in das Unternehmen hinein oder aus ihm heraus"
+
+[labels.de.model.inventory_move.guard]
+message = "Eine erledigte oder stornierte Bewegung kann nicht geändert werden. Legen Sie eine neue Bewegung an, um den Bestand zu korrigieren."
+
+[labels.de.model.inventory_move.field.reference]
+label = "Referenz"
+description = "Nummer der Bewegung wie MV-00042, wird beim Anlegen der Bewegung vergeben"
+
+[labels.de.model.inventory_move.field.product_id]
+label = "Produkt"
+description = "Das bewegte Produkt"
+
+[labels.de.model.inventory_move.field.from_location_id]
+label = "Von"
+description = "Wo die Ware abgeht; leer bei einem Wareneingang vom Lieferanten"
+
+[labels.de.model.inventory_move.field.to_location_id]
+label = "Nach"
+description = "Wo die Ware ankommt; leer bei einer Lieferung an einen Kunden oder bei Ausschuss"
+
+[labels.de.model.inventory_move.field.quantity]
+label = "Menge"
+description = "Bewegte Stückzahl"
+
+[labels.de.model.inventory_move.field.scheduled_on]
+label = "Geplant am"
+description = "Datum, für das die Bewegung geplant ist (JJJJ-MM-TT)"
+
+[labels.de.model.inventory_move.field.state]
+label = "Status"
+description = "Status der Bewegung: Entwurf, erledigt, storniert"
+
+[labels.de.model.inventory_move.field.state.options]
+draft = "Entwurf"
+done = "Erledigt"
+cancelled = "Storniert"
+
+[labels.de.model.inventory_move.action.validate]
+label = "Buchen"
+description = "Bestätigen, dass die Ware wirklich bewegt wurde: Die Menge wird vom Bestand am Quellort abgebucht und dem Bestand am Zielort zugebucht (nur Lagerverwalter); eine erledigte Bewegung lässt sich nicht rückgängig machen"
+confirm = "Diese Lagerbewegung buchen? Der Bestand ändert sich sofort, und eine erledigte Bewegung kann nicht rückgängig gemacht werden."
+done = "Bestand aktualisiert"
+
+[labels.de.model.inventory_move.action.cancel]
+label = "Stornieren"
+description = "Eine Bewegung im Entwurf stornieren"
+confirm = "Diese Lagerbewegung stornieren?"
+done = "Lagerbewegung storniert"
+
+[labels.de.model.inventory_item.field.below_reorder]
+description = "Ob der Bestand Aufmerksamkeit braucht: die Menge ist unter null oder erreicht oder unterschreitet den Meldebestand"
+label = "Niedriger Bestand"
+
+[labels.de.model.inventory_move.field.kind]
+label = "Art"
+description = "Was die Bewegung ist: Wareneingang von einem Lieferanten, Lieferung an einen Kunden, interne Umlagerung, Ausschuss, Korrektur nach einer Inventur oder Produktion (verbrauchte Komponenten und hergestellte Produkte)"
+
+[labels.de.model.inventory_move.field.kind.options]
+receipt = "Wareneingang"
+delivery = "Lieferung"
+internal = "Intern"
+scrap = "Ausschuss"
+adjustment = "Inventur"
+production = "Produktion"
+
+[labels.de.model.inventory_move.field.origin]
+label = "Ursprungsbeleg"
+description = "Der Beleg, aus dem die Bewegung stammt, zum Beispiel eine Bestellnummer wie PO-00042 oder ein Fertigungsauftrag"
+
+[labels.de.model.inventory_move.field.lot]
+label = "Charge"
+description = "Die bewegte Charge, wenn das Produkt in Chargen geführt wird; das Buchen ändert den Bestand dieser Charge (er wird angelegt, wenn er fehlt)"
+
+[labels.de.model.inventory_item.filter.low_stock]
+label = "Niedriger Bestand"
+
+[labels.de.model.inventory_item.filter.in_stock]
+label = "Auf Lager"
+
+[labels.de.model.inventory_move.filter.to_do]
+label = "Zu erledigen"
+
+[labels.de.model.inventory_move.filter.receipts]
+label = "Wareneingänge"
+
+[labels.de.model.inventory_move.filter.deliveries]
+label = "Lieferungen"
+
+[labels.de.model.inventory_move.filter.stock_counts]
+label = "Inventuren"
+
+[labels.de.model.inventory_move.filter.scrap]
+label = "Ausschuss"
+
+[labels.de.model.inventory_move.filter.late]
+label = "Verspätet"

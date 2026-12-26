@@ -1,0 +1,115 @@
+# Polish names, plurals and display labels of venue_bookings (D52, D95).
+
+[labels.pl.module]
+name = "Rezerwacje scen"
+description = "Sceny i ich rezerwacje: zarezerwuj scenę dla artysty na wybrany termin, w obiegu od zgłoszenia do występu lub anulowania, bez podwójnych rezerwacji."
+
+[labels.pl.model.venue_bookings_stage]
+name = "Scena"
+plural = "Sceny"
+description = "Scena lub sala, którą można rezerwować."
+
+[labels.pl.model.venue_bookings_stage.field.name]
+label = "Nazwa"
+description = "Nazwa sceny, na przykład Sala główna"
+
+[labels.pl.model.venue_bookings_stage.field.active]
+label = "Aktywna"
+description = "Czy scenę można rezerwować"
+
+[labels.pl.model.venue_bookings_booking]
+name = "Rezerwacja"
+plural = "Rezerwacje"
+description = "Rezerwacja sceny dla artysty na wybrany dzień i godzinę."
+
+[labels.pl.model.venue_bookings_booking.guard]
+message = "Odbytej lub anulowanej rezerwacji nie można zmienić. Zamiast tego utwórz nową."
+
+[labels.pl.model.venue_bookings_booking.rule.ends_after_start]
+message = "Rezerwacja kończy się, zanim się zacznie: ustaw godzinę zakończenia późniejszą niż godzina rozpoczęcia"
+
+[labels.pl.model.venue_bookings_booking.rule.no_double_booking]
+message = "Scena jest już zarezerwowana w tym czasie: wybierz inny termin lub inną scenę"
+
+[labels.pl.model.venue_bookings_booking.section.booking]
+label = "Rezerwacja"
+
+[labels.pl.model.venue_bookings_booking.section.stage_and_time]
+label = "Scena i czas"
+
+[labels.pl.model.venue_bookings_booking.filter.today]
+label = "Dzisiaj"
+
+[labels.pl.model.venue_bookings_booking.filter.coming_up]
+label = "Nadchodzące"
+
+[labels.pl.model.venue_bookings_booking.filter.requested]
+label = "Zgłoszone"
+
+[labels.pl.model.venue_bookings_booking.field.stage_id]
+label = "Scena"
+description = "Scena, której dotyczy ta rezerwacja."
+
+[labels.pl.model.venue_bookings_booking.field.performer_name]
+label = "Artysta"
+description = "Imię i nazwisko artysty lub nazwa zespołu."
+
+[labels.pl.model.venue_bookings_booking.field.performer_email]
+label = "E-mail artysty"
+description = "Adres e-mail artysty."
+
+[labels.pl.model.venue_bookings_booking.field.performer_phone]
+label = "Telefon artysty"
+description = "Numer telefonu artysty."
+
+[labels.pl.model.venue_bookings_booking.field.day]
+label = "Dzień"
+description = "Data rezerwacji (RRRR-MM-DD)."
+
+[labels.pl.model.venue_bookings_booking.field.start_minute]
+label = "Początek"
+description = "Godzina rozpoczęcia jako liczba minut od północy."
+
+[labels.pl.model.venue_bookings_booking.field.end_minute]
+label = "Koniec"
+description = "Godzina zakończenia jako liczba minut od północy."
+
+[labels.pl.model.venue_bookings_booking.field.notes]
+label = "Notatki"
+description = "Notatki o rezerwacji."
+
+[labels.pl.model.venue_bookings_booking.field.state]
+label = "Status"
+description = "Status rezerwacji."
+
+[labels.pl.model.venue_bookings_booking.field.state.options]
+requested = "Zgłoszona"
+confirmed = "Potwierdzona"
+played = "Odbyta"
+cancelled = "Anulowana"
+
+[labels.pl.model.venue_bookings_booking.action.confirm]
+label = "Potwierdź"
+description = "Potwierdza zgłoszoną rezerwację; nie może się ona kończyć, zanim się zacznie"
+done = "Potwierdzono"
+
+[labels.pl.model.venue_bookings_booking.action.confirm.assert.ends_after_start]
+message = "Rezerwacja kończy się, zanim się zacznie: ustaw godzinę zakończenia późniejszą niż godzina rozpoczęcia"
+
+[labels.pl.model.venue_bookings_booking.action.mark_played]
+label = "Oznacz jako odbytą"
+description = "Oznacza potwierdzoną rezerwację jako odbytą"
+confirm = "Oznaczyć tę rezerwację jako odbytą?"
+done = "Oznaczono jako odbytą"
+
+[labels.pl.model.venue_bookings_booking.action.cancel_requested]
+label = "Anuluj"
+description = "Anuluje rezerwację, której jeszcze nie potwierdzono"
+confirm = "Anulować tę rezerwację? Potem nie będzie można jej zmienić."
+done = "Anulowano"
+
+[labels.pl.model.venue_bookings_booking.action.cancel_confirmed]
+label = "Anuluj"
+description = "Anuluje rezerwację, którą już potwierdzono"
+confirm = "Anulować tę rezerwację? Potem nie będzie można jej zmienić."
+done = "Anulowano"

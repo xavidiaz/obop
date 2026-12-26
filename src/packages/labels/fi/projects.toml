@@ -1,0 +1,205 @@
+[labels.fi.module]
+name = "Projektit"
+description = "Projektit, välitavoitteet ja tehtävät vastuuhenkilöineen, määräaikoineen ja tiloineen. Projekti näyttää edistymisensä eli valmiiden tehtävien osuuden sekä tehtäviin arvioidun ajan."
+summary = "Projektit, välitavoitteet ja tehtävät vastuuhenkilöineen, määräaikoineen ja tiloineen."
+
+[labels.fi.model.projects_project]
+name = "Projekti"
+plural = "Projektit"
+description = "Tavoitteellinen työkokonaisuus"
+
+[labels.fi.model.projects_project.field.name]
+label = "Nimi"
+description = "Projektin nimi"
+
+[labels.fi.model.projects_project.field.code]
+label = "Koodi"
+description = "Raporteissa käytettävä lyhyt viite, esimerkiksi WEB-24"
+
+[labels.fi.model.projects_project.field.project_manager]
+label = "Projektipäällikkö"
+description = "Projektista vastaavan henkilön nimi"
+
+[labels.fi.model.projects_project.field.start_on]
+label = "Alkaa"
+description = "Suunniteltu aloituspäivä (VVVV-KK-PP)"
+
+[labels.fi.model.projects_project.field.deadline]
+label = "Määräaika"
+description = "Päivä, johon mennessä projektin on valmistuttava (VVVV-KK-PP)"
+
+[labels.fi.model.projects_project.field.budget]
+label = "Budjetti"
+description = "Projektille sovittu budjetti (valuutan pienimmässä yksikössä, esimerkiksi sentteinä)"
+
+[labels.fi.model.projects_project.field.customer_id]
+label = "Asiakas"
+description = "Asiakas, jolta projektin laskutettava aika laskutetaan"
+
+[labels.fi.model.projects_project.field.hourly_rate]
+label = "Tuntihinta"
+description = "Laskutettavan tunnin hinta, kun projektin aika laskutetaan (valuutan pienimmässä yksikössä, esimerkiksi sentteinä)"
+
+[labels.fi.model.projects_project.field.description]
+label = "Kuvaus"
+description = "Projektin tavoite ja laajuus"
+
+[labels.fi.model.projects_project.field.state]
+label = "Tila"
+description = "Projektin tila: suunniteltu, aktiivinen, valmis"
+
+[labels.fi.model.projects_project.field.state.options]
+planned = "Suunniteltu"
+active = "Aktiivinen"
+done = "Valmis"
+
+[labels.fi.model.projects_project.action.start]
+label = "Aloita"
+description = "Merkitse suunniteltu projekti aktiiviseksi"
+
+[labels.fi.model.projects_project.action.finish]
+label = "Merkitse valmiiksi"
+description = "Merkitse aktiivinen projekti valmiiksi"
+done = "Projekti valmis"
+
+[labels.fi.model.projects_project.action.reopen]
+label = "Avaa uudelleen"
+description = "Avaa valmis projekti uudelleen"
+
+[labels.fi.model.projects_milestone]
+name = "Välitavoite"
+plural = "Välitavoitteet"
+description = "Projektin tarkistuspiste"
+
+[labels.fi.model.projects_milestone.field.project_id]
+label = "Projekti"
+description = "Projekti, johon välitavoite kuuluu"
+
+[labels.fi.model.projects_milestone.field.name]
+label = "Nimi"
+description = "Välitavoitteen nimi, esimerkiksi Suunnittelu hyväksytty"
+
+[labels.fi.model.projects_milestone.field.due_on]
+label = "Määräpäivä"
+description = "Päivä, johon mennessä välitavoite on saavutettava (VVVV-KK-PP)"
+
+[labels.fi.model.projects_milestone.field.description]
+label = "Kuvaus"
+description = "Mitä pitää toteutua, jotta välitavoite katsotaan saavutetuksi"
+
+[labels.fi.model.projects_milestone.field.state]
+label = "Tila"
+description = "Välitavoitteen tila: odottaa, saavutettu, myöhästynyt"
+
+[labels.fi.model.projects_milestone.field.state.options]
+pending = "Odottaa"
+reached = "Saavutettu"
+missed = "Myöhästynyt"
+
+[labels.fi.model.projects_milestone.action.reach]
+label = "Merkitse saavutetuksi"
+description = "Merkitse odottava välitavoite saavutetuksi"
+
+[labels.fi.model.projects_milestone.action.miss]
+label = "Merkitse myöhästyneeksi"
+description = "Merkitse odottava välitavoite myöhästyneeksi"
+confirm = "Merkitäänkö tämä välitavoite myöhästyneeksi?"
+
+[labels.fi.model.projects_task]
+name = "Tehtävä"
+plural = "Tehtävät"
+description = "Yksittäinen työ projektissa"
+
+[labels.fi.model.projects_task.field.title]
+label = "Otsikko"
+description = "Mitä pitää tehdä"
+
+[labels.fi.model.projects_task.field.project_id]
+label = "Projekti"
+description = "Projekti, johon tehtävä kuuluu; tyhjä, jos tehtävä on yksityinen"
+
+[labels.fi.model.projects_task.field.milestone_id]
+label = "Välitavoite"
+description = "Välitavoite, jota tehtävä edistää"
+
+[labels.fi.model.projects_task.field.assignee]
+label = "Vastuuhenkilö"
+description = "Vastuuhenkilön nimi"
+
+[labels.fi.model.projects_task.field.priority]
+label = "Prioriteetti"
+description = "Tehtävän tärkeys: matala, normaali, korkea"
+
+[labels.fi.model.projects_task.field.priority.options]
+low = "Matala"
+normal = "Normaali"
+high = "Korkea"
+
+[labels.fi.model.projects_task.field.due_on]
+label = "Määräpäivä"
+description = "Päivä, johon mennessä tehtävän on oltava valmis (VVVV-KK-PP)"
+
+[labels.fi.model.projects_task.field.estimate_minutes]
+label = "Arvioitu aika"
+description = "Suunniteltu työmäärä minuutteina"
+
+[labels.fi.model.projects_task.field.description]
+label = "Kuvaus"
+description = "Lisätiedot, hyväksymiskriteerit ja linkit"
+
+[labels.fi.model.projects_task.field.state]
+label = "Tila"
+description = "Tehtävän tila: tekemättä, työn alla, valmis, peruutettu"
+
+[labels.fi.model.projects_task.field.state.options]
+todo = "Tekemättä"
+doing = "Työn alla"
+done = "Valmis"
+cancelled = "Peruutettu"
+
+[labels.fi.model.projects_task.action.begin]
+label = "Aloita"
+description = "Aloita tekemätön tehtävä"
+
+[labels.fi.model.projects_task.action.complete]
+label = "Merkitse valmiiksi"
+description = "Merkitse työn alla oleva tehtävä valmiiksi"
+
+[labels.fi.model.projects_task.action.cancel]
+label = "Peruuta"
+description = "Peruuta tehtävä, jota ei ole aloitettu"
+confirm = "Peruutetaanko tämä tehtävä?"
+
+[labels.fi.model.projects_project.field.estimate_minutes]
+label = "Arvioitu aika"
+description = "Kaikkiin projektin tehtäviin arvioitu aika minuutteina, peruutettuja tehtäviä lukuun ottamatta"
+
+[labels.fi.model.projects_project.field.progress]
+label = "Edistyminen"
+description = "Valmiiden tehtävien osuus projektin tehtävistä prosentteina; peruutettuja tehtäviä ei lasketa"
+
+[labels.fi.model.projects_milestone.action.reset]
+label = "Palauta odottavaksi"
+description = "Palauta saavutettu välitavoite odottavaksi, esimerkiksi jos se merkittiin vahingossa"
+
+[labels.fi.model.projects_milestone.action.reset_missed]
+label = "Palauta odottavaksi"
+description = "Palauta myöhästynyt välitavoite odottavaksi, esimerkiksi jos sen päivä siirtyi"
+
+[labels.fi.model.projects_task.action.complete_now]
+label = "Merkitse valmiiksi"
+description = "Merkitse tekemätön tehtävä valmiiksi aloittamatta sitä ensin"
+
+[labels.fi.model.projects_task.action.reopen]
+label = "Avaa uudelleen"
+description = "Avaa valmis tehtävä uudelleen ja palauta se tekemättömäksi"
+
+[labels.fi.model.projects_task.action.reopen_cancelled]
+label = "Avaa uudelleen"
+description = "Avaa peruutettu tehtävä uudelleen ja palauta se tekemättömäksi"
+
+[labels.fi.model.projects_task.filter.open]
+label = "Avoimet"
+
+[labels.fi.model.projects_task.filter.overdue]
+label = "Myöhässä"

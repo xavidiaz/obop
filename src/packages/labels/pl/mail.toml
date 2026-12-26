@@ -1,0 +1,280 @@
+# Machine-drafted labels of the built-in Mail module (docs/spec/mail.md).
+
+[labels.pl.module]
+name = "Poczta"
+description = "Poczta wychodząca: serwery pocztowe (przekaźniki SMTP i API dostawców z Konektorów), szablony w siedmiu językach, kolejka z ponownymi próbami i dziennik wysyłek, który nigdy nie pokazuje treści."
+summary = "Wysyłaj pocztę przez własny przekaźnik SMTP lub dostawcę, z szablonami i dziennikiem wysyłek."
+
+[labels.pl.model.outbound_mail]
+name = "Wiadomość wychodząca"
+plural = "Wysyłki"
+description = "Jedna wiadomość wychodząca: kolejka i dziennik wysyłek. Nigdy nie pokazuje treści"
+
+[labels.pl.model.outbound_mail.field.kind]
+label = "Rodzaj"
+description = "Czego dotyczy wiadomość, np. invoice lub password_reset; gdy tego nie podano, general"
+
+[labels.pl.model.outbound_mail.field.to]
+label = "Do"
+description = "Odbiorcy, oddzieleni przecinkami"
+
+[labels.pl.model.outbound_mail.field.cc]
+label = "DW"
+description = "Odbiorcy kopii, oddzieleni przecinkami"
+
+[labels.pl.model.outbound_mail.field.bcc]
+label = "UDW"
+description = "Odbiorcy ukrytej kopii, oddzieleni przecinkami; nigdy w nagłówku"
+
+[labels.pl.model.outbound_mail.field.reply_to]
+label = "Odpowiedź do"
+description = "Dokąd trafiają odpowiedzi; puste oznacza ustawienie serwera"
+
+[labels.pl.model.outbound_mail.field.subject]
+label = "Temat"
+description = "Temat wiadomości"
+
+[labels.pl.model.outbound_mail.field.body]
+label = "Treść"
+description = "Treść w postaci zaszyfrowanej; usuwana po wysłaniu lub anulowaniu wiadomości"
+
+[labels.pl.model.outbound_mail.field.template]
+label = "Szablon"
+description = "Dane wejściowe send: klucz szablonu, z którego powstaje wiadomość; jest zapisywany"
+
+[labels.pl.model.outbound_mail.field.language]
+label = "Język"
+description = "Dane wejściowe send: język szablonu"
+
+[labels.pl.model.outbound_mail.field.language.options]
+en = "Angielski"
+de = "Niemiecki"
+fr = "Francuski"
+pl = "Polski"
+fi = "Fiński"
+sv = "Szwedzki"
+es = "Hiszpański"
+
+[labels.pl.model.outbound_mail.field.vars]
+label = "Wartości"
+description = "Dane wejściowe send: wartości do szablonu jako obiekt JSON; nigdy niezapisywane"
+
+[labels.pl.model.outbound_mail.field.server]
+label = "Serwer pocztowy"
+description = "Serwer pocztowy, który ją wysyła"
+
+[labels.pl.model.outbound_mail.field.status]
+label = "Status"
+description = "w kolejce, wysyłana, wysłana, nieudana lub anulowana"
+
+[labels.pl.model.outbound_mail.field.status.options]
+queued = "W kolejce"
+sending = "Wysyłana"
+sent = "Wysłana"
+failed = "Nieudana"
+cancelled = "Anulowana"
+
+[labels.pl.model.outbound_mail.field.attempts]
+label = "Próby"
+description = "Dotychczasowe próby doręczenia"
+
+[labels.pl.model.outbound_mail.field.next_attempt_at]
+label = "Następna próba"
+description = "Kiedy nastąpi kolejna próba wysłania"
+
+[labels.pl.model.outbound_mail.field.queued_at]
+label = "Dodano do kolejki"
+description = "Kiedy wiadomość dodano do kolejki"
+
+[labels.pl.model.outbound_mail.field.sent_at]
+label = "Wysłano"
+description = "Kiedy serwer lub dostawca przyjął wiadomość"
+
+[labels.pl.model.outbound_mail.field.last_error]
+label = "Ostatni błąd"
+description = "Dlaczego ostatnia próba się nie udała, bez treści i danych uwierzytelniających"
+
+[labels.pl.model.outbound_mail.field.server_reply]
+label = "Odpowiedź serwera"
+description = "Odpowiedź serwera lub dostawcy na przyjętą wiadomość"
+
+[labels.pl.model.outbound_mail.field.message_id]
+label = "Message-ID"
+description = "Nagłówek Message-ID, taki sam przy każdej próbie"
+
+[labels.pl.model.outbound_mail.field.related_model]
+label = "Powiązany model"
+description = "Model rekordu, którego dotyczy wiadomość"
+
+[labels.pl.model.outbound_mail.field.related_id]
+label = "Powiązany rekord"
+description = "Identyfikator tego rekordu"
+
+[labels.pl.model.outbound_mail.field.requested_by]
+label = "Dodana przez"
+description = "Kto dodał wiadomość do kolejki"
+
+[labels.pl.model.outbound_mail.field.lease_until]
+label = "Zajęta do"
+description = "Do kiedy zajmuje się nią proces roboczy, w sekundach od 1970 roku"
+
+[labels.pl.model.outbound_mail.field.due]
+label = "Termin"
+description = "Kiedy trzeba ją wysłać, w sekundach od 1970 roku"
+
+[labels.pl.model.outbound_mail.action.send]
+label = "Wyślij"
+description = "Dodaje wiadomość do kolejki: to, subject i body albo template z language i vars; zwraca jej identyfikator. Proces roboczy wysyła ją po tym wywołaniu"
+done = "Dodano wiadomość do kolejki"
+
+[labels.pl.model.outbound_mail.action.retry]
+label = "Wyślij ponownie"
+description = "Ponownie dodaje nieudaną wiadomość do kolejki i liczy próby od zera"
+done = "Ponownie dodano do kolejki"
+
+[labels.pl.model.outbound_mail.action.cancel]
+label = "Anuluj"
+description = "Anuluje wiadomość w kolejce; jej treść jest usuwana"
+done = "Anulowano"
+
+[labels.pl.model.outbound_mail.action.process]
+label = "Wyślij oczekujące wiadomości"
+description = "Wysyła wiadomości, których termin już nadszedł (proces roboczy robi to co kilka sekund)"
+
+[labels.pl.model.mail_server]
+name = "Serwer pocztowy"
+plural = "Serwery pocztowe"
+description = "Droga, którą wychodzi poczta: przekaźnik SMTP albo dostawca podłączony w Konektorach"
+
+[labels.pl.model.mail_server.field.name]
+label = "Nazwa"
+description = "Nazwa, po której odróżnisz serwery"
+
+[labels.pl.model.mail_server.field.kind]
+label = "Wysyła przez"
+description = "smtp (przekaźnik) lub provider (API przez połączenie z Konektorów)"
+
+[labels.pl.model.mail_server.field.kind.options]
+smtp = "Przekaźnik SMTP"
+provider = "Dostawca"
+
+[labels.pl.model.mail_server.field.enabled]
+label = "Włączony"
+description = "Czy poczta może wychodzić przez ten serwer"
+
+[labels.pl.model.mail_server.field.is_default]
+label = "Serwer domyślny"
+description = "Używany do rodzajów wiadomości, których nie ma na liście żadnego innego serwera"
+
+[labels.pl.model.mail_server.field.kinds]
+label = "Rodzaje wiadomości"
+description = "Rodzaje wiadomości, które wysyła ten serwer, oddzielone przecinkami (np. invoice, password_reset); puste oznacza wszystkie"
+
+[labels.pl.model.mail_server.field.host]
+label = "Nazwa hosta"
+description = "SMTP: nazwa hosta przekaźnika"
+
+[labels.pl.model.mail_server.field.port]
+label = "Numer portu"
+description = "SMTP: port (587 dla STARTTLS, 465 dla TLS)"
+
+[labels.pl.model.mail_server.field.security]
+label = "Zabezpieczenie"
+description = "SMTP: starttls, tls lub none (przy none hasło nie jest wysyłane)"
+
+[labels.pl.model.mail_server.field.security.options]
+starttls = "STARTTLS"
+tls = "TLS"
+none = "Brak"
+
+[labels.pl.model.mail_server.field.allow_private_network]
+label = "Zezwól na własną sieć"
+description = "SMTP: przekaźnik może być we własnej sieci firmy (adres prywatny, np. 10.0.0.5), a zabezpieczenie none jest tam dozwolone; domyślnie wyłączone, włączyć może tylko człowiek (docs/spec/mail.md 6)"
+
+[labels.pl.model.mail_server.field.username]
+label = "Nazwa użytkownika"
+description = "SMTP: nazwa użytkownika; puste oznacza brak uwierzytelniania"
+
+[labels.pl.model.mail_server.field.password]
+label = "Hasło"
+description = "SMTP: hasło; tylko do zapisu, przechowywane w postaci zaszyfrowanej, nigdy niezwracane"
+
+[labels.pl.model.mail_server.field.password_set]
+label = "Hasło zapisane"
+description = "SMTP: czy zapisano hasło"
+
+[labels.pl.model.mail_server.field.connection]
+label = "Połączenie"
+description = "Dostawca: połączenie z Konektorów, które wysyła pocztę"
+
+[labels.pl.model.mail_server.field.from_address]
+label = "Adres nadawcy"
+description = "Adres nadawcy każdej wiadomości z tego serwera"
+
+[labels.pl.model.mail_server.field.from_name]
+label = "Nazwa nadawcy"
+description = "Nazwa nadawcy widoczna dla odbiorcy"
+
+[labels.pl.model.mail_server.field.reply_to]
+label = "Adres do odpowiedzi"
+description = "Dokąd trafiają odpowiedzi; puste oznacza adres nadawcy"
+
+[labels.pl.model.mail_server.field.footer]
+label = "Stopka"
+description = "Tekst dodawany pod każdą wiadomością, np. dane firmy lub informacja, jak zrezygnować z takich wiadomości"
+
+[labels.pl.model.mail_server.field.last_test_at]
+label = "Ostatni test"
+description = "Kiedy wysłano ostatnią wiadomość testową"
+
+[labels.pl.model.mail_server.field.last_test_result]
+label = "Odpowiedź na ostatni test"
+description = "Co serwer odpowiedział na ostatnią wiadomość testową"
+
+[labels.pl.model.mail_server.field.last_test_outcome]
+label = "Wynik ostatniego testu"
+description = "Jak zakończył się ostatni test: wysłano, nie wysłano tymczasowo (serwer był nieosiągalny lub poprosił o próbę później) lub nie wysłano, bo serwer odrzucił wiadomość"
+
+[labels.pl.model.mail_server.field.last_test_outcome.options]
+sent = "Wysłano"
+temporary = "Nie wysłano (tymczasowo)"
+permanent = "Nie wysłano (odrzucono)"
+
+[labels.pl.model.mail_server.field.test_recipient]
+label = "Odbiorca testu"
+description = "Dane wejściowe test_send: adres, na który idzie wiadomość testowa; nigdy niezapisywany"
+
+[labels.pl.model.mail_server.action.test_send]
+label = "Wyślij test"
+description = "Wysyła teraz przez ten serwer krótką wiadomość testową do test_recipient i zapisuje odpowiedź"
+done = "Wysłano wiadomość testową"
+
+[labels.pl.model.mail_template]
+name = "Szablon wiadomości"
+plural = "Szablony wiadomości"
+description = "Temat i treść jednego rodzaju wiadomości w jednym języku, z symbolami zastępczymi (nazwa w podwójnych nawiasach klamrowych)"
+
+[labels.pl.model.mail_template.field.key]
+label = "Klucz"
+description = "Rodzaj wiadomości, do którego służy szablon, np. invoice lub password_reset"
+
+[labels.pl.model.mail_template.field.language]
+label = "Język"
+description = "Język tekstu"
+
+[labels.pl.model.mail_template.field.language.options]
+en = "Angielski"
+de = "Niemiecki"
+fr = "Francuski"
+pl = "Polski"
+fi = "Fiński"
+sv = "Szwedzki"
+es = "Hiszpański"
+
+[labels.pl.model.mail_template.field.subject]
+label = "Temat"
+description = "Temat wiadomości z symbolami zastępczymi (nazwa w podwójnych nawiasach klamrowych)"
+
+[labels.pl.model.mail_template.field.body]
+label = "Treść"
+description = "Treść z symbolami zastępczymi (nazwa w podwójnych nawiasach klamrowych)"

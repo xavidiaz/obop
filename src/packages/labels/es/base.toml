@@ -1,0 +1,36 @@
+[labels.es.module]
+name = "Contactos"
+summary = "Contactos y empresas: las personas y organizaciones con las que trata el negocio."
+
+[labels.es.model.party]
+name = "Tercero"
+description = "Una persona u organización con la que trata la empresa"
+
+[labels.es.model.party.field.name]
+label = "Nombre"
+description = "Nombre para mostrar"
+
+[labels.es.model.party.field.email]
+label = "Correo electrónico"
+description = "Correo electrónico de trabajo"
+
+[labels.es.model.party.field.tax_id]
+label = "Identificación fiscal"
+description = "Número de identificación fiscal de una persona física"
+
+[labels.es.model.party.field.notes]
+label = "Notas"
+description = "Notas internas de texto libre"
+
+[labels.es.model.party.action.erase]
+label = "Suprimir datos"
+description = "Anonimizar el tercero en el propio registro y dejar constancia de la supresión"
+confirm = "¿Suprimir los datos personales de este contacto? Esta acción no se puede deshacer."
+done = "Datos personales suprimidos"
+
+[labels.es.model.party.field.photo]
+label = "Foto"
+description = "Foto o logotipo del contacto (PNG, JPEG, WebP o GIF, hasta 2 MiB)"
+
+[labels.es.model.party.filter.not_erased]
+label = "Sin suprimir"

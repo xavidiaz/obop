@@ -1,0 +1,182 @@
+[labels.sv.module]
+name = "Lager"
+description = "Lagerställen, lagerplatser, lagersaldon och lagerrörelser. När en rörelse bekräftas dras antalet från saldot på källplatsen och läggs till på målplatsen i ett steg; ett saldo som saknas skapas. Det finns ett saldo per produkt, lagerplats och parti, och det ändras bara genom rörelser; negativa saldon är tillåtna och räknas som lågt lagersaldo. Klara och annullerade rörelser är låsta."
+summary = "Lagerställen, lagerplatser, lagersaldon och lagerrörelser."
+
+[labels.sv.model.inventory_warehouse]
+name = "Lagerställe"
+plural = "Lagerställen"
+description = "En byggnad eller plats där varor lagras"
+
+[labels.sv.model.inventory_warehouse.field.name]
+label = "Namn"
+description = "Lagerställets namn"
+
+[labels.sv.model.inventory_warehouse.field.code]
+label = "Kod"
+description = "Kort kod som skrivs ut på dokument, till exempel LAG1"
+
+[labels.sv.model.inventory_warehouse.field.address]
+label = "Adress"
+description = "Platsens postadress"
+
+[labels.sv.model.inventory_warehouse.field.active]
+label = "Aktiv"
+description = "Om lagerstället används"
+
+[labels.sv.model.inventory_location]
+name = "Lagerplats"
+plural = "Lagerplatser"
+description = "En plats i ett lagerställe där varor kan stå"
+
+[labels.sv.model.inventory_location.field.name]
+label = "Namn"
+description = "Lagerplatsens namn, till exempel Hylla A3"
+
+[labels.sv.model.inventory_location.field.warehouse_id]
+label = "Lagerställe"
+description = "Lagerstället som lagerplatsen tillhör"
+
+[labels.sv.model.inventory_location.field.kind]
+label = "Typ"
+description = "Vad platsen används till: intern, inleverans, utleverans, under transport, kassation"
+
+[labels.sv.model.inventory_location.field.kind.options]
+internal = "Intern"
+receiving = "Inleverans"
+shipping = "Utleverans"
+transit = "Under transport"
+scrap = "Kassation"
+
+[labels.sv.model.inventory_location.field.active]
+label = "Aktiv"
+description = "Om lagerplatsen används"
+
+[labels.sv.model.inventory_item]
+name = "Lagersaldo"
+plural = "Lagersaldon"
+description = "Antalet av en produkt på en lagerplats"
+
+[labels.sv.model.inventory_item.guard]
+message = "Ett lagersaldo behåller sin produkt, sin lagerplats och sitt parti. Flytta varorna för att ändra var de finns."
+
+[labels.sv.model.inventory_item.field.product_id]
+label = "Produkt"
+description = "Produkten som lagras; det finns ett saldo per produkt, lagerplats och parti"
+
+[labels.sv.model.inventory_item.field.location_id]
+label = "Lagerplats"
+description = "Var den lagras"
+
+[labels.sv.model.inventory_item.field.quantity]
+label = "Antal i lager"
+description = "Antal enheter i lager; ändras bara av bekräftade lagerrörelser"
+
+[labels.sv.model.inventory_item.field.reorder_level]
+label = "Beställningspunkt"
+description = "När antalet når den här nivån eller går under den bör produkten fyllas på"
+
+[labels.sv.model.inventory_item.field.lot]
+label = "Parti"
+description = "Parti- eller batchnummer, om det spåras"
+
+[labels.sv.model.inventory_move]
+name = "Lagerrörelse"
+plural = "Lagerrörelser"
+description = "En rörelse av en produkt mellan lagerplatser, eller in i eller ut ur företaget"
+
+[labels.sv.model.inventory_move.guard]
+message = "En klar eller annullerad rörelse kan inte ändras. Gör en ny rörelse för att rätta lagret."
+
+[labels.sv.model.inventory_move.field.reference]
+label = "Referens"
+description = "Rörelsens nummer, till exempel MV-00042; tilldelas när rörelsen skapas"
+
+[labels.sv.model.inventory_move.field.product_id]
+label = "Produkt"
+description = "Produkten som flyttas"
+
+[labels.sv.model.inventory_move.field.from_location_id]
+label = "Från"
+description = "Lagerplatsen som varorna lämnar; tomt vid inleverans från en leverantör"
+
+[labels.sv.model.inventory_move.field.to_location_id]
+label = "Till"
+description = "Lagerplatsen dit varorna kommer; tomt vid leverans till en kund eller vid kassation"
+
+[labels.sv.model.inventory_move.field.quantity]
+label = "Antal"
+description = "Antal flyttade enheter"
+
+[labels.sv.model.inventory_move.field.scheduled_on]
+label = "Planerat datum"
+description = "Datum då rörelsen är planerad (ÅÅÅÅ-MM-DD)"
+
+[labels.sv.model.inventory_move.field.state]
+label = "Status"
+description = "Rörelsens status: utkast, klar, annullerad"
+
+[labels.sv.model.inventory_move.field.state.options]
+draft = "Utkast"
+done = "Klar"
+cancelled = "Annullerad"
+
+[labels.sv.model.inventory_move.action.validate]
+label = "Bekräfta"
+description = "Bekräfta att varorna verkligen har flyttats: antalet dras från saldot på källplatsen och läggs till på målplatsen (endast lageransvarig); en klar rörelse kan inte ångras"
+confirm = "Bekräfta den här rörelsen? Lagret ändras nu, och en klar rörelse kan inte ångras."
+done = "Lagret uppdaterat"
+
+[labels.sv.model.inventory_move.action.cancel]
+label = "Annullera"
+description = "Annullera en rörelse som är ett utkast"
+confirm = "Annullera den här rörelsen?"
+done = "Rörelsen annullerad"
+
+[labels.sv.model.inventory_item.field.below_reorder]
+description = "Om saldot kräver åtgärd: antalet är under noll, eller på eller under beställningspunkten"
+label = "Lågt lagersaldo"
+
+[labels.sv.model.inventory_move.field.kind]
+label = "Typ"
+description = "Typ av rörelse: inleverans från en leverantör, utleverans till en kund, intern flytt, kassation, justering efter en inventering eller tillverkning (förbrukade komponenter och tillverkade produkter)"
+
+[labels.sv.model.inventory_move.field.kind.options]
+receipt = "Inleverans"
+delivery = "Utleverans"
+internal = "Intern flytt"
+scrap = "Kassation"
+adjustment = "Inventering"
+production = "Tillverkning"
+
+[labels.sv.model.inventory_move.field.origin]
+label = "Källdokument"
+description = "Dokumentet som rörelsen kommer från, till exempel inköpsorder PO-00042 eller en tillverkningsorder"
+
+[labels.sv.model.inventory_move.field.lot]
+label = "Parti"
+description = "Partiet som flyttas, när produkten spåras i partier; när rörelsen bekräftas ändras lagersaldot för det partiet (det skapas om det saknas)"
+
+[labels.sv.model.inventory_item.filter.low_stock]
+label = "Lågt lagersaldo"
+
+[labels.sv.model.inventory_item.filter.in_stock]
+label = "I lager"
+
+[labels.sv.model.inventory_move.filter.to_do]
+label = "Att göra"
+
+[labels.sv.model.inventory_move.filter.receipts]
+label = "Inleveranser"
+
+[labels.sv.model.inventory_move.filter.deliveries]
+label = "Utleveranser"
+
+[labels.sv.model.inventory_move.filter.stock_counts]
+label = "Inventeringar"
+
+[labels.sv.model.inventory_move.filter.scrap]
+label = "Kassationer"
+
+[labels.sv.model.inventory_move.filter.late]
+label = "Försenade"
